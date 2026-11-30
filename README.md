@@ -2,9 +2,9 @@
 
 Website simulasi ujian PSAS Ganjil Kelas 12 Matematika.
 
-- 100 soal di bank (4 varian untuk tiap dari 25 indikator PSAS)
-- Dua mode latihan: Simulasi (25 soal dipilih acak, 1 per indikator, porsi tetap: Peluang 6, Pencacahan 4, Lingkaran 7, Statistika 8; timer 90 menit, 4 poin/soal) dan Latihan Semua Soal (100 soal, timer 360 menit, 1 poin/soal); skor maksimal tetap 100 di kedua mode
-- Pilihan ganda, isian faktorial (No. 9 dan variannya), MCMA pilih 3 jawaban benar (No. 13 dan variannya)
+- 25 soal di bank (1 soal sulit untuk tiap dari 25 indikator PSAS)
+- Dua mode latihan: Simulasi (25 soal, timer 90 menit, 4 poin/soal) dan Latihan Semua Soal (25 soal, timer 120 menit, 4 poin/soal); skor maksimal tetap 100 di kedua mode; porsi tetap: Peluang 6, Pencacahan 4, Lingkaran 7, Statistika 8
+- Pilihan ganda, isian faktorial (No. 9), MCMA pilih 3 jawaban benar (No. 13)
 - Timer, navigasi nomor soal, tanda ragu-ragu
 - Skor total (maks 100), skor per blok, dan pembahasan tiap soal
 - Pembahasan Materi: panduan rumus & strategi lengkap (Bab 1 Peluang & Pencacahan, Bab 2 Lingkaran, Bab 3 Statistika, plus 3 contoh hitung cepat), bisa dibuka dari beranda dan dari halaman hasil
