@@ -209,6 +209,11 @@
       .modal-stats .cell .t { font-size: 12px; color: var(--ink-soft); }
       .modal-btns { display: flex; flex-direction: column; gap: 10px; }
       .modal-btns .btn { width: 100%; }
+      .mode-pick { display: grid; gap: 8px; margin-bottom: 14px; }
+      .mode-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 0px; padding: 12px; cursor: pointer; font-family: inherit; color: var(--ink); }
+      .mode-opt strong { font-size: 15px; }
+      .mode-opt span { font-size: 13px; color: var(--ink-soft); }
+      .mode-opt.selected { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: var(--surface-2); }
 
       /* ---------- Result ---------- */
       .result-head { text-align: center; padding: 10px 0 4px; }
@@ -1443,6 +1448,14 @@
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-start-title">
         <h2 id="modal-start-title">Mulai simulasi?</h2>
         <p id="modal-start-desc"></p>
+        <div class="mode-pick" role="radiogroup" aria-label="Pilih mode">
+          <button class="mode-opt selected" id="ms-mode-exam" type="button">
+            <strong>Simulasi</strong><span id="ms-mode-exam-sub">Timer 75 menit</span>
+          </button>
+          <button class="mode-opt" id="ms-mode-all" type="button">
+            <strong>Tanpa batas waktu</strong><span>Kerjakan santai, tanpa timer</span>
+          </button>
+        </div>
         <div class="modal-stats">
           <div class="cell"><div class="n" id="ms-questions">0</div><div class="t">Soal</div></div>
           <div class="cell"><div class="n" id="ms-time">0</div><div class="t">Durasi</div></div>
@@ -2051,7 +2064,8 @@
     function closeConfirm() { $("modal-overlay").classList.add("hidden"); }
 
     var pendingStart = null; /* { subject, mode } */
-    function openStartConfirm(subject, mode) {
+    function renderStartDialog() {
+      var subject = pendingStart.subject, mode = pendingStart.mode;
       var bank = SUBJECTS[subject].bank;
       var mins = SUBJECTS[subject].examMinutes;
       var timed = mode !== "all";
@@ -2062,13 +2076,42 @@
       $("ms-questions").textContent = bank.length;
       $("ms-time").textContent = timed ? mins + " mnt" : "Bebas";
       $("ms-mode").textContent = timed ? "Simulasi" : "Semua soal";
+      $("ms-mode-exam-sub").textContent = "Timer " + mins + " menit";
+      $("ms-mode-exam").classList.toggle("selected", timed);
+      $("ms-mode-all").classList.toggle("selected", !timed);
+    }
+    function openStartConfirm(subject, mode) {
       pendingStart = { subject: subject, mode: mode };
+      renderStartDialog();
       $("modal-start-overlay").classList.remove("hidden");
+    }
+    function setStartMode(mode) {
+      if (!pendingStart) return;
+      pendingStart.mode = mode;
+      renderStartDialog();
     }
     function closeStartConfirm() {
       pendingStart = null;
       $("modal-start-overlay").classList.add("hidden");
     }
+
+    /* Jika jumlah soal simulasi sama dengan jumlah soal di bank, cukup satu tombol "Latihan Soal" */
+    function examCount(subject) {
+      var inds = {};
+      SUBJECTS[subject].bank.forEach(function (q) { inds[q.indicator] = true; });
+      return Object.keys(inds).length;
+    }
+    function syncStartButtons() {
+      [["pp", "btn-start-card", "btn-all-card"], ["jawa", "btn-jawa-start-card", "btn-jawa-all-card"]].forEach(function (cfg) {
+        var examBtn = $(cfg[1]), allBtn = $(cfg[2]);
+        if (!examBtn || !allBtn) return;
+        if (examCount(cfg[0]) === SUBJECTS[cfg[0]].bank.length) {
+          allBtn.classList.add("hidden");
+          examBtn.textContent = "Latihan Soal";
+        }
+      });
+    }
+    syncStartButtons();
 
     /* ================= Scoring & result ================= */
     function isCorrect(idx) {
@@ -2194,6 +2237,8 @@
     $("modal-overlay").addEventListener("click", function (e) { if (e.target === this) closeConfirm(); });
     $("btn-confirm-start").addEventListener("click", function () { if (pendingStart) { var p = pendingStart; closeStartConfirm(); startExam(p.subject, p.mode); } });
     $("btn-cancel-start").addEventListener("click", closeStartConfirm);
+    $("ms-mode-exam").addEventListener("click", function () { setStartMode("exam"); });
+    $("ms-mode-all").addEventListener("click", function () { setStartMode("all"); });
     $("modal-start-overlay").addEventListener("click", function (e) { if (e.target === this) closeStartConfirm(); });
     $("btn-retry").addEventListener("click", function () { startExam(SUBJECT, SESSION_MODE); });
     $("btn-retry-2").addEventListener("click", function () { startExam(SUBJECT, SESSION_MODE); });
