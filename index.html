@@ -427,12 +427,12 @@
                 <tr>
                   <td>Pendidikan Pancasila</td>
                   <td><span class="badge ok">Available</span></td>
-                  <td>Sudah dibuka</td>
+                  <td class="countdown-cell">00:00:00</td>
                 </tr>
                 <tr>
                   <td>Bahasa Jawa</td>
                   <td><span class="badge ok">Available</span></td>
-                  <td>Sudah dibuka</td>
+                  <td class="countdown-cell">00:00:00</td>
                 </tr>
                 <tr data-open="2026-12-08T06:00:00+07:00" data-subject="indo">
                   <td>Bahasa Indonesia</td>
@@ -2244,7 +2244,7 @@
         var btn = $("btn-hub-" + key);
         if (now >= openAt) {
           statusCell.innerHTML = '<span class="badge ok">Available</span>';
-          cdCell.textContent = "Sudah dibuka";
+          cdCell.textContent = "00:00:00";
           if (btn && btn.disabled) {
             btn.disabled = false;
             btn.classList.remove("btn-ghost");
