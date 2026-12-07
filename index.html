@@ -537,10 +537,6 @@
             <button class="btn btn-ghost" id="btn-hub-mtk" type="button" data-subject="mtk" disabled>Coming Soon</button>
           </article>
         </div>
-        <div class="panel" id="history-panel" style="margin-top:18px">
-          <h2>Riwayat Mengerjakan</h2>
-          <div id="history-list"></div>
-        </div>
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
       </section>
 
@@ -566,6 +562,10 @@
           <div class="block-row"><span class="bname">Menyimak</span><span class="bdetail">Soal 3&ndash;4, 10&ndash;12, 21&ndash;23 &middot; maks 100</span></div>
           <div class="block-row"><span class="bname">Menulis</span><span class="bdetail">Soal 5&ndash;6, 15&ndash;17, 27&ndash;29 &middot; maks 100</span></div>
           <div class="block-row"><span class="bname">Membaca</span><span class="bdetail">Soal 7&ndash;9, 13&ndash;14, 24&ndash;26 &middot; maks 100</span></div>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <h2>Riwayat Mengerjakan</h2>
+          <div id="history-list-jawa"></div>
         </div>
         <button class="btn btn-ghost" id="btn-jawa-pp" type="button" style="width:100%;margin-top:10px">Buka Pendidikan Pancasila</button>
         <div class="feature-grid" style="margin-top:18px">
@@ -618,6 +618,10 @@
           <h2>Materi yang diujikan</h2>
           <div class="block-row"><span class="bname">Membaca dan Memirsa</span><span class="bdetail">Soal 1&ndash;21 &middot; maks 100</span></div>
           <div class="block-row"><span class="bname">Menulis</span><span class="bdetail">Soal 22&ndash;30 &middot; maks 100</span></div>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <h2>Riwayat Mengerjakan</h2>
+          <div id="history-list-indo"></div>
         </div>
         <div class="feature-grid" style="margin-top:18px">
           <article class="feature-card indigo">
@@ -995,6 +999,10 @@
           <div class="block-row"><span class="bname">UUD NRI Tahun 1945</span><span class="bdetail">Soal 7&ndash;12 &middot; maks 100</span></div>
           <div class="block-row"><span class="bname">Bhinneka Tunggal Ika</span><span class="bdetail">Soal 13&ndash;19 &middot; maks 100</span></div>
           <div class="block-row"><span class="bname">NKRI</span><span class="bdetail">Soal 20&ndash;30 &middot; maks 100</span></div>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <h2>Riwayat Mengerjakan</h2>
+          <div id="history-list-pp"></div>
         </div>
         <button class="btn btn-ghost" id="btn-pp-jawa" type="button" style="width:100%;margin-top:10px">Buka Bahasa Jawa</button>
         <div class="feature-grid" style="margin-top:18px">
@@ -2895,24 +2903,30 @@
       var hh = String(d.getHours()).padStart(2, "0"), mm = String(d.getMinutes()).padStart(2, "0");
       return d.getDate() + " " + MONTHS_ID[d.getMonth()] + " " + d.getFullYear() + " \u00b7 " + hh + "." + mm;
     }
-    function renderHistory() {
-      var list = loadHistory();
-      var el = $("history-list");
+    function renderHistory(subject) {
+      subject = subject || SUBJECT;
+      var list = loadHistory().filter(function (a) { return a.subject === subject; });
+      var el = $("history-list-" + subject);
+      if (!el) return;
       if (!list.length) {
-        el.innerHTML = '<p class="history-empty">Belum ada riwayat. Selesaikan satu latihan untuk melihat pembahasannya di sini.</p>';
+        el.innerHTML = '<p class="history-empty">Belum ada riwayat untuk mapel ini. Selesaikan satu latihan untuk melihat pembahasannya di sini.</p>';
         return;
       }
       var html = "";
       list.forEach(function (a) {
-        var name = OPEN_SUBJECTS[a.subject] ? OPEN_SUBJECTS[a.subject].name : a.subject;
         var modeLabel = a.mode === "all" ? "Latihan Semua" : "Simulasi";
         html += '<div class="history-row"><div class="history-info">' +
-          '<div class="history-subject">' + name + ' \u00b7 ' + modeLabel + '</div>' +
+          '<div class="history-subject">' + modeLabel + '</div>' +
           '<div class="history-meta">' + fmtHistoryDate(a.date) + ' \u00b7 ' + a.correct + ' dari ' + a.total + ' benar</div></div>' +
           '<div class="history-score">' + a.score + '<small>/100</small></div>' +
           '<button class="btn btn-ghost history-btn" type="button" data-history-id="' + a.id + '">Lihat Pembahasan</button></div>';
       });
       el.innerHTML = html;
+    }
+    function renderAllHistories() {
+      renderHistory("pp");
+      renderHistory("jawa");
+      renderHistory("indo");
     }
     function showHistoryReview(id) {
       var list = loadHistory();
@@ -2986,9 +3000,12 @@
     $("btn-materi-indo-back-2").addEventListener("click", function () { showScreen("indo"); });
     $("btn-materi-indo-start").addEventListener("click", function () { openStartConfirm("indo", "exam"); });
     $("btn-materi-indo-start-2").addEventListener("click", function () { openStartConfirm("indo", "exam"); });
-    $("history-list").addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-history-id]") : null;
-      if (t) showHistoryReview(t.getAttribute("data-history-id"));
+    ["pp", "jawa", "indo"].forEach(function (s) {
+      var listEl = $("history-list-" + s);
+      if (listEl) listEl.addEventListener("click", function (e) {
+        var t = e.target.closest ? e.target.closest("[data-history-id]") : null;
+        if (t) showHistoryReview(t.getAttribute("data-history-id"));
+      });
     });
 
     /* ================= Jadwal buka mapel ================= */
@@ -3059,7 +3076,7 @@
       pendingResume = null;
       $("modal-resume-overlay").classList.add("hidden");
     });
-    renderHistory();
+    renderAllHistories();
     maybeResume();
     </script>
   </body>
