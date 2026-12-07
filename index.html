@@ -374,7 +374,11 @@
         .materi-guide table { min-width: 620px; }
         .materi-guide td { font-size: 14px; padding: 11px 10px 11px 0; }
         .materi-guide .band-dark { margin: 36px -14px 0; padding: 32px 16px; }
-        .hub-table { min-width: 560px; }
+        /* Tabel jadwal di HP: muat lebar layar, tanpa geser horizontal */
+        .hub-table { min-width: 0; }
+        .hub-table th { font-size: 11px; padding: 10px 8px 8px 0; }
+        .hub-table td { font-size: 13.5px; padding: 11px 8px 11px 0; }
+        .hub-table .countdown-cell { font-size: 13px; }
         .hub-by { font-size: 18px; }
       }
       @media (max-width: 360px) {
@@ -391,6 +395,7 @@
       .hub-table th { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; color: var(--ink-faint); padding: 12px 14px 10px 0; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
       .hub-table td { padding: 13px 14px 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); vertical-align: top; }
       .hub-table td:first-child { font-weight: 600; color: var(--ink); }
+      .hub-table .countdown-cell { font-family: "JetBrains Mono", monospace; white-space: nowrap; }
       .btn:disabled { background: var(--surface-2); color: var(--ink-faint); border-color: var(--line); cursor: not-allowed; }
       .bs-row { border: 1.5px solid var(--line); padding: 12px 14px; margin-bottom: 10px; }
       .bs-row .bs-stmt { font-weight: 600; margin-bottom: 10px; }
@@ -413,7 +418,6 @@
           <p class="hub-by">by Hima</p>
         </div>
         <div class="panel">
-          <h2>Jadwal Buka Mapel</h2>
           <div class="hub-table-wrap">
             <table class="hub-table" id="open-table">
               <thead>
@@ -2218,15 +2222,11 @@
     };
     function fmtCountdown(ms) {
       var s = Math.floor(ms / 1000);
-      var d = Math.floor(s / 86400); s -= d * 86400;
-      var h = Math.floor(s / 3600); s -= h * 3600;
-      var m = Math.floor(s / 60); s -= m * 60;
-      var parts = [];
-      if (d > 0) parts.push(d + " hari");
-      if (d > 0 || h > 0) parts.push(h + " jam");
-      parts.push(m + " mnt");
-      parts.push(s + " dtk");
-      return parts.join(" ");
+      var h = Math.floor(s / 3600);
+      var m = Math.floor((s % 3600) / 60);
+      var sec = s % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return pad(h) + ":" + pad(m) + ":" + pad(sec);
     }
     function openEmptySubject(key) {
       $("empty-subject").textContent = OPEN_SUBJECTS[key].name + " \u00b7 Kelas 12 \u00b7 PSAJ";
