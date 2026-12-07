@@ -4,14 +4,14 @@ Hub latihan Penilaian Sumatif Akhir Jenjang (PSAJ) Kelas 12, SMK Negeri 2
 Pekalongan, Tahun Ajaran 2026/2027. Satu situs untuk semua mapel PSAJ:
 pelajari pembahasannya, lalu uji dirimu lewat simulasi. Dibuat oleh Hima.
 
-Situs live: https://psas-mtk.vercel.app/
+Situs live: https://simulasi-psaj-hima.vercel.app/
 
 ## Jadwal ujian & status mapel
 
 | Hari / Tanggal | Waktu | Mapel | Status |
 | --- | --- | --- | --- |
-| Selasa, 8 Desember 2026 | 07.45–09.00 | Pendidikan Pancasila | Terbuka |
-| Selasa, 8 Desember 2026 | 09.00–10.00 | Bahasa Jawa | Terbuka |
+| Selasa, 8 Desember 2026 | 07.45–09.00 | Pendidikan Pancasila | Available |
+| Selasa, 8 Desember 2026 | 09.00–10.00 | Bahasa Jawa | Available |
 | Rabu, 9 Desember 2026 | 07.45–09.00 | Bahasa Indonesia | Coming Soon |
 | Kamis, 10 Desember 2026 | 07.45–09.00 | Bahasa Inggris | Coming Soon |
 | Jumat, 11 Desember 2026 | 07.45–09.00 | PAI | Coming Soon |
@@ -20,18 +20,18 @@ Situs live: https://psas-mtk.vercel.app/
 ## Pendidikan Pancasila (terbuka)
 
 - 30 soal di bank (1 soal untuk tiap dari 30 baris Kisi-Kisi PSAJ Pendidikan Pancasila)
-- Dua mode latihan: Simulasi (30 soal, timer 90 menit, 4 poin/soal) dan Latihan Semua Soal (30 soal, timer 120 menit, 4 poin/soal); skor maksimal 120 di kedua mode; porsi tetap: Pancasila 6, UUD NRI Tahun 1945 6, Bhinneka Tunggal Ika 7, NKRI 11
+- Dua mode latihan: Simulasi (30 soal, timer 75 menit sesuai durasi ujian) dan Latihan Semua Soal (30 soal, tanpa batas waktu); skor maksimal 100 (skor persen) di kedua mode; porsi tetap: Pancasila 6, UUD NRI Tahun 1945 6, Bhinneka Tunggal Ika 7, NKRI 11
 - Semua soal pilihan ganda dengan 5 opsi (A–E)
 - Timer, navigasi nomor soal, tanda ragu-ragu
-- Skor total (maks 120), skor per elemen, dan pembahasan tiap soal
+- Skor total (maks 100), skor per elemen, dan pembahasan tiap soal
 - Pembahasan Materi: panduan poin penting lengkap (Bab 1 Pancasila, Bab 2 UUD NRI Tahun 1945, Bab 3 Bhinneka Tunggal Ika, Bab 4 NKRI, plus 3 contoh analisis cepat), bisa dibuka dari beranda dan dari halaman hasil
 
 ## Bahasa Jawa (terbuka)
 
 - 32 soal di bank (1 soal untuk tiap entri Bentuk Soal pada Kisi-Kisi PSAJ Bahasa Jawa, SMK Negeri 2 Pekalongan): 20 pilihan ganda (5 opsi A–E), 6 pilihan ganda kompleks / MCMA (pilih 3 jawaban benar), 6 Benar-Salah (nilai 3 pernyataan; soal benar hanya bila ketiga penilaian tepat)
-- Dua mode latihan: Simulasi (32 soal, timer 90 menit, 4 poin/soal) dan Latihan Semua Soal (32 soal, timer 120 menit, 4 poin/soal); skor maksimal 128 di kedua mode; porsi tetap per elemen: Berbicara 8, Menyimak 8, Menulis 8, Membaca 8
+- Dua mode latihan: Simulasi (32 soal, timer 60 menit sesuai durasi ujian) dan Latihan Semua Soal (32 soal, tanpa batas waktu); skor maksimal 100 (skor persen) di kedua mode; porsi tetap per elemen: Berbicara 8, Menyimak 8, Menulis 8, Membaca 8
 - Timer, navigasi nomor soal, tanda ragu-ragu
-- Skor total (maks 128), skor per elemen, dan pembahasan tiap soal
+- Skor total (maks 100), skor per elemen, dan pembahasan tiap soal
 - Pembahasan Materi: panduan poin penting lengkap (Bab 1 Berbicara, Bab 2 Menyimak, Bab 3 Menulis, Bab 4 Membaca, plus 3 contoh analisis cepat), bisa dibuka dari beranda dan dari halaman hasil
 
 ## Tema
