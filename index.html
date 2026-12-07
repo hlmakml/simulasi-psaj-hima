@@ -546,10 +546,7 @@
           <div class="block-row"><span class="bname">Menyimak</span><span class="bdetail">Soal 3&ndash;4, 10&ndash;12, 21&ndash;23 &middot; maks 100</span></div>
           <div class="block-row"><span class="bname">Menulis</span><span class="bdetail">Soal 5&ndash;6, 15&ndash;17, 27&ndash;29 &middot; maks 100</span></div>
           <div class="block-row"><span class="bname">Membaca</span><span class="bdetail">Soal 7&ndash;9, 13&ndash;14, 24&ndash;26 &middot; maks 100</span></div>
-          <p style="font-size:13.5px;color:var(--ink-faint);margin:10px 0 0">Keempat elemen di atas juga dibahas lengkap di Pembahasan Materi.</p>
         </div>
-        <button class="btn btn-primary" id="btn-jawa-start" type="button">Mulai Latihan Soal</button>
-        <button class="btn btn-ghost" id="btn-materi-jawa" type="button" style="width:100%;margin-top:10px">Pembahasan Materi &mdash; Poin Penting &amp; Contoh</button>
         <button class="btn btn-ghost" id="btn-jawa-pp" type="button" style="width:100%;margin-top:10px">Buka Pendidikan Pancasila</button>
         <div class="feature-grid" style="margin-top:18px">
           <article class="feature-card indigo">
@@ -616,10 +613,7 @@
           <div class="block-row"><span class="bname">UUD NRI Tahun 1945</span><span class="bdetail">Soal 7&ndash;12 &middot; maks 100</span></div>
           <div class="block-row"><span class="bname">Bhinneka Tunggal Ika</span><span class="bdetail">Soal 13&ndash;19 &middot; maks 100</span></div>
           <div class="block-row"><span class="bname">NKRI</span><span class="bdetail">Soal 20&ndash;30 &middot; maks 100</span></div>
-          <p style="font-size:13.5px;color:var(--ink-faint);margin:10px 0 0">Keempat blok di atas juga dibahas lengkap di Pembahasan Materi.</p>
         </div>
-        <button class="btn btn-primary" id="btn-start" type="button">Mulai Latihan Soal</button>
-        <button class="btn btn-ghost" id="btn-materi" type="button" style="width:100%;margin-top:10px">Pembahasan Materi &mdash; Poin Penting &amp; Contoh</button>
         <div class="feature-grid" style="margin-top:18px">
           <article class="feature-card indigo">
             <p class="feature-tag">1 &middot; Pelajari dulu</p>
@@ -2152,7 +2146,6 @@
     }
 
     /* ================= Wiring ================= */
-    $("btn-start").addEventListener("click", function () { startExam("pp", "exam"); });
     $("btn-prev").addEventListener("click", function () {
       if (current > 0) { current--; renderQuestion(); updateChrome(); window.scrollTo({ top: 0, behavior: "smooth" }); }
     });
@@ -2165,7 +2158,6 @@
     $("modal-overlay").addEventListener("click", function (e) { if (e.target === this) closeConfirm(); });
     $("btn-retry").addEventListener("click", function () { startExam(SUBJECT, SESSION_MODE); });
     $("btn-retry-2").addEventListener("click", function () { startExam(SUBJECT, SESSION_MODE); });
-    $("btn-materi").addEventListener("click", function () { showScreen("materi"); });
     $("btn-materi-card").addEventListener("click", function () { showScreen("materi"); });
     $("btn-all-card").addEventListener("click", function () { startExam("pp", "all"); });
     $("btn-start-card").addEventListener("click", function () { startExam("pp", "exam"); });
@@ -2180,10 +2172,8 @@
     $("btn-jawa-hub").addEventListener("click", function () { showScreen("hub"); });
     $("btn-jawa-pp").addEventListener("click", function () { showScreen("start"); });
     $("btn-result-hub").addEventListener("click", function () { showScreen("hub"); });
-    $("btn-jawa-start").addEventListener("click", function () { startExam("jawa", "exam"); });
     $("btn-jawa-start-card").addEventListener("click", function () { startExam("jawa", "exam"); });
     $("btn-jawa-all-card").addEventListener("click", function () { startExam("jawa", "all"); });
-    $("btn-materi-jawa").addEventListener("click", function () { showScreen("materi-jawa"); });
     $("btn-materi-jawa-card").addEventListener("click", function () { showScreen("materi-jawa"); });
     $("btn-materi-jawa-back").addEventListener("click", function () { showScreen("jawa"); });
     $("btn-materi-jawa-back-2").addEventListener("click", function () { showScreen("jawa"); });
