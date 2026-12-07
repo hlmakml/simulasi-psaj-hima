@@ -84,6 +84,10 @@
       .history-score small { font-size: 13px; color: var(--ink-faint); }
       .history-btn { width: auto; flex: none; padding: 8px 12px; font-size: 13.5px; }
       .history-empty { color: var(--ink-faint); font-size: 14px; margin: 0; }
+      .scroll-helper { position: fixed; right: 16px; bottom: 20px; z-index: 40; width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--primary); color: #fff; border: none; border-radius: 0; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); cursor: pointer; }
+      .scroll-helper:active { background: var(--primary-dark); }
+      .scroll-helper svg { transition: transform 0.2s ease; }
+      .scroll-helper.up svg { transform: rotate(180deg); }
       .rules { margin: 0; padding-left: 20px; color: var(--ink-soft); }
       .rules li { margin-bottom: 6px; }
       .rules li:last-child { margin-bottom: 0; }
@@ -1810,6 +1814,7 @@
         <button class="btn btn-primary" id="btn-retry-2" type="button">Ulangi Ujian</button>
         <button class="btn btn-ghost" id="btn-result-hub" type="button" style="width:100%;margin-top:10px">&larr; Semua Mapel</button>
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
+        <button class="scroll-helper hidden" id="btn-scroll-helper" type="button" aria-label="Gulir ke bawah"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       </section>
     </div>
 
@@ -2430,6 +2435,7 @@
       $("screen-materi-jawa").classList.toggle("hidden", name !== "materi-jawa");
       $("screen-materi-indo").classList.toggle("hidden", name !== "materi-indo");
       window.scrollTo(0, 0);
+      updateScrollHelper();
     }
 
     function startExam(subject, mode) {
@@ -2928,6 +2934,28 @@
       renderHistory("jawa");
       renderHistory("indo");
     }
+
+    /* ================= Tombol bantu gulir (layar hasil) ================= */
+    function updateScrollHelper() {
+      var btn = $("btn-scroll-helper");
+      if (!btn) return;
+      if ($("screen-result").classList.contains("hidden")) { btn.classList.add("hidden"); return; }
+      var doc = document.documentElement;
+      var maxScroll = doc.scrollHeight - window.innerHeight;
+      if (maxScroll <= 40) { btn.classList.add("hidden"); return; }
+      btn.classList.remove("hidden");
+      var nearBottom = (window.scrollY || window.pageYOffset) >= maxScroll - 80;
+      btn.classList.toggle("up", nearBottom);
+      btn.setAttribute("aria-label", nearBottom ? "Gulir ke atas" : "Gulir ke bawah");
+    }
+    $("btn-scroll-helper").addEventListener("click", function () {
+      var doc = document.documentElement;
+      var maxScroll = doc.scrollHeight - window.innerHeight;
+      var nearBottom = (window.scrollY || window.pageYOffset) >= maxScroll - 80;
+      window.scrollTo({ top: nearBottom ? 0 : doc.scrollHeight, behavior: "smooth" });
+    });
+    window.addEventListener("scroll", updateScrollHelper, { passive: true });
+    window.addEventListener("resize", updateScrollHelper);
     function showHistoryReview(id) {
       var list = loadHistory();
       var a = null;
