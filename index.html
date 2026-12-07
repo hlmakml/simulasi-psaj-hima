@@ -494,7 +494,9 @@
             <h3>Bahasa Indonesia</h3>
             <p>Rabu, 9 Desember 2026 &middot; 07.45&ndash;09.00</p>
             <ul class="feature-list">
-              <li>Pembahasan Materi dan Latihan Soal belum tersedia</li>
+              <li><strong>30 soal</strong> &middot; Pembahasan 4 bab</li>
+              <li>Simulasi 75 menit / latihan bebas tanpa batas waktu</li>
+              <li>Skor maksimal 100</li>
             </ul>
             <button class="btn btn-ghost" id="btn-hub-indo" type="button" data-subject="indo" disabled>Coming Soon</button>
           </article>
@@ -580,6 +582,368 @@
             <button class="btn btn-primary" id="btn-jawa-start-card" type="button">Simulasi 32 Soal (Acak)</button>
             <button class="btn btn-ghost" id="btn-jawa-all-card" type="button" style="margin-top:10px">Latihan Semua 32 Soal</button>
           </article>
+        </div>
+        <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
+      </section>
+
+      <section id="screen-indo" class="hidden">
+        <div class="materi-top" style="margin-bottom:8px">
+          <button class="btn btn-ghost" id="btn-indo-hub" type="button">&larr; Semua Mapel</button>
+        </div>
+        <div class="start-hero">
+          <p class="subject">Bahasa Indonesia</p>
+          <h1>Belajar materinya, latih soalnya.</h1>
+        </div>
+        <div class="info-grid">
+          <div class="info-cell"><div class="num">30</div><div class="lbl">Soal latihan di bank</div></div>
+          <div class="info-cell"><div class="num">30</div><div class="lbl">Soal per simulasi acak</div></div>
+          <div class="info-cell"><div class="num">75</div><div class="lbl">Menit simulasi</div></div>
+          <div class="info-cell"><div class="num">4</div><div class="lbl">Bab pembahasan materi</div></div>
+        </div>
+
+        <div class="panel">
+          <h2>Materi yang diujikan</h2>
+          <div class="block-row"><span class="bname">Membaca dan Memirsa</span><span class="bdetail">Soal 1&ndash;21 &middot; maks 100</span></div>
+          <div class="block-row"><span class="bname">Menulis</span><span class="bdetail">Soal 22&ndash;30 &middot; maks 100</span></div>
+        </div>
+        <div class="feature-grid" style="margin-top:18px">
+          <article class="feature-card indigo">
+            <p class="feature-tag">1 &middot; Pelajari dulu</p>
+            <h3>Pembahasan Materi</h3>
+            <p>Poin wajib hafal, contoh, dan trik cepat untuk semua 30 soal &mdash; bukan sekadar kunci jawaban.</p>
+            <ul class="feature-list">
+              <li><strong>Bab 1</strong> &mdash; Teks LHO &amp; Laporan (No. 1&ndash;3, 18, 20&ndash;24)</li>
+              <li><strong>Bab 2</strong> &mdash; Teks Anekdot &amp; Negosiasi (No. 4&ndash;7, 16, 19)</li>
+              <li><strong>Bab 3</strong> &mdash; Puisi, Biografi, Ulasan &amp; Eksposisi (No. 8&ndash;15, 17)</li>
+              <li><strong>Bab 4</strong> &mdash; Surat Lamaran Pekerjaan (No. 25&ndash;30)</li>
+              <li>3 contoh analisis cepat untuk soal paling rawan salah</li>
+            </ul>
+            <button class="btn btn-ghost" id="btn-materi-indo-card" type="button">Buka Pembahasan Materi</button>
+          </article>
+          <article class="feature-card indigo">
+            <p class="feature-tag">2 &middot; Uji dirimu</p>
+            <h3>Latihan Soal &mdash; Simulasi Ujian</h3>
+            <p>Kerjakan seperti ujian sungguhan: ada batas waktu dan jawaban tidak bisa diubah setelah selesai.</p>
+            <ul class="feature-list">
+              <li><strong>Bank 30 soal</strong> &mdash; 22 PG, 7 MCMA (pilih 3), 1 Benar-Salah</li>
+              <li><strong>Simulasi:</strong> 30 soal, timer 75 menit (sesuai ujian) &middot; <strong>Semua soal:</strong> 30 soal, tanpa batas waktu</li>
+              <li>Navigasi nomor 1&ndash;30 &amp; tanda ragu-ragu</li>
+              <li>Skor total /100 di kedua mode (skor persen), skor per elemen, + pembahasan tiap soal</li>
+            </ul>
+            <button class="btn btn-primary" id="btn-indo-start-card" type="button">Simulasi 30 Soal (Acak)</button>
+            <button class="btn btn-ghost" id="btn-indo-all-card" type="button" style="margin-top:10px">Latihan Semua 30 Soal</button>
+          </article>
+        </div>
+        <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
+      </section>
+
+      <!-- ================= PEMBAHASAN MATERI BAHASA INDONESIA ================= -->
+      <section id="screen-materi-indo" class="hidden">
+        <div class="materi-top">
+          <button class="btn btn-ghost" id="btn-materi-indo-back" type="button">&larr; Kembali ke Beranda</button>
+          <button class="btn btn-primary" id="btn-materi-indo-start" type="button" style="width:auto;flex:2">Mulai Ujian</button>
+        </div>
+        <nav class="materi-nav" aria-label="Daftar bab pembahasan materi Bahasa Indonesia">
+          <a href="#materi-indo-bab1">Bab 1 &middot; Teks LHO &amp; Laporan</a>
+          <a href="#materi-indo-bab2">Bab 2 &middot; Teks Anekdot &amp; Negosiasi</a>
+          <a href="#materi-indo-bab3">Bab 3 &middot; Puisi, Biografi, Ulasan &amp; Eksposisi</a>
+          <a href="#materi-indo-bab4">Bab 4 &middot; Surat Lamaran Pekerjaan</a>
+          <a href="#materi-indo-contoh">Contoh Analisis Cepat</a>
+        </nav>
+        <div class="materi-guide">
+<header class="grid">
+    <div class="hero-left">
+      <h1>Panduan Poin Penting PSAJ Bahasa Indonesia Kelas XII</h1>
+      <p class="deck">Ringkasan cepat seluruh 30 soal PSAJ Bahasa Indonesia: <strong>Membaca dan Memirsa</strong> (21 soal) dan <strong>Menulis</strong> (9 soal), lengkap dengan poin wajib hafal dan contohnya. Disusun dari Kisi-Kisi PSAJ Bahasa Indonesia SMK Negeri 2 Pekalongan Tahun Ajaran 2026/2027.</p>
+    </div>
+    <div class="hero-right">
+      <div class="emphasis-num">30</div>
+      <p class="emphasis-sub"><strong>22 PG</strong> &middot; <strong>7 MCMA</strong> &middot; <strong>1 Benar-Salah</strong><br><strong>4 Bab</strong> &middot; Skor maksimal <strong>100</strong></p>
+    </div>
+  </header>
+
+  <!-- BAB 1: TEKS LHO & LAPORAN -->
+  <section class="sec-s grid" id="materi-indo-bab1">
+    <div class="full-col">
+      <h2>Bab 1: Teks LHO &amp; Laporan (No. 1&ndash;3, 18, 20&ndash;24)</h2>
+      <p class="measure">Sembilan soal tentang laporan hasil observasi dan laporan pada umumnya: pokok isi dan struktur teks LHO, kaidah kebahasaan, syarat dan jenis laporan, sistematika, serta kelengkapan laporan. Hafalkan <strong>struktur teks LHO</strong> dan <strong>sistematika laporan</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 1</td>
+              <td>Pokok isi teks LHO</td>
+              <td>Teks LHO mendeskripsikan objek secara <span class="formula">objektif dan faktual</span> berdasarkan hasil pengamatan</td>
+              <td>Yang dideskripsikan adalah objeknya secara keseluruhan, bukan hanya satu bagiannya; cari kalimat definisi umum di awal teks.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 2</td>
+              <td>Struktur teks LHO</td>
+              <td><span class="formula">Pernyataan umum &rarr; deskripsi bagian &rarr; deskripsi manfaat</span> (&rarr; simpulan)</td>
+              <td>Paragraf yang merinci ciri-ciri bagian tubuh atau bagian objek = deskripsi bagian; paragraf yang menjelaskan kegunaan objek = deskripsi manfaat.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 3</td>
+              <td>Kaidah kebahasaan teks LHO</td>
+              <td>Bahasa <span class="formula">lugas, denotatif, dan baku</span>; memakai istilah teknis dan kalimat definisi; syarat karya tulis ilmiah: faktual, objektif, sistematis, logis</td>
+              <td>Majas, makna konotatif, dan opini tanpa data melanggar syarat karya tulis ilmiah.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 18</td>
+              <td>Informasi teks LHO kebersihan</td>
+              <td>Cocokkan setiap pernyataan dengan <span class="formula">fakta dalam teks</span></td>
+              <td>Perhatikan kata penanda waktu (Jumat, bukan Senin), jumlah, dan tempat; jangan terkecoh pernyataan yang mirip tetapi mengubah satu detail kecil.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 20</td>
+              <td>Syarat laporan yang baik</td>
+              <td>Laporan yang baik bersifat <span class="formula">sistematis, faktual, objektif</span>, berbahasa jelas dan baku, serta datanya dapat dipertanggungjawabkan</td>
+              <td>Opini tanpa bukti pendukung bukan syarat laporan yang baik.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 21</td>
+              <td>Jenis laporan menurut waktu</td>
+              <td>Laporan <span class="formula">berkala</span>: disusun rutin (harian, mingguan, bulanan, tahunan); laporan <span class="formula">insidental</span>: disusun karena ada peristiwa khusus</td>
+              <td>Kata kunci soal: &ldquo;secara berkala&rdquo; = laporan berkala.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 22</td>
+              <td>Sistematika laporan</td>
+              <td><span class="formula">Halaman judul, kata pengantar, daftar isi, pendahuluan, isi, penutup, daftar pustaka, lampiran</span></td>
+              <td>Hafalkan urutannya dari atas ke bawah; pengecoh biasanya menukar posisi pendahuluan dan isi.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 23</td>
+              <td>Bagian pendahuluan (latar belakang)</td>
+              <td>Latar belakang berisi <span class="formula">alasan dan pentingnya masalah</span> yang dibahas serta tujuan penulisan laporan</td>
+              <td>Bedakan: hasil pengamatan ada di bagian isi, sumber ada di daftar pustaka, simpulan ada di penutup.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 24</td>
+              <td>Kelengkapan laporan</td>
+              <td><span class="formula">Daftar isi</span> memuat urutan bab, subbab, dan nomor halaman; daftar pustaka memuat sumber; lampiran memuat data pendukung</td>
+              <td>Kata kunci soal: &ldquo;urutan bab, subbab, dan nomor halaman&rdquo; = daftar isi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 2: TEKS ANEKDOT & NEGOSIASI -->
+  <section class="sec-s grid" id="materi-indo-bab2">
+    <div class="full-col">
+      <h2>Bab 2: Teks Anekdot &amp; Negosiasi (No. 4&ndash;7, 16, 19)</h2>
+      <p class="measure">Enam soal tentang anekdot dan negosiasi: etika kritik, nilai dan perilaku tokoh, isi dan kesepakatan negosiasi, serta makna sindiran. Hafalkan <strong>struktur teks negosiasi</strong> dan <strong>cara membaca sindiran</strong> dalam anekdot.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 4</td>
+              <td>Etika kritik dalam teks anekdot</td>
+              <td>Anekdot boleh mengkritik lewat humor, tetapi kritik dibatasi etika: <span class="formula">tidak menyerang SARA, bukan fitnah</span>, dan bertujuan memperbaiki</td>
+              <td>Kebebasan mengkritik dalam anekdot bukan kebebasan tanpa batas.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 5</td>
+              <td>Nilai &amp; perilaku tokoh anekdot</td>
+              <td>Perilaku positif: <span class="formula">jujur, menerima teguran, bertanggung jawab</span>; nilai yang diusung: kejujuran, kesopanan, tanggung jawab</td>
+              <td>Perilaku negatif (mencontek, mempermalukan orang) bukan jawaban, meski peristiwanya ada di dalam teks.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 6</td>
+              <td>Isi &amp; kesepakatan teks negosiasi</td>
+              <td>Catat <span class="formula">harga awal, tawaran, harga akhir, dan jumlah barang</span> dari dialog</td>
+              <td>Kesepakatan = harga akhir yang disetujui kedua pihak; dalam contoh ini Rp50.000 per kilogram untuk 2 kilogram.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 7</td>
+              <td>Struktur &amp; strategi negosiasi</td>
+              <td>Struktur: <span class="formula">orientasi &rarr; pengajuan &rarr; penawaran &rarr; persetujuan</span>; strategi: tawar-menawar bertahap; prinsip: kedua pihak mengalah</td>
+              <td>Negosiasi berhasil bila tercapai kesepakatan, meski harga berubah dari tawaran awal; penjual berhak menolak tawaran pembeli.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 16</td>
+              <td>Isi &amp; amanat teks anekdot</td>
+              <td>Amanat tersirat di balik kelakar: <span class="formula">teliti sebelum mengumpulkan pekerjaan</span>; terimalah teguran dengan lapang dada</td>
+              <td>Pernyataan yang tidak disebutkan dalam teks (misalnya nilai nol) pasti salah.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 19</td>
+              <td>Makna sindiran teks anekdot</td>
+              <td>Sindiran disampaikan lewat <span class="formula">humor atau kalimat kias</span>; pahami maksud tersirat, bukan arti harfiahnya</td>
+              <td>&ldquo;Kepala jangan ikut ketinggalan&rdquo; = sindiran agar selalu memakai helm demi keselamatan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 3: PUISI, BIOGRAFI, ULASAN & EKSPOSISI -->
+  <section class="sec-s grid" id="materi-indo-bab3">
+    <div class="full-col">
+      <h2>Bab 3: Puisi, Biografi, Ulasan &amp; Eksposisi (No. 8&ndash;15, 17)</h2>
+      <p class="measure">Sembilan soal tentang puisi, biografi, ulasan film dan novel, serta teks eksposisi. Hafalkan <strong>perbedaan metafora dan simile</strong>, <strong>biografi dan autobiografi</strong>, serta <strong>bagian-bagian ulasan</strong> (identitas, orientasi, sinopsis, analisis, evaluasi, simpulan).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 8</td>
+              <td>Biografi dan autobiografi</td>
+              <td>Biografi ditulis oleh <span class="formula">orang lain</span> (sudut pandang orang ketiga); autobiografi ditulis oleh <span class="formula">tokohnya sendiri</span> (sudut pandang orang pertama)</td>
+              <td>Kata kunci: &ldquo;ditulis oleh orang lain&rdquo; = biografi.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 9</td>
+              <td>Diksi dalam puisi</td>
+              <td><span class="formula">Diksi</span> = pemilihan kata; kata bermakna kias atau lambang dipilih penyair untuk memperkuat makna</td>
+              <td>Bedakan: rima = persamaan bunyi; tipografi = susunan baris; imaji = gambaran indra; amanat = pesan.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 10</td>
+              <td>Majas / gaya bahasa</td>
+              <td><span class="formula">Metafora</span>: membandingkan langsung tanpa kata penghubung; <span class="formula">simile</span>: memakai &ldquo;seperti/bagai&rdquo;; personifikasi: membendakan; hiperbola: melebih-lebihkan; metonimia: nama lain yang berasosiasi</td>
+              <td>Trik: ada kata &ldquo;seperti/bagai&rdquo; = simile; tanpa kata penghubung = metafora.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 11</td>
+              <td>Informasi dalam teks ulasan film</td>
+              <td>Periksa satu per satu pilihan jawaban terhadap isi ulasan; <span class="formula">informasi yang tidak disebutkan</span> itulah jawabannya</td>
+              <td>Jangan terkecoh oleh informasi yang memang ada di dalam teks.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 12</td>
+              <td>Kekurangan karya dalam ulasan</td>
+              <td>Bagian evaluasi ulasan memuat <span class="formula">kelebihan dan kekurangan</span> karya; kekurangan adalah hal yang dinilai kurang dari karya</td>
+              <td>Dalam contoh ini: alur berjalan lambat di bagian tengah.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 13</td>
+              <td>Opini evaluatif dalam ulasan</td>
+              <td>Opini harus <span class="formula">sesuai dengan isi ulasan</span>; opini yang bertentangan dengan isi ulasan adalah opini yang tidak sesuai</td>
+              <td>Ulasan menyatakan film layak ditonton, jadi opini &ldquo;tidak layak ditonton&rdquo; salah.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 14</td>
+              <td>Simpulan teks ulasan</td>
+              <td>Simpulan merangkum penilaian keseluruhan: <span class="formula">kelebihan + kekurangan + rekomendasi</span> (layak/tidak layak ditonton)</td>
+              <td>Simpulan yang tepat tidak melebih-lebihkan dan tidak bertentangan dengan isi ulasan.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 15</td>
+              <td>Teks eksposisi / argumentasi</td>
+              <td>Gagasan utama didukung fakta; pernyataan sesuai isi = yang <span class="formula">dinyatakan atau tersirat</span> dalam teks</td>
+              <td>Pernyataan yang bertentangan dengan teks atau melebih-lebihkan (misalnya &ldquo;sudah sepenuhnya&rdquo;) pasti salah.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 17</td>
+              <td>Sinopsis / ulasan novel</td>
+              <td>Sinopsis merangkum isi novel: <span class="formula">tokoh, latar, konflik, dan penyelesaian</span>; tema terlihat dari perjuangan tokoh</td>
+              <td>Cocokkan setiap pernyataan dengan isi sinopsis; pernyataan yang mengubah nasib tokoh (misalnya &ldquo;gagal&rdquo;) pasti salah.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 4: SURAT LAMARAN PEKERJAAN -->
+  <section class="sec-s grid" id="materi-indo-bab4">
+    <div class="full-col">
+      <h2>Bab 4: Surat Lamaran Pekerjaan (No. 25&ndash;30)</h2>
+      <p class="measure">Enam soal tentang surat lamaran pekerjaan: kebahasaan, alamat surat, sistematika, kalimat penutup, kalimat pembuka, dan pronomina. Hafalkan <strong>urutan sembilan unsur surat lamaran</strong> dan <strong>kaidah penulisan alamat</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 25</td>
+              <td>Kebahasaan surat lamaran</td>
+              <td>Kalimat penutup harus <span class="formula">santun, baku, dan tidak mendesak</span>; hindari kata yang terkesan memaksa seperti &ldquo;secepatnya&rdquo;</td>
+              <td>Kata ganti &ldquo;saya&rdquo; justru wajib dipakai pelamar; &ldquo;demikian&rdquo; dan &ldquo;terima kasih&rdquo; adalah bagian baku penutup.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 26</td>
+              <td>Alamat tujuan surat</td>
+              <td><span class="formula">&ldquo;Yth.&rdquo;</span> adalah singkatan sehingga memakai titik; baris-baris alamat <span class="formula">tidak diakhiri tanda baca</span> (koma/titik)</td>
+              <td>Penulisan huruf kapital seluruhnya dan tanda titik dua setelah &ldquo;Yth&rdquo; tidak sesuai kaidah.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 27</td>
+              <td>Sistematika surat lamaran</td>
+              <td>Urutan dari atas ke bawah: <span class="formula">tempat dan tanggal, nomor, lampiran, hal, alamat tujuan, salam pembuka, isi, salam penutup, tanda tangan dan nama jelas</span></td>
+              <td>Sembilan unsur; pengecoh biasanya menukar posisi salam pembuka dan alamat tujuan.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 28</td>
+              <td>Kalimat penutup surat lamaran</td>
+              <td>Paling santun dan baku: <span class="formula">ungkapkan harapan secara sopan, lalu ucapkan terima kasih</span>, tanpa mendesak</td>
+              <td>Kalimat yang terlalu santai, memohon, atau menuntut bukan pilihan yang tepat.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 29</td>
+              <td>Kalimat pembuka surat lamaran</td>
+              <td>Rujuk sumber informasi lowongan yang <span class="formula">jelas dan resmi</span>: pengumuman instansi, tanggal pengumuman, dan posisi yang dilamar</td>
+              <td>Sumber dari desas-desus atau alasan pribadi (&ldquo;butuh pekerjaan&rdquo;) tidak tepat untuk surat resmi.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 30</td>
+              <td>Pronomina dalam surat lamaran</td>
+              <td>Persona pertama tunggal yang baku dan sopan dalam surat resmi adalah <span class="formula">&ldquo;saya&rdquo;</span>; &ldquo;aku&rdquo; tidak formal, &ldquo;kami/kita&rdquo; jamak, &ldquo;beliau&rdquo; persona ketiga</td>
+              <td>Kata kunci soal: &ldquo;persona pertama tunggal&rdquo; = saya.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-dark" id="materi-indo-contoh">
+    <div class="grid">
+      <div class="full-col">
+        <h2>Tiga contoh analisis cepat untuk soal paling rawan salah</h2>
+      </div>
+
+      <div class="col-4">
+        <h3>1. Struktur Teks LHO (No. 2)</h3>
+        <p>Paragraf yang merinci ciri-ciri bagian objek = <strong>deskripsi bagian</strong>.<br>
+        Urutan struktur: <span class="formula-teal">pernyataan umum &rarr; deskripsi bagian &rarr; deskripsi manfaat</span>.<br>
+        Trik: kalau paragraf menjelaskan kegunaan objek, itu deskripsi manfaat, bukan deskripsi bagian.</p>
+      </div>
+
+      <div class="col-4">
+        <h3>2. Metafora vs Simile (No. 10)</h3>
+        <p>&ldquo;Hatinya membeku&rdquo; = <strong>metafora</strong> (membandingkan langsung tanpa kata penghubung).<br>
+        &ldquo;Hatinya seperti es&rdquo; = <strong>simile</strong> (memakai kata &ldquo;seperti&rdquo;).<br>
+        Trik: cari kata penghubung &ldquo;seperti/bagai/bak&rdquo; &mdash; ada = simile, tidak ada = metafora.</p>
+      </div>
+
+      <div class="col-4">
+        <h3>3. Sistematika Surat Lamaran (No. 27)</h3>
+        <p>Sembilan unsur dari atas ke bawah:<br>
+        <span class="formula-teal">tempat dan tanggal &rarr; nomor &rarr; lampiran &rarr; hal &rarr; alamat tujuan &rarr; salam pembuka &rarr; isi &rarr; salam penutup &rarr; tanda tangan dan nama jelas</span>.<br>
+        Trik: salam pembuka selalu setelah alamat tujuan; tanda tangan dan nama jelas selalu paling bawah.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="quote-note">Disusun berdasarkan Kisi-Kisi PSAJ Bahasa Indonesia Kelas 12 Tahun Ajaran 2026/2027 (30 soal: 22 PG, 7 MCMA, 1 Benar-Salah). Teks-teks stimulus dalam soal latihan ini adalah teks latihan singkat yang disusun mengikuti deskripsi kisi-kisi, bukan naskah soal ujian yang sebenarnya.</p>
+        </div>
+        <div class="materi-top" style="margin-top:28px">
+          <button class="btn btn-ghost" id="btn-materi-indo-back-2" type="button">&larr; Kembali ke Beranda</button>
+          <button class="btn btn-primary" id="btn-materi-indo-start-2" type="button" style="width:auto;flex:2">Mulai Ujian</button>
         </div>
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
       </section>
@@ -1792,9 +2156,176 @@
     ];
 
     var JAWA_BLOCKS = { berbicara: "Berbicara", menyimak: "Menyimak", menulis: "Menulis", membaca: "Membaca" };
+    var INDO_BLOCKS = { membaca: "Membaca dan Memirsa", menulis: "Menulis" };
+    var INDO_BANK = [
+      { block: "membaca", type: "pg", indicator: "Teks Laporan Hasil Observasi (LHO)",
+        stem: "<p>Elang Jawa (<em>Nisaetus bartelsi</em>) merupakan burung pemangsa yang hanya hidup di Pulau Jawa. Tubuhnya berukuran sedang, sekitar 60 cm, dengan jambul tegak dan bulu berwarna cokelat kehitaman. Elang Jawa hidup di hutan pegunungan dan memangsa burung kecil, mamalia kecil, serta reptil.</p><p>Hal yang dideskripsikan dalam teks tersebut adalah ....</p>",
+        options: ["habitat elang Jawa di Pulau Jawa", "ciri fisik elang Jawa", "elang Jawa sebagai burung pemangsa endemik Pulau Jawa", "cara elang Jawa berburu mangsa", "jumlah populasi elang Jawa saat ini"], answer: 2,
+        explain: "Teks laporan hasil observasi mendeskripsikan objeknya secara keseluruhan dan faktual. Teks ini tidak hanya menjelaskan habitat, ciri fisik, atau cara berburu, melainkan elang Jawa sebagai burung pemangsa yang endemik di Pulau Jawa; jumlah populasi pun tidak disebutkan dalam teks." },
+      { block: "membaca", type: "pg", indicator: "Struktur Teks LHO",
+        stem: "<p>Elang Jawa memiliki jambul tegak di kepalanya. Sayapnya lebar dan ekornya panjang, memudahkan burung ini bermanuver di antara pepohonan. Paruhnya yang kuat dan cakarnya yang tajam digunakan untuk menangkap mangsa.</p><p>Kutipan teks laporan hasil observasi tersebut merupakan bagian struktur ....</p>",
+        options: ["definisi umum", "deskripsi bagian", "deskripsi manfaat", "simpulan", "orientasi"], answer: 1,
+        explain: "Struktur teks LHO adalah pernyataan umum (definisi umum), deskripsi bagian, lalu deskripsi manfaat. Kutipan ini merinci ciri-ciri bagian tubuh elang Jawa (jambul, sayap, ekor, paruh, cakar), sehingga termasuk deskripsi bagian, bukan definisi umum yang menjelaskan pengertian objek secara umum." },
+      { block: "membaca", type: "pg", indicator: "Kaidah Kebahasaan Teks LHO",
+        stem: "<p>Perhatikan pernyataan berikut tentang bahasa dalam laporan hasil observasi. Bahasa laporan harus eksplisit, denotatif, dan lugas agar informasi tersampaikan dengan tepat.</p><p>Pernyataan berikut yang menunjukkan syarat karya tulis ilmiah yang terpenuhi adalah ....</p>",
+        options: ["Bahasa laporan bersifat denotatif, lugas, dan menggunakan ragam baku", "Bahasa laporan dipenuhi majas dan ungkapan bermakna konotatif", "Laporan disusun berdasarkan imajinasi dan opini penulis", "Laporan menggunakan bahasa sehari-hari yang tidak baku", "Laporan memuat data yang tidak dapat diverifikasi kebenarannya"], answer: 0,
+        explain: "Syarat karya tulis ilmiah antara lain bahasa yang lugas, denotatif, dan baku, serta isi yang faktual, objektif, dan sistematis. Majas dan makna konotatif, imajinasi, bahasa tidak baku, dan data yang tidak terverifikasi justru melanggar syarat karya tulis ilmiah." },
+      { block: "membaca", type: "pg", indicator: "Teks Anekdot (Etika Kritik)",
+        stem: "<p>Teks anekdot adalah cerita singkat yang lucu dan menghibur, tetapi sering kali menyimpan kritik terhadap suatu keadaan. Pernyataan berikut tentang kebebasan menyampaikan kritik dalam teks anekdot adalah benar, KECUALI ....</p>",
+        options: ["Kritik disampaikan dengan humor agar pesan tersampaikan tanpa menyinggung perasaan", "Kritik boleh ditujukan kepada siapa saja tanpa batas, termasuk menyerang suku dan agama", "Kritik dalam anekdot bertujuan memperbaiki keadaan, bukan menjatuhkan seseorang", "Kritik disampaikan secara tersirat melalui kelakar dan sindiran", "Kritik tetap harus memperhatikan etika dan kesopanan"], answer: 1,
+        explain: "Teks anekdot memang menjadi sarana kritik, tetapi kritik tetap dibatasi etika: tidak boleh menyerang SARA, tidak bersifat fitnah, dan disampaikan dengan humor agar tidak menyinggung. Kebebasan mengkritik dalam anekdot bukan kebebasan tanpa batas." },
+      { block: "membaca", type: "mcma", indicator: "Teks Anekdot (Nilai & Perilaku Tokoh)",
+        stem: "<p>Bacalah teks anekdot berjudul \u2018Ujian Nasional\u2019 berikut.</p><p>Hari itu Pak Budi, guru matematika, mengadakan ujian mendadak. Dodi yang semalam begadang menonton pertandingan lupa membawa alat tulis. Bukannya marah, Pak Budi meminjamkan pulpennya dan berkata, \u201cJangan ulangi lagi, ya. Ujian mengukur kejujuran, bukan sekadar nilai.\u201d Dodi pun mengerjakan soal dengan jujur, meski ada kesempatan mencontek jawaban teman. Ia mengangguk dan berjanji tidak akan mengulanginya.</p><p>Pernyataan yang menunjukkan perilaku positif tokoh dalam teks tersebut adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Dodi mencontek jawaban teman agar nilainya bagus",
+          "Pak Budi meminjamkan pulpen dan menegur Dodi dengan cara yang mendidik",
+          "Dodi mengerjakan soal dengan jujur meski ada kesempatan mencontek",
+          "Pak Budi mempermalukan Dodi di depan kelas agar jera",
+          "Dodi menerima teguran guru dan berjanji tidak mengulanginya"
+        ], answer: [1, 2, 4],
+        explain: "Perilaku positif tokoh: guru menegur dengan cara yang mendidik tanpa mempermalukan siswa, siswa mengerjakan ujian dengan jujur meski ada kesempatan mencontek, dan siswa menerima teguran serta berjanji memperbaiki diri. Mencontek dan mempermalukan siswa adalah perilaku negatif, bukan perilaku positif." },
+      { block: "membaca", type: "mcma", indicator: "Teks Negosiasi (Isi & Kesepakatan)",
+        stem: "<p>Bacalah dialog negosiasi jual beli cabai merah berikut.</p><p>Penjual: \u201cCabai merah sekilo enam puluh ribu, Bu.\u201d<br>Pembeli: \u201cEmpat puluh lima ribu saja, ya, Pak?\u201d<br>Penjual: \u201cLima puluh lima ribu, Bu, sudah paling murah.\u201d<br>Pembeli: \u201cLima puluh ribu, saya ambil dua kilo.\u201d<br>Penjual: \u201cBaiklah, Bu. Deal, dua kilo lima puluh ribu per kilo.\u201d</p><p>Pernyataan yang sesuai dengan isi dialog tersebut adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Pembeli menawar harga cabai merah dari Rp60.000 menjadi Rp45.000 per kilogram",
+          "Penjual dan pembeli sepakat pada harga Rp50.000 per kilogram",
+          "Pembeli membeli cabai merah sebanyak 2 kilogram",
+          "Penjual menolak semua tawaran pembeli dan tetap pada harga awal",
+          "Pembeli akhirnya membeli cabai merah seharga Rp60.000 per kilogram"
+        ], answer: [0, 1, 2],
+        explain: "Sesuai dialog, pembeli menawar dari Rp60.000 menjadi Rp45.000, penjual menawar balik Rp55.000, dan keduanya sepakat pada harga Rp50.000 per kilogram untuk 2 kilogram. Penjual tidak menolak semua tawaran dan harga akhir bukan Rp60.000 per kilogram." },
+      { block: "membaca", type: "bs", indicator: "Teks Negosiasi (Struktur & Strategi)",
+        stem: "<p>Perhatikan dialog negosiasi jual beli cabai merah berikut.</p><p>Penjual: \u201cCabai merah sekilo enam puluh ribu, Bu.\u201d<br>Pembeli: \u201cEmpat puluh lima ribu saja, ya, Pak?\u201d<br>Penjual: \u201cLima puluh lima ribu, Bu, sudah paling murah.\u201d<br>Pembeli: \u201cLima puluh ribu, saya ambil dua kilo.\u201d<br>Penjual: \u201cBaiklah, Bu. Deal, dua kilo lima puluh ribu per kilo.\u201d</p><p>Perhatikan pernyataan-pernyataan berikut tentang dialog tersebut.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Teks negosiasi tersebut memuat tahap pengajuan, penawaran, dan persetujuan.", "Penjual menggunakan strategi tawar-menawar dengan menurunkan harga secara bertahap.", "Kesepakatan tercapai karena kedua pihak sama-sama mengalah dari harga awalnya.", "Dalam negosiasi, pihak penjual tidak boleh menolak tawaran yang diajukan pembeli.", "Negosiasi tersebut gagal karena harga akhir tidak sesuai keinginan awal penjual."],
+        answer: [true, true, true, false, false],
+        explain: "Struktur teks negosiasi terdiri atas orientasi, pengajuan, penawaran, dan persetujuan; dalam dialog ini pengajuan dan penawaran terlihat dari tawar-menawar harga yang berakhir dengan kesepakatan. Penjual menurunkan harga secara bertahap dari Rp60.000 menjadi Rp55.000 lalu Rp50.000, sedangkan pembeli menaikkan tawarannya, sehingga kesepakatan tercapai. Penjual berhak menolak tawaran pembeli, dan negosiasi dikatakan berhasil bila tercapai kesepakatan, meskipun harga akhirnya berbeda dari keinginan awal." },
+      { block: "membaca", type: "pg", indicator: "Teks Biografi dan Autobiografi",
+        stem: "<p>Teks biografi adalah teks yang menceritakan riwayat hidup seseorang yang ditulis oleh orang lain. Perbedaan utama antara teks biografi dan teks autobiografi terletak pada ....</p>",
+        options: ["tokoh yang diceritakan dalam teks", "penulis dan sudut pandang yang digunakan", "panjang pendeknya teks yang ditulis", "ragam bahasa yang dipakai penulis", "latar waktu terjadinya peristiwa"], answer: 1,
+        explain: "Perbedaan utama biografi dan autobiografi terletak pada penulis dan sudut pandangnya: biografi ditulis oleh orang lain dengan sudut pandang orang ketiga, sedangkan autobiografi ditulis oleh tokoh itu sendiri dengan sudut pandang orang pertama. Tokoh, panjang teks, ragam bahasa, dan latar waktu bukan pembeda utama keduanya." },
+      { block: "membaca", type: "pg", indicator: "Teks Puisi (Unsur Fisik: Diksi)",
+        stem: "<p>Dalam puisi, penyair memilih kata-kata yang memiliki makna kias atau lambang, misalnya \u2018hati yang membeku\u2019 untuk menggambarkan kekecewaan yang mendalam. Pemilihan kata yang tepat dan bermakna kias dalam puisi disebut ....</p>",
+        options: ["rima", "tipografi", "diksi", "imaji", "amanat"], answer: 2,
+        explain: "Diksi adalah pemilihan kata yang tepat dalam puisi, termasuk kata-kata yang bermakna kias atau lambang. Rima adalah persamaan bunyi, tipografi adalah susunan baris puisi, imaji adalah gambaran yang membangkitkan kesan indra, dan amanat adalah pesan yang disampaikan penyair." },
+      { block: "membaca", type: "pg", indicator: "Teks Puisi (Majas/Gaya Bahasa)",
+        stem: "<p>Gaya bahasa yang membandingkan dua hal yang berbeda secara langsung tanpa menggunakan kata penghubung seperti \u2018seperti\u2019 atau \u2018bagai\u2019 disebut ....</p>",
+        options: ["simile", "metafora", "personifikasi", "hiperbola", "metonimia"], answer: 1,
+        explain: "Metafora membandingkan dua hal secara langsung tanpa kata penghubung, misalnya \u2018hatinya membeku\u2019. Simile memakai kata penghubung seperti \u2018seperti\u2019 atau \u2018bagai\u2019, personifikasi memberikan sifat manusia pada benda, hiperbola melebih-lebihkan, dan metonimia menyebut sesuatu dengan nama lain yang berasosiasi dengannya." },
+      { block: "membaca", type: "pg", indicator: "Teks Ulasan/Resensi Film",
+        stem: "<p>Film \u201cBila Esok Ibu Tiada\u201d (2024) mengisahkan Rahmi, ibu empat anak yang berjuang membesarkan anak-anaknya seorang diri setelah suaminya meninggal. Akting para pemainnya kuat dan mengharukan, terutama pemeran ibu yang tampil sangat natural. Sayangnya, alur film berjalan lambat di bagian tengah sehingga penonton mudah bosan. Meski begitu, film ini tetap layak ditonton karena pesan moralnya yang kuat tentang kasih sayang seorang ibu.</p><p>Informasi yang tidak disampaikan dalam ulasan tersebut adalah ....</p>",
+        options: ["judul dan tahun pembuatan film", "nama sutradara film", "kekurangan film yang diulas", "pesan moral yang disampaikan film", "gambaran isi cerita film"], answer: 1,
+        explain: "Ulasan tersebut menyampaikan judul dan tahun film, gambaran isi cerita, kelebihan akting, kekurangan alur yang lambat, serta pesan moral tentang kasih sayang ibu. Nama sutradara film tidak disebutkan sama sekali dalam ulasan." },
+      { block: "membaca", type: "pg", indicator: "Teks Ulasan Film (Kekurangan Karya)",
+        stem: "<p>Film \u201cBila Esok Ibu Tiada\u201d (2024) mengisahkan Rahmi, ibu empat anak yang berjuang membesarkan anak-anaknya seorang diri setelah suaminya meninggal. Akting para pemainnya kuat dan mengharukan, terutama pemeran ibu yang tampil sangat natural. Sayangnya, alur film berjalan lambat di bagian tengah sehingga penonton mudah bosan. Meski begitu, film ini tetap layak ditonton karena pesan moralnya yang kuat tentang kasih sayang seorang ibu.</p><p>Kekurangan film yang diulas dalam bacaan tersebut adalah ....</p>",
+        options: ["Akting para pemainnya kurang natural", "Pesan moral film dinilai lemah", "Alur film berjalan lambat di bagian tengah", "Jumlah pemain film terlalu sedikit", "Latar tempat film tidak menarik"], answer: 2,
+        explain: "Bagian evaluasi dalam ulasan memuat kelebihan dan kekurangan karya. Kekurangan film ini adalah alur yang berjalan lambat di bagian tengah sehingga penonton mudah bosan; akting justru dipuji kuat dan natural, dan pesan moralnya dinilai kuat." },
+      { block: "membaca", type: "pg", indicator: "Teks Ulasan Film (Opini Evaluatif)",
+        stem: "<p>Film \u201cBila Esok Ibu Tiada\u201d (2024) mengisahkan Rahmi, ibu empat anak yang berjuang membesarkan anak-anaknya seorang diri setelah suaminya meninggal. Akting para pemainnya kuat dan mengharukan, terutama pemeran ibu yang tampil sangat natural. Sayangnya, alur film berjalan lambat di bagian tengah sehingga penonton mudah bosan. Meski begitu, film ini tetap layak ditonton karena pesan moralnya yang kuat tentang kasih sayang seorang ibu.</p><p>Pernyataan opini berikut yang tidak sesuai dengan isi ulasan adalah ....</p>",
+        options: ["Akting para pemain film ini kuat dan mengharukan", "Film ini tidak layak ditonton karena membosankan", "Pesan moral film ini kuat dan menyentuh", "Alur film berjalan lambat di bagian tengah", "Pemeran ibu tampil sangat natural"], answer: 1,
+        explain: "Opini harus sesuai dengan isi ulasan. Ulasan menyatakan film tetap layak ditonton karena pesan moralnya yang kuat, sehingga opini bahwa film tidak layak ditonton karena membosankan bertentangan dengan isi ulasan; empat pernyataan lainnya sesuai dengan isi ulasan." },
+      { block: "membaca", type: "pg", indicator: "Teks Ulasan Film (Simpulan)",
+        stem: "<p>Film \u201cBila Esok Ibu Tiada\u201d (2024) mengisahkan Rahmi, ibu empat anak yang berjuang membesarkan anak-anaknya seorang diri setelah suaminya meninggal. Akting para pemainnya kuat dan mengharukan, terutama pemeran ibu yang tampil sangat natural. Sayangnya, alur film berjalan lambat di bagian tengah sehingga penonton mudah bosan. Meski begitu, film ini tetap layak ditonton karena pesan moralnya yang kuat tentang kasih sayang seorang ibu.</p><p>Berdasarkan ulasan tersebut, simpulan yang tepat adalah ....</p>",
+        options: ["Film ini gagal total dan tidak memiliki kelebihan apa pun", "Film ini layak ditonton karena aktingnya kuat dan pesan moralnya mendalam, meski alurnya lambat", "Film ini hanya cocok ditonton oleh anak-anak", "Film ini sebaiknya tidak diedarkan di bioskop", "Film ini tidak memiliki pesan moral sama sekali"], answer: 1,
+        explain: "Simpulan merangkum penilaian keseluruhan dalam ulasan: film layak ditonton karena akting yang kuat dan pesan moral yang mendalam, meskipun alurnya lambat di bagian tengah. Simpulan lain bertentangan dengan isi ulasan atau melebih-lebihkan penilaian." },
+      { block: "membaca", type: "mcma", indicator: "Teks Eksposisi/Argumentasi",
+        stem: "<p>Penggunaan transportasi umum memiliki banyak manfaat. Selain menghemat biaya perjalanan, transportasi umum juga mengurangi kemacetan dan polusi udara di perkotaan. Dengan beralih ke bus atau kereta, masyarakat turut menjaga lingkungan. Namun, kenyamanan dan ketepatan waktu transportasi umum masih perlu ditingkatkan agar semakin banyak warga yang beralih dari kendaraan pribadi.</p><p>Pernyataan yang sesuai dengan isi teks tersebut adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Transportasi umum dapat menghemat biaya perjalanan",
+          "Transportasi umum membantu mengurangi kemacetan dan polusi udara",
+          "Beralih ke transportasi umum merupakan salah satu cara menjaga lingkungan",
+          "Transportasi umum sudah sepenuhnya nyaman dan tepat waktu",
+          "Kendaraan pribadi lebih ramah lingkungan daripada transportasi umum"
+        ], answer: [0, 1, 2],
+        explain: "Tiga pernyataan pertama sesuai isi teks: transportasi umum menghemat biaya, mengurangi kemacetan dan polusi udara, serta menjaga lingkungan. Teks justru menyatakan kenyamanan dan ketepatan waktu transportasi umum masih perlu ditingkatkan, dan kendaraan pribadi tidak disebut lebih ramah lingkungan." },
+      { block: "membaca", type: "mcma", indicator: "Teks Anekdot (Isi & Amanat)",
+        stem: "<p>Saat ujian bahasa Indonesia, Rian baru sadar setelah mengumpulkan lembar jawaban bahwa ia lupa menulis nama. Ia berlari ke ruang guru sambil berkata, \u201cBu, nama saya ketinggalan di rumah!\u201d Bu Sari tersenyum, \u201cNama tidak bisa ketinggalan, Rian. Yang ketinggalan itu tulisanmu.\u201d Rian pun tersipu dan berjanji akan lebih teliti.</p><p>Pernyataan yang sesuai dengan isi dan pesan cerita tersebut adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Rian lupa menulis nama pada lembar jawaban ujiannya",
+          "Bu Sari memarahi Rian dengan keras di depan teman-temannya",
+          "Bu Sari menanggapi kelalaian Rian dengan humor yang mendidik",
+          "Rian berjanji akan lebih teliti pada ujian berikutnya",
+          "Rian mendapat nilai nol karena tidak menulis nama"
+        ], answer: [0, 2, 3],
+        explain: "Sesuai isi teks, Rian lupa menulis nama, Bu Sari menanggapinya dengan humor yang mendidik, dan Rian berjanji akan lebih teliti — amanatnya, telitilah sebelum mengumpulkan pekerjaan dan terimalah teguran dengan lapang dada. Bu Sari tidak memarahi Rian dengan keras, dan tidak disebutkan bahwa Rian mendapat nilai nol." },
+      { block: "membaca", type: "mcma", indicator: "Teks Ulasan/Sinopsis Novel",
+        stem: "<p>Novel ini mengisahkan Rara, gadis dari keluarga sederhana yang bercita-cita menjadi dokter. Dengan tekad yang kuat, ia belajar giat hingga berhasil meraih beasiswa kedokteran. Namun, di tengah jalan ia harus menghadapi berbagai rintangan, termasuk keraguan dari orang-orang di sekitarnya. Berkat dukungan ibunya, Rara akhirnya lolos seleksi dan melangkah menuju impiannya.</p><p>Pernyataan yang sesuai dengan isi sinopsis novel tersebut adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Rara berasal dari keluarga sederhana dan bercita-cita menjadi dokter",
+          "Rara meraih beasiswa kedokteran karena belajar dengan giat",
+          "Rara tidak pernah menghadapi rintangan dalam meraih impiannya",
+          "Dukungan ibunya membantu Rara lolos seleksi beasiswa",
+          "Rara gagal meraih beasiswa dan berhenti bermimpi"
+        ], answer: [0, 1, 3],
+        explain: "Sinopsis menunjukkan Rara berasal dari keluarga sederhana, berjuang lewat belajar giat hingga meraih beasiswa kedokteran, menghadapi rintangan dan keraguan orang-orang di sekitarnya, lalu lolos seleksi berkat dukungan ibunya. Rara tidak gagal meraih beasiswa dan tidak pernah berhenti bermimpi." },
+      { block: "membaca", type: "mcma", indicator: "Teks Laporan Hasil Observasi (LHO) \u2014 No. 18",
+        stem: "<p>Kebersihan lingkungan di SMK Harapan Bangsa terjaga dengan baik. Setiap kelas memiliki jadwal piket yang dilaksanakan secara bergiliran. Sampah dipilah ke dalam tempat sampah organik dan anorganik. Halaman sekolah bersih karena setiap Jumat diadakan kerja bakti. Kantin sekolah menyediakan tempat cuci tangan dan menjaga kebersihan peralatan makan.</p><p>Pernyataan yang sesuai dengan fakta dalam teks tersebut adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Setiap kelas di SMK Harapan Bangsa memiliki jadwal piket yang dilaksanakan secara bergiliran",
+          "Sampah di sekolah dipilah menjadi sampah organik dan anorganik",
+          "Kerja bakti membersihkan halaman sekolah diadakan setiap hari Senin",
+          "Halaman sekolah bersih karena kerja bakti diadakan setiap Jumat",
+          "Kantin sekolah tidak menyediakan tempat cuci tangan"
+        ], answer: [0, 1, 3],
+        explain: "Sesuai fakta dalam teks, setiap kelas memiliki jadwal piket bergiliran, sampah dipilah menjadi organik dan anorganik, dan kerja bakti diadakan setiap Jumat sehingga halaman sekolah bersih. Kerja bakti bukan diadakan hari Senin, dan kantin justru menyediakan tempat cuci tangan." },
+      { block: "membaca", type: "mcma", indicator: "Teks Anekdot (Makna Sindiran)",
+        stem: "<p>Di lampu merah, seorang polisi memberhentikan pengendara motor yang tidak memakai helm. \u201cMaaf, Pak, helm saya ketinggalan,\u201d kata pengendara itu. Polisi itu tersenyum, \u201cKalau helm ketinggalan, kepala Bapak jangan ikut ketinggalan.\u201d Pengendara itu pun tersipu dan berjanji akan selalu memakai helm.</p><p>Pernyataan yang sesuai dengan isi dan sindiran teks tersebut adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Pengendara motor diberhentikan karena tidak memakai helm",
+          "Polisi menghukum pengendara dengan denda yang besar",
+          "Sindiran polisi bermaksud mengingatkan pentingnya memakai helm demi keselamatan",
+          "Pengendara berjanji akan selalu memakai helm",
+          "Polisi membiarkan pengendara melanjutkan perjalanan tanpa teguran"
+        ], answer: [0, 2, 3],
+        explain: "Anekdot menyindir lewat humor: helm melindungi kepala, sehingga kalimat \u201ckepala Bapak jangan ikut ketinggalan\u201d adalah sindiran agar pengendara selalu memakai helm demi keselamatan. Tidak disebutkan adanya denda, dan polisi tidak membiarkan pengendara pergi tanpa teguran." },
+      { block: "membaca", type: "pg", indicator: "Teks Laporan (Syarat Laporan)",
+        stem: "<p>Berikut ini yang bukan merupakan sifat atau syarat laporan yang baik adalah ....</p>",
+        options: ["Disusun secara sistematis dan logis", "Berdasarkan fakta dan data yang benar", "Menggunakan bahasa yang jelas dan baku", "Memuat opini penulis tanpa bukti pendukung", "Disajikan secara objektif dan dapat dipertanggungjawabkan"], answer: 3,
+        explain: "Laporan yang baik bersifat sistematis, faktual, objektif, dan berbahasa jelas dan baku, serta datanya dapat dipertanggungjawabkan. Opini penulis tanpa bukti pendukung justru melanggar syarat laporan yang baik." },
+      { block: "membaca", type: "pg", indicator: "Teks Laporan (Jenis Laporan)",
+        stem: "<p>Laporan yang disusun secara berkala, misalnya mingguan, bulanan, atau tahunan, disebut laporan ....</p>",
+        options: ["laporan insidental", "laporan berkala", "laporan lisan", "laporan penelitian", "laporan keuangan"], answer: 1,
+        explain: "Laporan berkala disusun secara rutin dalam jangka waktu tertentu, misalnya harian, mingguan, bulanan, atau tahunan. Laporan insidental disusun karena ada peristiwa khusus, sedangkan laporan lisan, laporan penelitian, dan laporan keuangan dibedakan berdasarkan bentuk, tujuan, atau isinya." },
+      { block: "menulis", type: "pg", indicator: "Teks Laporan (Sistematika)",
+        stem: "<p>Urutan bagian laporan yang sistematis adalah ....</p>",
+        options: ["Isi, pendahuluan, penutup, daftar isi, kata pengantar", "Kata pengantar, daftar isi, pendahuluan, isi, penutup, daftar pustaka, lampiran", "Daftar pustaka, pendahuluan, isi, penutup, lampiran, kata pengantar, daftar isi", "Pendahuluan, daftar pustaka, isi, kata pengantar, penutup, daftar isi, lampiran", "Lampiran, isi, pendahuluan, penutup, daftar pustaka, daftar isi, kata pengantar"], answer: 1,
+        explain: "Sistematika laporan yang logis dari atas ke bawah adalah halaman judul, kata pengantar, daftar isi, pendahuluan (latar belakang dan tujuan), isi atau pembahasan, penutup (simpulan dan saran), daftar pustaka, dan lampiran." },
+      { block: "menulis", type: "pg", indicator: "Teks Laporan (Bagian Pendahuluan)",
+        stem: "<p>Bagian latar belakang dalam laporan berisi penjelasan tentang ....</p>",
+        options: ["hasil pengamatan yang disajikan secara rinci", "alasan dan pentingnya masalah yang dibahas dalam laporan", "daftar sumber yang digunakan dalam penyusunan laporan", "simpulan dan saran dari penulis laporan", "urutan bab, subbab, beserta nomor halamannya"], answer: 1,
+        explain: "Latar belakang menjelaskan alasan dan pentingnya masalah yang dibahas serta tujuan penulisan laporan, sehingga pembaca memahami mengapa laporan disusun. Hasil pengamatan ada di bagian isi, sumber ada di daftar pustaka, simpulan ada di penutup, dan urutan bab ada di daftar isi." },
+      { block: "menulis", type: "pg", indicator: "Teks Laporan (Kelengkapan Laporan)",
+        stem: "<p>Halaman yang memuat urutan bab, subbab, dan nomor halaman dalam laporan disebut ....</p>",
+        options: ["kata pengantar", "daftar pustaka", "daftar isi", "lampiran", "halaman judul"], answer: 2,
+        explain: "Daftar isi memuat urutan bab, subbab, beserta nomor halamannya. Kata pengantar berisi ucapan terima kasih dan pengantar penulis, daftar pustaka berisi sumber yang digunakan, lampiran berisi data pendukung, dan halaman judul berisi identitas laporan." },
+      { block: "menulis", type: "pg", indicator: "Surat Lamaran Pekerjaan (Kebahasaan)",
+        stem: "<p>Perhatikan kalimat penutup surat lamaran pekerjaan berikut.</p><p>\u201cDemikian surat lamaran ini saya buat. Saya berharap Bapak dapat menerima saya secepatnya. Atas perhatian Bapak, saya ucapkan terima kasih.\u201d</p><p>Kesalahan kebahasaan pada kalimat penutup tersebut terletak pada ....</p>",
+        options: ["penggunaan kata \u201csecepatnya\u201d yang terkesan mendesak pihak perusahaan", "penggunaan kata ganti \u201csaya\u201d oleh pelamar", "penggunaan kata \u201cdemikian\u201d di awal kalimat", "penggunaan ucapan \u201cterima kasih\u201d di akhir kalimat", "penggunaan huruf kapital pada kata \u201cBapak\u201d"], answer: 0,
+        explain: "Kalimat penutup surat lamaran harus santun, baku, dan tidak mendesak; kata \u201csecepatnya\u201d terkesan memaksa perusahaan segera memutuskan. Kata ganti \u201csaya\u201d justru wajib dipakai pelamar, \u201cdemikian\u201d dan \u201cterima kasih\u201d adalah bagian baku penutup surat, dan penulisan \u201cBapak\u201d dengan huruf kapital sudah benar." },
+      { block: "menulis", type: "pg", indicator: "Surat Lamaran Pekerjaan (Alamat Surat)",
+        stem: "<p>Perhatikan lima variasi penulisan alamat tujuan surat lamaran pekerjaan berikut. Penulisan alamat surat lamaran pekerjaan yang tepat dan efektif sesuai kaidah bahasa Indonesia adalah ....</p>",
+        options: ["Yth Kepala HRD PT Maju Jaya<br>Jl. Merdeka No. 10<br>Pekalongan", "Yth. Kepala HRD PT Maju Jaya<br>Jl. Merdeka No. 10<br>Pekalongan", "Kepada Yth: Kepala HRD PT Maju Jaya<br>Jl. Merdeka No. 10<br>Pekalongan", "YTH. KEPALA HRD PT MAJU JAYA<br>JL. MERDEKA NO. 10<br>PEKALONGAN", "Yth. Kepala HRD PT Maju Jaya,<br>Jl. Merdeka No. 10,<br>Pekalongan."], answer: 1,
+        explain: "\u201cYth.\u201d adalah singkatan sehingga memakai titik, dan baris-baris alamat tidak diakhiri tanda baca (koma atau titik). Penulisan tanpa titik setelah \u201cYth\u201d, tanda titik dua setelah \u201cYth\u201d, huruf kapital seluruhnya, serta koma dan titik di akhir baris alamat tidak sesuai kaidah PUEBI/EYD." },
+      { block: "menulis", type: "pg", indicator: "Surat Lamaran Pekerjaan (Sistematika)",
+        stem: "<p>Berikut ini sembilan unsur surat lamaran pekerjaan yang disusun secara acak: tempat dan tanggal surat, nomor surat, lampiran, hal, alamat tujuan, salam pembuka, isi surat, salam penutup, tanda tangan dan nama jelas. Urutan sistematika surat lamaran pekerjaan dari atas ke bawah yang tepat adalah ....</p>",
+        options: ["Alamat tujuan, salam pembuka, tempat dan tanggal surat, isi surat, lampiran, hal, salam penutup, tanda tangan dan nama jelas, nomor surat", "Salam pembuka, isi surat, tempat dan tanggal surat, alamat tujuan, lampiran, hal, nomor surat, salam penutup, tanda tangan dan nama jelas", "Tempat dan tanggal surat, nomor surat, lampiran, hal, alamat tujuan, salam pembuka, isi surat, salam penutup, tanda tangan dan nama jelas", "Isi surat, salam pembuka, salam penutup, tempat dan tanggal surat, alamat tujuan, nomor surat, lampiran, hal, tanda tangan dan nama jelas", "Tanda tangan dan nama jelas, salam penutup, isi surat, salam pembuka, alamat tujuan, hal, lampiran, nomor surat, tempat dan tanggal surat"], answer: 2,
+        explain: "Urutan baku surat lamaran pekerjaan dari atas ke bawah adalah tempat dan tanggal surat, nomor surat, lampiran, hal, alamat tujuan, salam pembuka, isi surat, salam penutup, lalu tanda tangan dan nama jelas. Salam pembuka selalu terletak setelah alamat tujuan, dan tanda tangan beserta nama jelas selalu berada paling bawah." },
+      { block: "menulis", type: "pg", indicator: "Surat Lamaran Pekerjaan (Kalimat Penutup)",
+        stem: "<p>Kalimat penutup surat lamaran pekerjaan yang paling santun dan baku adalah ....</p>",
+        options: ["Saya tunggu kabar baiknya secepat mungkin ya, Pak", "Demikian surat lamaran ini, semoga saya segera diterima", "Besar harapan saya untuk dapat diterima dan bekerja di perusahaan yang Bapak/Ibu pimpin. Atas perhatian Bapak/Ibu, saya mengucapkan terima kasih", "Kalau Bapak/Ibu tidak keberatan, tolong terima saya bekerja di sini", "Saya harap surat ini segera dibalas. Terima kasih"], answer: 2,
+        explain: "Kalimat penutup yang santun dan baku mengungkapkan harapan secara sopan dan mengucapkan terima kasih tanpa mendesak pihak perusahaan. Pilihan lain terlalu santai, terkesan memaksa, atau memohon sehingga tidak sesuai dengan ragam bahasa surat resmi." },
+      { block: "menulis", type: "pg", indicator: "Surat Lamaran Pekerjaan (Kalimat Pembuka)",
+        stem: "<p>Kalimat pembuka surat lamaran pekerjaan yang merujuk pada pengumuman resmi instansi adalah ....</p>",
+        options: ["Saya dengar dari teman bahwa perusahaan Bapak sedang membutuhkan karyawan", "Dengan hormat, saya yang bertanda tangan di bawah ini bermaksud melamar pekerjaan", "Berdasarkan pengumuman lowongan pekerjaan PT Maju Jaya pada tanggal 5 November 2026, saya mengajukan lamaran untuk mengisi posisi staf administrasi", "Saya melihat lowongan ini di media sosial dan langsung tertarik untuk melamar", "Saya menulis surat ini karena saya sangat membutuhkan pekerjaan secepatnya"], answer: 2,
+        explain: "Kalimat pembuka surat lamaran yang baik merujuk sumber informasi lowongan yang jelas dan resmi, yaitu pengumuman instansi beserta tanggal dan posisi yang dilamar. Sumber dari desas-desus, media sosial yang tidak jelas, atau alasan pribadi seperti membutuhkan pekerjaan, tidak tepat untuk surat resmi." },
+      { block: "menulis", type: "pg", indicator: "Surat Lamaran Pekerjaan (Kebahasaan) \u2014 No. 30",
+        stem: "<p>Dalam surat lamaran pekerjaan, kata ganti orang pertama tunggal yang wajib digunakan pelamar adalah ....</p>",
+        options: ["aku", "saya", "kami", "kita", "beliau"], answer: 1,
+        explain: "Dalam surat resmi, pronomina persona pertama tunggal yang baku dan sopan adalah \u201csaya\u201d. Kata \u201caku\u201d bersifat tidak formal, \u201ckami\u201d dan \u201ckita\u201d adalah pronomina jamak, sedangkan \u201cbeliau\u201d adalah pronomina persona ketiga." }
+    ];
     var SUBJECTS = {
       pp: { bank: QUESTION_BANK, blocks: BLOCKS, order: ["pancasila", "uud", "bhinneka", "nkri"], examMinutes: 75 },
-      jawa: { bank: JAWA_BANK, blocks: JAWA_BLOCKS, order: ["berbicara", "menyimak", "menulis", "membaca"], examMinutes: 60 }
+      jawa: { bank: JAWA_BANK, blocks: JAWA_BLOCKS, order: ["berbicara", "menyimak", "menulis", "membaca"], examMinutes: 60 },
+      indo: { bank: INDO_BANK, blocks: INDO_BLOCKS, order: ["membaca", "menulis"], examMinutes: 75 }
     };
     var SUBJECT = "pp";
     var BLOCK_ORDER = SUBJECTS.pp.order;
@@ -1850,7 +2381,7 @@
       if (a === undefined || a === null) return false;
       var item = QUESTIONS[q];
       if (item.type === "mcma") return a.length > 0;
-      if (item.type === "bs") return a.length === 3 && a.every(function (v) { return v === true || v === false; });
+      if (item.type === "bs") return a.length === item.options.length && a.every(function (v) { return v === true || v === false; });
       if (item.type === "isian") return String(a).trim() !== "";
       return true;
     }
@@ -1869,12 +2400,14 @@
     function showScreen(name) {
       $("screen-hub").classList.toggle("hidden", name !== "hub");
       $("screen-jawa").classList.toggle("hidden", name !== "jawa");
+      $("screen-indo").classList.toggle("hidden", name !== "indo");
       $("screen-empty").classList.toggle("hidden", name !== "empty");
       $("screen-start").classList.toggle("hidden", name !== "start");
       $("screen-exam").classList.toggle("hidden", name !== "exam");
       $("screen-result").classList.toggle("hidden", name !== "result");
       $("screen-materi").classList.toggle("hidden", name !== "materi");
       $("screen-materi-jawa").classList.toggle("hidden", name !== "materi-jawa");
+      $("screen-materi-indo").classList.toggle("hidden", name !== "materi-indo");
       window.scrollTo(0, 0);
     }
 
@@ -1949,9 +2482,10 @@
         }
         html += '</div>';
       } else if (q.type === "bs") {
-        var bsAns = answers[current] || [null, null, null];
-        html += '<p class="mcma-note">Nilai setiap pernyataan: pilih Benar atau Salah. Soal benar bila ketiga penilaianmu tepat.</p>';
-        for (var s = 0; s < 3; s++) {
+        var bsAns = (answers[current] || []).slice();
+        while (bsAns.length < q.options.length) bsAns.push(null);
+        html += '<p class="mcma-note">Nilai setiap pernyataan: pilih Benar atau Salah. Soal benar bila semua penilaianmu tepat.</p>';
+        for (var s = 0; s < q.options.length; s++) {
           html += '<div class="bs-row"><div class="bs-stmt">' + (s + 1) + '. ' + q.options[s] + '</div>' +
             '<div class="bs-btns">' +
             '<button type="button" class="bs-btn' + (bsAns[s] === true ? " on-benar" : "") + '" data-bs="' + s + '" data-val="true">Benar</button>' +
@@ -1976,7 +2510,8 @@
       var bsBtns = document.querySelectorAll(".bs-btn");
       for (var b = 0; b < bsBtns.length; b++) {
         bsBtns[b].addEventListener("click", function () {
-          var arr = answers[current] ? answers[current].slice() : [null, null, null];
+          var arr = (answers[current] || []).slice();
+          while (arr.length < QUESTIONS[current].options.length) arr.push(null);
           arr[parseInt(this.getAttribute("data-bs"), 10)] = this.getAttribute("data-val") === "true";
           answers[current] = arr;
           renderQuestion();
@@ -2189,7 +2724,7 @@
       return Object.keys(inds).length;
     }
     function syncStartButtons() {
-      [["pp", "btn-start-card", "btn-all-card"], ["jawa", "btn-jawa-start-card", "btn-jawa-all-card"]].forEach(function (cfg) {
+      [["pp", "btn-start-card", "btn-all-card"], ["jawa", "btn-jawa-start-card", "btn-jawa-all-card"], ["indo", "btn-indo-start-card", "btn-indo-all-card"]].forEach(function (cfg) {
         var examBtn = $(cfg[1]), allBtn = $(cfg[2]);
         if (!examBtn || !allBtn) return;
         if (examCount(cfg[0]) === SUBJECTS[cfg[0]].bank.length) {
@@ -2211,8 +2746,8 @@
         return parseFloat(norm) === parseFloat(q.answer);
       }
       if (q.type === "bs") {
-        if (!a || a.length !== 3) return false;
-        for (var i = 0; i < 3; i++) if (a[i] !== q.answer[i]) return false;
+        if (!a || a.length !== q.answer.length) return false;
+        for (var i = 0; i < q.answer.length; i++) if (a[i] !== q.answer[i]) return false;
         return true;
       }
       if (q.type === "mcma") {
@@ -2340,6 +2875,7 @@
     $("btn-materi-start-2").addEventListener("click", function () { openStartConfirm("pp", "exam"); });
     $("btn-hub-pp").addEventListener("click", function () { showScreen("start"); });
     $("btn-hub-jawa").addEventListener("click", function () { showScreen("jawa"); });
+    $("btn-hub-indo").addEventListener("click", function () { showScreen("indo"); });
     $("btn-start-hub").addEventListener("click", function () { showScreen("hub"); });
     $("btn-jawa-hub").addEventListener("click", function () { showScreen("hub"); });
     $("btn-jawa-pp").addEventListener("click", function () { showScreen("start"); });
@@ -2352,6 +2888,14 @@
     $("btn-materi-jawa-back-2").addEventListener("click", function () { showScreen("jawa"); });
     $("btn-materi-jawa-start").addEventListener("click", function () { openStartConfirm("jawa", "exam"); });
     $("btn-materi-jawa-start-2").addEventListener("click", function () { openStartConfirm("jawa", "exam"); });
+    $("btn-indo-hub").addEventListener("click", function () { showScreen("hub"); });
+    $("btn-indo-start-card").addEventListener("click", function () { openStartConfirm("indo", "exam"); });
+    $("btn-indo-all-card").addEventListener("click", function () { openStartConfirm("indo", "all"); });
+    $("btn-materi-indo-card").addEventListener("click", function () { showScreen("materi-indo"); });
+    $("btn-materi-indo-back").addEventListener("click", function () { showScreen("indo"); });
+    $("btn-materi-indo-back-2").addEventListener("click", function () { showScreen("indo"); });
+    $("btn-materi-indo-start").addEventListener("click", function () { openStartConfirm("indo", "exam"); });
+    $("btn-materi-indo-start-2").addEventListener("click", function () { openStartConfirm("indo", "exam"); });
 
     /* ================= Jadwal buka mapel ================= */
     var OPEN_SUBJECTS = {
@@ -2402,7 +2946,7 @@
         }
       }
     }
-    ["indo", "inggris", "pai", "mtk"].forEach(function (key) {
+    ["inggris", "pai", "mtk"].forEach(function (key) {
       var btn = $("btn-hub-" + key);
       if (btn) btn.addEventListener("click", function () { openEmptySubject(key); });
     });

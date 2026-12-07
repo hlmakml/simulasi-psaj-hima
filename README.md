@@ -34,6 +34,14 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 - Skor total (maks 100), skor per elemen, dan pembahasan tiap soal
 - Pembahasan Materi: panduan poin penting lengkap (Bab 1 Berbicara, Bab 2 Menyimak, Bab 3 Menulis, Bab 4 Membaca, plus 3 contoh analisis cepat), bisa dibuka dari beranda dan dari halaman hasil
 
+## Bahasa Indonesia (buka Selasa, 8 Desember 2026 pukul 06.00 WIB)
+
+- 30 soal di bank (1 soal untuk tiap baris Kisi-Kisi PSAJ Bahasa Indonesia, SMK Negeri 2 Pekalongan, penyusun Rita Sari Fetiningrum, S.Pd.): 22 pilihan ganda (5 opsi A–E), 7 pilihan ganda kompleks / MCMA (pilih 3 jawaban benar), 1 Benar-Salah (nilai 5 pernyataan; soal benar hanya bila kelima penilaian tepat)
+- Dua mode latihan: Simulasi (30 soal, timer 75 menit sesuai durasi ujian) dan Latihan Semua Soal (30 soal, tanpa batas waktu); skor maksimal 100 (skor persen) di kedua mode; porsi tetap per elemen: Membaca dan Memirsa 21, Menulis 9
+- Timer, navigasi nomor soal, tanda ragu-ragu
+- Skor total (maks 100), skor per elemen, dan pembahasan tiap soal
+- Pembahasan Materi: panduan poin penting lengkap (Bab 1 Teks LHO & Laporan, Bab 2 Teks Anekdot & Negosiasi, Bab 3 Puisi, Biografi, Ulasan & Eksposisi, Bab 4 Surat Lamaran Pekerjaan, plus 3 contoh analisis cepat), bisa dibuka dari beranda dan dari halaman hasil
+
 ## Tema
 
 Putih bersih, indigo (#4338CA) + teal (#0D9488), font Space Grotesk / Inter /
