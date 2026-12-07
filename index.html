@@ -1439,6 +1439,22 @@
       </div>
     </div>
 
+    <div class="modal-overlay hidden" id="modal-start-overlay">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-start-title">
+        <h2 id="modal-start-title">Mulai simulasi?</h2>
+        <p id="modal-start-desc"></p>
+        <div class="modal-stats">
+          <div class="cell"><div class="n" id="ms-questions">0</div><div class="t">Soal</div></div>
+          <div class="cell"><div class="n" id="ms-time">0</div><div class="t">Durasi</div></div>
+          <div class="cell"><div class="n" id="ms-mode">-</div><div class="t">Mode</div></div>
+        </div>
+        <div class="modal-btns">
+          <button class="btn btn-primary" id="btn-confirm-start" type="button">Ya, Mulai</button>
+          <button class="btn btn-ghost" id="btn-cancel-start" type="button">Batal</button>
+        </div>
+      </div>
+    </div>
+
     <script>
     "use strict";
     var BLOCKS = {
@@ -2034,6 +2050,26 @@
     }
     function closeConfirm() { $("modal-overlay").classList.add("hidden"); }
 
+    var pendingStart = null; /* { subject, mode } */
+    function openStartConfirm(subject, mode) {
+      var bank = SUBJECTS[subject].bank;
+      var mins = SUBJECTS[subject].examMinutes;
+      var timed = mode !== "all";
+      $("modal-start-title").textContent = timed ? "Mulai simulasi?" : "Mulai latihan?";
+      $("modal-start-desc").textContent = OPEN_SUBJECTS[subject].name + " \u00b7 " +
+        (timed ? "Simulasi " + bank.length + " soal, timer " + mins + " menit. Timer langsung berjalan setelah kamu menekan Mulai."
+               : "Latihan semua " + bank.length + " soal tanpa batas waktu.");
+      $("ms-questions").textContent = bank.length;
+      $("ms-time").textContent = timed ? mins + " mnt" : "Bebas";
+      $("ms-mode").textContent = timed ? "Simulasi" : "Semua soal";
+      pendingStart = { subject: subject, mode: mode };
+      $("modal-start-overlay").classList.remove("hidden");
+    }
+    function closeStartConfirm() {
+      pendingStart = null;
+      $("modal-start-overlay").classList.add("hidden");
+    }
+
     /* ================= Scoring & result ================= */
     function isCorrect(idx) {
       var q = QUESTIONS[idx];
@@ -2156,29 +2192,32 @@
     $("btn-cancel-finish").addEventListener("click", closeConfirm);
     $("btn-confirm-finish").addEventListener("click", function () { finishExam(false); });
     $("modal-overlay").addEventListener("click", function (e) { if (e.target === this) closeConfirm(); });
+    $("btn-confirm-start").addEventListener("click", function () { if (pendingStart) { var p = pendingStart; closeStartConfirm(); startExam(p.subject, p.mode); } });
+    $("btn-cancel-start").addEventListener("click", closeStartConfirm);
+    $("modal-start-overlay").addEventListener("click", function (e) { if (e.target === this) closeStartConfirm(); });
     $("btn-retry").addEventListener("click", function () { startExam(SUBJECT, SESSION_MODE); });
     $("btn-retry-2").addEventListener("click", function () { startExam(SUBJECT, SESSION_MODE); });
     $("btn-materi-card").addEventListener("click", function () { showScreen("materi"); });
-    $("btn-all-card").addEventListener("click", function () { startExam("pp", "all"); });
-    $("btn-start-card").addEventListener("click", function () { startExam("pp", "exam"); });
+    $("btn-all-card").addEventListener("click", function () { openStartConfirm("pp", "all"); });
+    $("btn-start-card").addEventListener("click", function () { openStartConfirm("pp", "exam"); });
     $("btn-materi-2").addEventListener("click", function () { showScreen(SUBJECT === "jawa" ? "materi-jawa" : "materi"); });
     $("btn-materi-back").addEventListener("click", function () { showScreen("start"); });
     $("btn-materi-back-2").addEventListener("click", function () { showScreen("start"); });
-    $("btn-materi-start").addEventListener("click", function () { startExam("pp", "exam"); });
-    $("btn-materi-start-2").addEventListener("click", function () { startExam("pp", "exam"); });
+    $("btn-materi-start").addEventListener("click", function () { openStartConfirm("pp", "exam"); });
+    $("btn-materi-start-2").addEventListener("click", function () { openStartConfirm("pp", "exam"); });
     $("btn-hub-pp").addEventListener("click", function () { showScreen("start"); });
     $("btn-hub-jawa").addEventListener("click", function () { showScreen("jawa"); });
     $("btn-start-hub").addEventListener("click", function () { showScreen("hub"); });
     $("btn-jawa-hub").addEventListener("click", function () { showScreen("hub"); });
     $("btn-jawa-pp").addEventListener("click", function () { showScreen("start"); });
     $("btn-result-hub").addEventListener("click", function () { showScreen("hub"); });
-    $("btn-jawa-start-card").addEventListener("click", function () { startExam("jawa", "exam"); });
-    $("btn-jawa-all-card").addEventListener("click", function () { startExam("jawa", "all"); });
+    $("btn-jawa-start-card").addEventListener("click", function () { openStartConfirm("jawa", "exam"); });
+    $("btn-jawa-all-card").addEventListener("click", function () { openStartConfirm("jawa", "all"); });
     $("btn-materi-jawa-card").addEventListener("click", function () { showScreen("materi-jawa"); });
     $("btn-materi-jawa-back").addEventListener("click", function () { showScreen("jawa"); });
     $("btn-materi-jawa-back-2").addEventListener("click", function () { showScreen("jawa"); });
-    $("btn-materi-jawa-start").addEventListener("click", function () { startExam("jawa", "exam"); });
-    $("btn-materi-jawa-start-2").addEventListener("click", function () { startExam("jawa", "exam"); });
+    $("btn-materi-jawa-start").addEventListener("click", function () { openStartConfirm("jawa", "exam"); });
+    $("btn-materi-jawa-start-2").addEventListener("click", function () { openStartConfirm("jawa", "exam"); });
 
     /* ================= Jadwal buka mapel ================= */
     var OPEN_SUBJECTS = {
