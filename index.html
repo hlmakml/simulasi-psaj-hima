@@ -463,7 +463,7 @@
         </div>
         <div class="feature-grid">
           <article class="feature-card indigo">
-            <p class="feature-tag">Terbuka</p>
+            <p class="feature-tag">Available</p>
             <h3>Pendidikan Pancasila</h3>
             <p>Selasa, 8 Desember 2026 &middot; 07.45&ndash;09.00</p>
             <ul class="feature-list">
@@ -473,8 +473,8 @@
             </ul>
             <button class="btn btn-primary" id="btn-hub-pp" type="button">Buka Pendidikan Pancasila</button>
           </article>
-          <article class="feature-card teal">
-            <p class="feature-tag">Malam Ini</p>
+          <article class="feature-card indigo">
+            <p class="feature-tag">Available</p>
             <h3>Bahasa Jawa</h3>
             <p>Selasa, 8 Desember 2026 &middot; 09.00&ndash;10.00</p>
             <ul class="feature-list">
@@ -2253,7 +2253,9 @@
             btn.classList.remove("btn-ghost");
             btn.classList.add("btn-primary");
             btn.textContent = "Buka " + OPEN_SUBJECTS[key].name;
-            var tag = btn.closest("article").querySelector(".feature-tag");
+            var article = btn.closest("article");
+            if (article) article.classList.add("indigo");
+            var tag = article ? article.querySelector(".feature-tag") : null;
             if (tag) tag.textContent = "Available";
           }
         } else {
