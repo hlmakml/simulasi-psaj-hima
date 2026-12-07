@@ -14,7 +14,7 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 | Selasa, 8 Desember 2026 | 09.00–10.00 | Bahasa Jawa | Available |
 | Rabu, 9 Desember 2026 | 07.45–09.00 | Bahasa Indonesia | Coming Soon |
 | Kamis, 10 Desember 2026 | 07.45–09.00 | Bahasa Inggris | Coming Soon |
-| Jumat, 11 Desember 2026 | 07.45–09.00 | PAI | Coming Soon |
+| Jumat, 11 Desember 2026 | 07.45–09.00 | PAIBP | Coming Soon |
 | Senin, 14 Desember 2026 | 07.45–09.30 | Matematika | Coming Soon |
 
 ## Pendidikan Pancasila (terbuka)
