@@ -84,10 +84,12 @@
       .history-score small { font-size: 13px; color: var(--ink-faint); }
       .history-btn { width: auto; flex: none; padding: 8px 12px; font-size: 13.5px; }
       .history-empty { color: var(--ink-faint); font-size: 14px; margin: 0; }
-      .scroll-helper { position: fixed; right: 16px; bottom: 20px; z-index: 40; width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--primary); color: #fff; border: none; border-radius: 0; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); cursor: pointer; }
-      .scroll-helper:active { background: var(--primary-dark); }
-      .scroll-helper svg { transition: transform 0.2s ease; }
-      .scroll-helper.up svg { transform: rotate(180deg); }
+      .fast-scroll { position: fixed; right: 4px; top: 50%; transform: translateY(-50%); z-index: 40; }
+      .fast-scroll-track { position: relative; width: 28px; height: min(60vh, 420px); display: flex; justify-content: center; touch-action: none; cursor: pointer; }
+      .fast-scroll-track::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; transform: translateX(-50%); background: rgba(67, 56, 202, 0.25); border-radius: 999px; }
+      .fast-scroll-thumb { position: absolute; left: 50%; transform: translateX(-50%); width: 22px; height: 52px; background: var(--primary); border-radius: 999px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); touch-action: none; cursor: grab; }
+      .fast-scroll-thumb:active { cursor: grabbing; background: var(--primary-dark); }
+      .fast-scroll-bubble { position: absolute; right: 30px; top: 50%; transform: translateY(-50%); background: var(--primary); color: #fff; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 18px; padding: 10px 14px; white-space: nowrap; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); pointer-events: none; }
       .rules { margin: 0; padding-left: 20px; color: var(--ink-soft); }
       .rules li { margin-bottom: 6px; }
       .rules li:last-child { margin-bottom: 0; }
@@ -1814,7 +1816,11 @@
         <button class="btn btn-primary" id="btn-retry-2" type="button">Ulangi Ujian</button>
         <button class="btn btn-ghost" id="btn-result-hub" type="button" style="width:100%;margin-top:10px">&larr; Semua Mapel</button>
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
-        <button class="scroll-helper hidden" id="btn-scroll-helper" type="button" aria-label="Gulir ke bawah"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="fast-scroll hidden" id="fast-scroll">
+          <div class="fast-scroll-track" id="fast-scroll-track">
+            <div class="fast-scroll-thumb" id="fast-scroll-thumb"><div class="fast-scroll-bubble hidden" id="fast-scroll-bubble">Soal 1</div></div>
+          </div>
+        </div>
       </section>
     </div>
 
@@ -2435,7 +2441,7 @@
       $("screen-materi-jawa").classList.toggle("hidden", name !== "materi-jawa");
       $("screen-materi-indo").classList.toggle("hidden", name !== "materi-indo");
       window.scrollTo(0, 0);
-      updateScrollHelper();
+      updateFastScroll();
     }
 
     function startExam(subject, mode) {
@@ -2935,27 +2941,86 @@
       renderHistory("indo");
     }
 
-    /* ================= Tombol bantu gulir (layar hasil) ================= */
-    function updateScrollHelper() {
-      var btn = $("btn-scroll-helper");
-      if (!btn) return;
-      if ($("screen-result").classList.contains("hidden")) { btn.classList.add("hidden"); return; }
-      var doc = document.documentElement;
-      var maxScroll = doc.scrollHeight - window.innerHeight;
-      if (maxScroll <= 40) { btn.classList.add("hidden"); return; }
-      btn.classList.remove("hidden");
-      var nearBottom = (window.scrollY || window.pageYOffset) >= maxScroll - 80;
-      btn.classList.toggle("up", nearBottom);
-      btn.setAttribute("aria-label", nearBottom ? "Gulir ke atas" : "Gulir ke bawah");
+    /* ================= Fast scroll (layar hasil) ================= */
+    var fastDragging = false;
+    function fastMaxScroll() {
+      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     }
-    $("btn-scroll-helper").addEventListener("click", function () {
-      var doc = document.documentElement;
-      var maxScroll = doc.scrollHeight - window.innerHeight;
-      var nearBottom = (window.scrollY || window.pageYOffset) >= maxScroll - 80;
-      window.scrollTo({ top: nearBottom ? 0 : doc.scrollHeight, behavior: "smooth" });
+    function fastCurrentQuestion() {
+      var items = document.querySelectorAll("#review-list .review-item");
+      if (!items.length) return 1;
+      var ref = 120;
+      var current = 1;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].getBoundingClientRect().top <= ref) current = i + 1;
+        else break;
+      }
+      return current;
+    }
+    function fastSyncThumb() {
+      var track = $("fast-scroll-track"), thumb = $("fast-scroll-thumb");
+      if (!track || !thumb) return;
+      var max = fastMaxScroll();
+      if (max <= 0) return;
+      var frac = (window.scrollY || window.pageYOffset) / max;
+      var travel = track.clientHeight - thumb.offsetHeight;
+      if (travel <= 0) return;
+      thumb.style.top = (frac * travel) + "px";
+    }
+    function updateFastScroll() {
+      var wrap = $("fast-scroll");
+      if (!wrap) return;
+      if ($("screen-result").classList.contains("hidden") || fastMaxScroll() <= 40) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      if (!fastDragging) fastSyncThumb();
+    }
+    function fastShowBubble() {
+      var b = $("fast-scroll-bubble");
+      b.textContent = "Soal " + fastCurrentQuestion();
+      b.classList.remove("hidden");
+    }
+    function fastScrollToFraction(frac) {
+      frac = Math.max(0, Math.min(1, frac));
+      window.scrollTo({ top: frac * fastMaxScroll(), behavior: "auto" });
+      fastSyncThumb();
+      fastShowBubble();
+    }
+    $("fast-scroll-thumb").addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      fastDragging = true;
+      $("fast-scroll").classList.add("dragging");
+      fastShowBubble();
+      var track = $("fast-scroll-track");
+      function onMove(ev) {
+        var r = track.getBoundingClientRect();
+        if (r.height <= 0) return;
+        fastScrollToFraction((ev.clientY - r.top) / r.height);
+      }
+      function onUp() {
+        fastDragging = false;
+        $("fast-scroll").classList.remove("dragging");
+        $("fast-scroll-bubble").classList.add("hidden");
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+      }
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
     });
-    window.addEventListener("scroll", updateScrollHelper, { passive: true });
-    window.addEventListener("resize", updateScrollHelper);
+    $("fast-scroll-track").addEventListener("pointerdown", function (e) {
+      var thumb = $("fast-scroll-thumb");
+      if (e.target === thumb || thumb.contains(e.target)) return;
+      var r = $("fast-scroll-track").getBoundingClientRect();
+      if (r.height <= 0) return;
+      fastScrollToFraction((e.clientY - r.top) / r.height);
+      setTimeout(function () { if (!fastDragging) $("fast-scroll-bubble").classList.add("hidden"); }, 900);
+    });
+    window.addEventListener("scroll", function () { if (!fastDragging) fastSyncThumb(); }, { passive: true });
+    window.addEventListener("resize", updateFastScroll);
     function showHistoryReview(id) {
       var list = loadHistory();
       var a = null;
