@@ -75,6 +75,15 @@
       .block-row:last-child { border-bottom: none; }
       .block-row .bname { font-weight: 600; }
       .block-row .bdetail { color: var(--ink-faint); font-size: 13.5px; text-align: right; }
+      .history-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+      .history-row:last-child { border-bottom: none; }
+      .history-info { flex: 1 1 170px; min-width: 0; }
+      .history-subject { font-weight: 700; font-size: 15px; }
+      .history-meta { color: var(--ink-faint); font-size: 13px; margin-top: 2px; }
+      .history-score { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 22px; color: var(--primary-dark); white-space: nowrap; }
+      .history-score small { font-size: 13px; color: var(--ink-faint); }
+      .history-btn { width: auto; flex: none; padding: 8px 12px; font-size: 13.5px; }
+      .history-empty { color: var(--ink-faint); font-size: 14px; margin: 0; }
       .rules { margin: 0; padding-left: 20px; color: var(--ink-soft); }
       .rules li { margin-bottom: 6px; }
       .rules li:last-child { margin-bottom: 0; }
@@ -527,6 +536,10 @@
             </ul>
             <button class="btn btn-ghost" id="btn-hub-mtk" type="button" data-subject="mtk" disabled>Coming Soon</button>
           </article>
+        </div>
+        <div class="panel" id="history-panel" style="margin-top:18px">
+          <h2>Riwayat Mengerjakan</h2>
+          <div id="history-list"></div>
         </div>
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
       </section>
@@ -1769,7 +1782,7 @@
       <section id="screen-result" class="hidden">
         <div id="timeout-note" class="timeout-note hidden">Waktu habis — jawabanmu terkirim otomatis.</div>
         <div class="result-head">
-          <p class="done-label">Hasil Simulasi</p>
+          <p class="done-label" id="done-label">Hasil Simulasi</p>
           <p class="score-big"><span id="score-total">0</span><small> / <span id="score-max">100</span></small></p>
           <p class="score-sub" id="score-sub"></p>
         </div>
@@ -2790,11 +2803,16 @@
       if (timerId) clearInterval(timerId);
       elapsedUsed = TOTAL_TIME === null ? Math.floor((Date.now() - startStamp) / 1000) : Math.min(TOTAL_TIME, Math.floor((Date.now() - startStamp) / 1000));
       closeConfirm();
+      var res = computeResult();
+      saveAttempt(res);
+      renderHistory();
+      renderResult(res, { auto: auto, elapsed: elapsedUsed, dateLabel: null });
+    }
 
+    function computeResult() {
       var correct = 0, empty = 0;
       var blockStat = {};
-      var order = BLOCK_ORDER;
-      order.forEach(function (b) { blockStat[b] = { total: 0, correct: 0 }; });
+      BLOCK_ORDER.forEach(function (b) { blockStat[b] = { total: 0, correct: 0 }; });
       QUESTIONS.forEach(function (q, i) {
         blockStat[q.block].total++;
         if (!isAnswered(i)) empty++;
@@ -2802,23 +2820,27 @@
       });
       var wrong = QUESTIONS.length - correct - empty;
       var score = Math.round(correct / QUESTIONS.length * 100);
-      var maxScore = 100;
+      return { correct: correct, wrong: wrong, empty: empty, total: QUESTIONS.length, score: score, blockStat: blockStat };
+    }
 
-      $("timeout-note").classList.toggle("hidden", !auto);
-      $("score-total").textContent = score;
-      $("score-max").textContent = maxScore;
-      var mins = Math.floor(elapsedUsed / 60), secs = elapsedUsed % 60;
-      $("score-sub").textContent = "Kamu menjawab benar " + correct + " dari " + QUESTIONS.length + " soal dalam waktu " +
+    function renderResult(res, opts) {
+      $("timeout-note").classList.toggle("hidden", !opts.auto);
+      $("done-label").textContent = (opts.dateLabel ? "Riwayat \u00b7 " : "") + (SESSION_MODE === "all" ? "Hasil Latihan" : "Hasil Simulasi");
+      $("score-total").textContent = res.score;
+      $("score-max").textContent = 100;
+      var mins = Math.floor((opts.elapsed || 0) / 60), secs = (opts.elapsed || 0) % 60;
+      $("score-sub").textContent = (opts.dateLabel ? "Dikerjakan " + opts.dateLabel + " \u00b7 " : "") +
+        "Kamu menjawab benar " + res.correct + " dari " + res.total + " soal dalam waktu " +
         (mins > 0 ? mins + " menit " : "") + secs + " detik." +
-        (score >= maxScore * 0.8 ? " Kerja yang bagus — pertahankan!" : score >= maxScore * 0.6 ? " Sudah cukup baik, tinjau lagi blok yang masih lemah di bawah." : " Jangan menyerah — pelajari pembahasannya dan coba lagi.");
+        (res.score >= 80 ? " Kerja yang bagus \u2014 pertahankan!" : res.score >= 60 ? " Sudah cukup baik, tinjau lagi blok yang masih lemah di bawah." : " Jangan menyerah \u2014 pelajari pembahasannya dan coba lagi.");
 
-      $("stat-correct").textContent = correct;
-      $("stat-wrong").textContent = wrong;
-      $("stat-empty").textContent = empty;
+      $("stat-correct").textContent = res.correct;
+      $("stat-wrong").textContent = res.wrong;
+      $("stat-empty").textContent = res.empty;
 
       var bs = "";
-      order.forEach(function (b) {
-        var st = blockStat[b];
+      BLOCK_ORDER.forEach(function (b) {
+        var st = res.blockStat[b];
         var pts = st.total ? Math.round(st.correct / st.total * 100) : 0, max = 100;
         bs += '<div class="block-score"><div class="row"><span class="name">' + BLOCKS[b] + '</span>' +
           '<span class="val">' + st.correct + '/' + st.total + ' benar · ' + pts + '/' + max + ' poin</span></div>' +
@@ -2841,6 +2863,74 @@
       $("review-list").innerHTML = rv;
 
       showScreen("result");
+    }
+
+    /* ================= Riwayat mengerjakan ================= */
+    var HISTORY_KEY = "psaj-history-v1";
+    var HISTORY_MAX = 20;
+    var MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    function loadHistory() {
+      try {
+        var raw = localStorage.getItem(HISTORY_KEY);
+        if (!raw) return [];
+        var list = JSON.parse(raw);
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    }
+    function saveAttempt(res) {
+      try {
+        var list = loadHistory();
+        list.unshift({
+          id: "h" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
+          subject: SUBJECT, mode: SESSION_MODE, date: Date.now(), elapsed: elapsedUsed,
+          score: res.score, correct: res.correct, wrong: res.wrong, empty: res.empty, total: res.total,
+          questions: QUESTIONS, answers: answers
+        });
+        if (list.length > HISTORY_MAX) list.length = HISTORY_MAX;
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+    function fmtHistoryDate(ts) {
+      var d = new Date(ts);
+      var hh = String(d.getHours()).padStart(2, "0"), mm = String(d.getMinutes()).padStart(2, "0");
+      return d.getDate() + " " + MONTHS_ID[d.getMonth()] + " " + d.getFullYear() + " \u00b7 " + hh + "." + mm;
+    }
+    function renderHistory() {
+      var list = loadHistory();
+      var el = $("history-list");
+      if (!list.length) {
+        el.innerHTML = '<p class="history-empty">Belum ada riwayat. Selesaikan satu latihan untuk melihat pembahasannya di sini.</p>';
+        return;
+      }
+      var html = "";
+      list.forEach(function (a) {
+        var name = OPEN_SUBJECTS[a.subject] ? OPEN_SUBJECTS[a.subject].name : a.subject;
+        var modeLabel = a.mode === "all" ? "Latihan Semua" : "Simulasi";
+        html += '<div class="history-row"><div class="history-info">' +
+          '<div class="history-subject">' + name + ' \u00b7 ' + modeLabel + '</div>' +
+          '<div class="history-meta">' + fmtHistoryDate(a.date) + ' \u00b7 ' + a.correct + ' dari ' + a.total + ' benar</div></div>' +
+          '<div class="history-score">' + a.score + '<small>/100</small></div>' +
+          '<button class="btn btn-ghost history-btn" type="button" data-history-id="' + a.id + '">Lihat Pembahasan</button></div>';
+      });
+      el.innerHTML = html;
+    }
+    function showHistoryReview(id) {
+      var list = loadHistory();
+      var a = null;
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) { a = list[i]; break; }
+      if (!a || !SUBJECTS[a.subject] || !Array.isArray(a.questions) || !a.questions.length) return;
+      SUBJECT = a.subject;
+      SESSION_MODE = a.mode;
+      BLOCKS = SUBJECTS[a.subject].blocks;
+      BLOCK_ORDER = SUBJECTS[a.subject].order;
+      QUESTIONS = a.questions;
+      answers = a.answers || {};
+      flagged = {};
+      current = 0;
+      elapsedUsed = a.elapsed || 0;
+      var res = computeResult();
+      renderResult(res, { auto: false, elapsed: a.elapsed || 0, dateLabel: fmtHistoryDate(a.date) });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function escapeHtml(s) {
@@ -2868,7 +2958,7 @@
     $("btn-materi-card").addEventListener("click", function () { showScreen("materi"); });
     $("btn-all-card").addEventListener("click", function () { openStartConfirm("pp", "all"); });
     $("btn-start-card").addEventListener("click", function () { openStartConfirm("pp", "exam"); });
-    $("btn-materi-2").addEventListener("click", function () { showScreen(SUBJECT === "jawa" ? "materi-jawa" : "materi"); });
+    $("btn-materi-2").addEventListener("click", function () { showScreen(SUBJECT === "jawa" ? "materi-jawa" : SUBJECT === "indo" ? "materi-indo" : "materi"); });
     $("btn-materi-back").addEventListener("click", function () { showScreen("start"); });
     $("btn-materi-back-2").addEventListener("click", function () { showScreen("start"); });
     $("btn-materi-start").addEventListener("click", function () { openStartConfirm("pp", "exam"); });
@@ -2896,6 +2986,10 @@
     $("btn-materi-indo-back-2").addEventListener("click", function () { showScreen("indo"); });
     $("btn-materi-indo-start").addEventListener("click", function () { openStartConfirm("indo", "exam"); });
     $("btn-materi-indo-start-2").addEventListener("click", function () { openStartConfirm("indo", "exam"); });
+    $("history-list").addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target.closest("[data-history-id]") : null;
+      if (t) showHistoryReview(t.getAttribute("data-history-id"));
+    });
 
     /* ================= Jadwal buka mapel ================= */
     var OPEN_SUBJECTS = {
@@ -2965,6 +3059,7 @@
       pendingResume = null;
       $("modal-resume-overlay").classList.add("hidden");
     });
+    renderHistory();
     maybeResume();
     </script>
   </body>
