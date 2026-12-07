@@ -412,6 +412,48 @@
           <h1>Simulasi PSAJ</h1>
           <p class="hub-by">by Hima</p>
         </div>
+        <div class="panel">
+          <h2>Jadwal Buka Mapel</h2>
+          <div class="hub-table-wrap">
+            <table class="hub-table" id="open-table">
+              <thead>
+                <tr><th>Mata Pelajaran</th><th>Status</th><th>Hitung Mundur</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Pendidikan Pancasila</td>
+                  <td><span class="badge ok">Available</span></td>
+                  <td>Sudah dibuka</td>
+                </tr>
+                <tr>
+                  <td>Bahasa Jawa</td>
+                  <td><span class="badge ok">Available</span></td>
+                  <td>Sudah dibuka</td>
+                </tr>
+                <tr data-open="2026-12-08T06:00:00+07:00" data-subject="indo">
+                  <td>Bahasa Indonesia</td>
+                  <td class="status-cell"><span class="badge empty">Coming Soon</span></td>
+                  <td class="countdown-cell"></td>
+                </tr>
+                <tr data-open="2026-12-09T06:00:00+07:00" data-subject="inggris">
+                  <td>Bahasa Inggris</td>
+                  <td class="status-cell"><span class="badge empty">Coming Soon</span></td>
+                  <td class="countdown-cell"></td>
+                </tr>
+                <tr data-open="2026-12-10T06:00:00+07:00" data-subject="pai">
+                  <td>PAI</td>
+                  <td class="status-cell"><span class="badge empty">Coming Soon</span></td>
+                  <td class="countdown-cell"></td>
+                </tr>
+                <tr data-open="2026-12-10T06:00:00+07:00" data-subject="mtk">
+                  <td>Matematika</td>
+                  <td class="status-cell"><span class="badge empty">Coming Soon</span></td>
+                  <td class="countdown-cell"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
         <div class="feature-grid">
           <article class="feature-card indigo">
             <p class="feature-tag">Terbuka</p>
@@ -442,7 +484,7 @@
             <ul class="feature-list">
               <li>Pembahasan Materi dan Latihan Soal belum tersedia</li>
             </ul>
-            <button class="btn btn-ghost" type="button" disabled>Coming Soon</button>
+            <button class="btn btn-ghost" id="btn-hub-indo" type="button" data-subject="indo" disabled>Coming Soon</button>
           </article>
           <article class="feature-card">
             <p class="feature-tag">Coming Soon</p>
@@ -451,7 +493,7 @@
             <ul class="feature-list">
               <li>Pembahasan Materi dan Latihan Soal belum tersedia</li>
             </ul>
-            <button class="btn btn-ghost" type="button" disabled>Coming Soon</button>
+            <button class="btn btn-ghost" id="btn-hub-inggris" type="button" data-subject="inggris" disabled>Coming Soon</button>
           </article>
           <article class="feature-card">
             <p class="feature-tag">Coming Soon</p>
@@ -460,7 +502,7 @@
             <ul class="feature-list">
               <li>Pembahasan Materi dan Latihan Soal belum tersedia</li>
             </ul>
-            <button class="btn btn-ghost" type="button" disabled>Coming Soon</button>
+            <button class="btn btn-ghost" id="btn-hub-pai" type="button" data-subject="pai" disabled>Coming Soon</button>
           </article>
           <article class="feature-card">
             <p class="feature-tag">Coming Soon</p>
@@ -469,7 +511,7 @@
             <ul class="feature-list">
               <li>Pembahasan Materi dan Latihan Soal belum tersedia</li>
             </ul>
-            <button class="btn btn-ghost" type="button" disabled>Coming Soon</button>
+            <button class="btn btn-ghost" id="btn-hub-mtk" type="button" data-subject="mtk" disabled>Coming Soon</button>
           </article>
         </div>
         <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; Simulasi PSAJ &mdash; Dibuat oleh Hima</footer>
@@ -548,6 +590,18 @@
         <button class="btn btn-primary" id="btn-jawa-start" type="button">Mulai Latihan Soal</button>
         <button class="btn btn-ghost" id="btn-materi-jawa" type="button" style="width:100%;margin-top:10px">Pembahasan Materi &mdash; Poin Penting &amp; Contoh</button>
         <button class="btn btn-ghost" id="btn-jawa-pp" type="button" style="width:100%;margin-top:10px">Buka Pendidikan Pancasila</button>
+        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; Simulasi PSAJ &mdash; Dibuat oleh Hima</footer>
+      </section>
+
+      <!-- ================= BELUM TERSEDIA ================= -->
+      <section id="screen-empty" class="hidden">
+        <div class="materi-top" style="margin-bottom:8px">
+          <button class="btn btn-ghost" id="btn-empty-hub" type="button">&larr; Semua Mapel</button>
+        </div>
+        <div class="start-hero">
+          <p class="subject" id="empty-subject">Bahasa Indonesia &middot; Kelas 12 &middot; PSAJ</p>
+          <h1>Hima belum upload apapun</h1>
+        </div>
         <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; Simulasi PSAJ &mdash; Dibuat oleh Hima</footer>
       </section>
 
@@ -1806,6 +1860,7 @@
     function showScreen(name) {
       $("screen-hub").classList.toggle("hidden", name !== "hub");
       $("screen-jawa").classList.toggle("hidden", name !== "jawa");
+      $("screen-empty").classList.toggle("hidden", name !== "empty");
       $("screen-start").classList.toggle("hidden", name !== "start");
       $("screen-exam").classList.toggle("hidden", name !== "exam");
       $("screen-result").classList.toggle("hidden", name !== "result");
@@ -2153,6 +2208,63 @@
     $("btn-materi-jawa-back-2").addEventListener("click", function () { showScreen("jawa"); });
     $("btn-materi-jawa-start").addEventListener("click", function () { startExam("jawa", "exam"); });
     $("btn-materi-jawa-start-2").addEventListener("click", function () { startExam("jawa", "exam"); });
+
+    /* ================= Jadwal buka mapel ================= */
+    var OPEN_SUBJECTS = {
+      indo: { name: "Bahasa Indonesia", open: "2026-12-08T06:00:00+07:00" },
+      inggris: { name: "Bahasa Inggris", open: "2026-12-09T06:00:00+07:00" },
+      pai: { name: "PAI", open: "2026-12-10T06:00:00+07:00" },
+      mtk: { name: "Matematika", open: "2026-12-10T06:00:00+07:00" }
+    };
+    function fmtCountdown(ms) {
+      var s = Math.floor(ms / 1000);
+      var d = Math.floor(s / 86400); s -= d * 86400;
+      var h = Math.floor(s / 3600); s -= h * 3600;
+      var m = Math.floor(s / 60); s -= m * 60;
+      var parts = [];
+      if (d > 0) parts.push(d + " hari");
+      if (d > 0 || h > 0) parts.push(h + " jam");
+      parts.push(m + " mnt");
+      parts.push(s + " dtk");
+      return parts.join(" ");
+    }
+    function openEmptySubject(key) {
+      $("empty-subject").textContent = OPEN_SUBJECTS[key].name + " \u00b7 Kelas 12 \u00b7 PSAJ";
+      showScreen("empty");
+    }
+    function syncOpenSchedule() {
+      var now = Date.now();
+      var rows = document.querySelectorAll("#open-table tbody tr[data-open]");
+      for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        var key = row.getAttribute("data-subject");
+        var openAt = new Date(row.getAttribute("data-open")).getTime();
+        var statusCell = row.querySelector(".status-cell");
+        var cdCell = row.querySelector(".countdown-cell");
+        var btn = $("btn-hub-" + key);
+        if (now >= openAt) {
+          statusCell.innerHTML = '<span class="badge ok">Available</span>';
+          cdCell.textContent = "Sudah dibuka";
+          if (btn && btn.disabled) {
+            btn.disabled = false;
+            btn.classList.remove("btn-ghost");
+            btn.classList.add("btn-primary");
+            btn.textContent = "Buka " + OPEN_SUBJECTS[key].name;
+            var tag = btn.closest("article").querySelector(".feature-tag");
+            if (tag) tag.textContent = "Available";
+          }
+        } else {
+          cdCell.textContent = fmtCountdown(openAt - now);
+        }
+      }
+    }
+    ["indo", "inggris", "pai", "mtk"].forEach(function (key) {
+      var btn = $("btn-hub-" + key);
+      if (btn) btn.addEventListener("click", function () { openEmptySubject(key); });
+    });
+    $("btn-empty-hub").addEventListener("click", function () { showScreen("hub"); });
+    syncOpenSchedule();
+    setInterval(syncOpenSchedule, 1000);
     </script>
   </body>
 </html>
