@@ -2949,6 +2949,7 @@
     function fastCurrentQuestion() {
       var items = document.querySelectorAll("#review-list .review-item");
       if (!items.length) return 1;
+      if ((window.scrollY || window.pageYOffset) >= fastMaxScroll() - 2) return items.length;
       var ref = 120;
       var current = 1;
       for (var i = 0; i < items.length; i++) {
