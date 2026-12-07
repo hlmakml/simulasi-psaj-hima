@@ -605,7 +605,7 @@
           <button class="btn btn-ghost" id="btn-empty-hub" type="button">&larr; Semua Mapel</button>
         </div>
         <div class="start-hero">
-          <p class="subject" id="empty-subject">Bahasa Indonesia &middot; Kelas 12 &middot; PSAJ</p>
+          <p class="subject" id="empty-subject">Bahasa Indonesia</p>
           <h1>Hima belum upload apapun</h1>
         </div>
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
@@ -2240,7 +2240,7 @@
       return pad(h) + ":" + pad(m) + ":" + pad(sec);
     }
     function openEmptySubject(key) {
-      $("empty-subject").textContent = OPEN_SUBJECTS[key].name + " \u00b7 Kelas 12 \u00b7 PSAJ";
+      $("empty-subject").textContent = OPEN_SUBJECTS[key].name;
       showScreen("empty");
     }
     function syncOpenSchedule() {
