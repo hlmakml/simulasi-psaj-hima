@@ -1469,6 +1469,22 @@
       </div>
     </div>
 
+    <div class="modal-overlay hidden" id="modal-resume-overlay">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-resume-title">
+        <h2 id="modal-resume-title">Lanjutkan ujian?</h2>
+        <p id="modal-resume-desc"></p>
+        <div class="modal-stats">
+          <div class="cell"><div class="n" id="mr-answered">0</div><div class="t">Terjawab</div></div>
+          <div class="cell"><div class="n" id="mr-total">0</div><div class="t">Soal</div></div>
+          <div class="cell"><div class="n" id="mr-time">-</div><div class="t" id="mr-time-label">Sisa waktu</div></div>
+        </div>
+        <div class="modal-btns">
+          <button class="btn btn-primary" id="btn-resume" type="button">Ya, Lanjutkan</button>
+          <button class="btn btn-ghost" id="btn-discard-resume" type="button">Buang Sesi</button>
+        </div>
+      </div>
+    </div>
+
     <script>
     "use strict";
     var BLOCKS = {
@@ -2049,6 +2065,7 @@
           dot.remove();
         }
       }
+      saveSession();
     }
 
     function openConfirm() {
@@ -2094,6 +2111,75 @@
     function closeStartConfirm() {
       pendingStart = null;
       $("modal-start-overlay").classList.add("hidden");
+    }
+
+    /* ================= Sesi tersimpan (lanjutkan ujian) ================= */
+    var SESSION_KEY = "psaj-session-v1";
+    var pendingResume = null;
+    function loadSavedSession() {
+      try {
+        var raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        var s = JSON.parse(raw);
+        if (!s || !s.subject || !SUBJECTS[s.subject] || !Array.isArray(s.questions) || !s.questions.length || !s.startStamp) return null;
+        return s;
+      } catch (e) { return null; }
+    }
+    function saveSession() {
+      if (!examRunning) return;
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+          v: 1, subject: SUBJECT, mode: SESSION_MODE, questions: QUESTIONS,
+          current: current, answers: answers, flagged: flagged,
+          startStamp: startStamp, totalTime: TOTAL_TIME
+        }));
+      } catch (e) {}
+    }
+    function clearSavedSession() { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+    function loadSessionIntoState(s) {
+      SUBJECT = s.subject;
+      SESSION_MODE = s.mode;
+      BLOCKS = SUBJECTS[SUBJECT].blocks;
+      BLOCK_ORDER = SUBJECTS[SUBJECT].order;
+      QUESTIONS = s.questions;
+      TOTAL_TIME = (s.totalTime === null || s.totalTime === undefined) ? null : s.totalTime;
+      current = s.current || 0;
+      answers = s.answers || {};
+      flagged = s.flagged || {};
+      startStamp = s.startStamp;
+      remaining = TOTAL_TIME === null ? null : Math.max(0, TOTAL_TIME - Math.floor((Date.now() - startStamp) / 1000));
+    }
+    function resumeSession() {
+      examRunning = true;
+      showScreen("exam");
+      buildNav();
+      renderQuestion();
+      updateChrome();
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(tick, 1000);
+      tick();
+    }
+    function maybeResume() {
+      var s = loadSavedSession();
+      if (!s) return;
+      loadSessionIntoState(s);
+      var elapsed = Math.floor((Date.now() - startStamp) / 1000);
+      if (TOTAL_TIME !== null && elapsed >= TOTAL_TIME) {
+        /* waktu sudah habis saat ditinggal: jawaban terkirim otomatis */
+        resumeSession();
+        return;
+      }
+      pendingResume = s;
+      var timed = TOTAL_TIME !== null;
+      $("modal-resume-title").textContent = "Lanjutkan ujian?";
+      $("modal-resume-desc").textContent = OPEN_SUBJECTS[SUBJECT].name + " \u00b7 " +
+        (timed ? "Simulasi " + QUESTIONS.length + " soal" : "Latihan semua " + QUESTIONS.length + " soal") +
+        " \u00b7 soal ke-" + (current + 1) + " dari " + QUESTIONS.length + ".";
+      $("mr-answered").textContent = answeredCount();
+      $("mr-total").textContent = QUESTIONS.length;
+      $("mr-time").textContent = timed ? fmtCountdown(Math.max(0, TOTAL_TIME - elapsed) * 1000) : fmtCountdown(elapsed * 1000);
+      $("mr-time-label").textContent = timed ? "Sisa waktu" : "Berjalan";
+      $("modal-resume-overlay").classList.remove("hidden");
     }
 
     /* Jika jumlah soal simulasi sama dengan jumlah soal di bank, cukup satu tombol "Latihan Soal" */
@@ -2165,6 +2251,7 @@
       if (!examRunning && !auto) return;
       if (!examRunning) return;
       examRunning = false;
+      clearSavedSession();
       if (timerId) clearInterval(timerId);
       elapsedUsed = TOTAL_TIME === null ? Math.floor((Date.now() - startStamp) / 1000) : Math.min(TOTAL_TIME, Math.floor((Date.now() - startStamp) / 1000));
       closeConfirm();
@@ -2322,6 +2409,19 @@
     $("btn-empty-hub").addEventListener("click", function () { showScreen("hub"); });
     syncOpenSchedule();
     setInterval(syncOpenSchedule, 1000);
+
+    /* ================= Lanjutkan sesi (anti-reset) ================= */
+    window.addEventListener("pagehide", saveSession);
+    $("btn-resume").addEventListener("click", function () {
+      $("modal-resume-overlay").classList.add("hidden");
+      resumeSession();
+    });
+    $("btn-discard-resume").addEventListener("click", function () {
+      clearSavedSession();
+      pendingResume = null;
+      $("modal-resume-overlay").classList.add("hidden");
+    });
+    maybeResume();
     </script>
   </body>
 </html>
