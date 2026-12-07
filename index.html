@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>PSAJ Prep by Hima — Simulasi &amp; Pembahasan PSAJ Kelas 12</title>
-    <meta name="description" content="PSAJ Prep by Hima: satu tempat latihan Penilaian Sumatif Akhir Jenjang Kelas 12 — Pendidikan Pancasila (30 soal), Bahasa Jawa, Bahasa Indonesia, Bahasa Inggris, PAI, dan Matematika. Pelajari pembahasannya, lalu uji dirimu lewat simulasi." />
+    <title>Simulasi PSAJ by Hima — Simulasi &amp; Pembahasan PSAJ Kelas 12</title>
+    <meta name="description" content="Simulasi PSAJ by Hima: satu tempat latihan Penilaian Sumatif Akhir Jenjang Kelas 12 — Pendidikan Pancasila (30 soal), Bahasa Jawa, Bahasa Indonesia, Bahasa Inggris, PAI, dan Matematika. Pelajari pembahasannya, lalu uji dirimu lewat simulasi." />
     <meta name="author" content="hima" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -384,7 +384,7 @@
         .score-big { font-size: 56px; }
       }
 
-      /* ---------- Hub PSAJ Prep (token tema yang sama) ---------- */
+      /* ---------- Hub Simulasi PSAJ (token tema yang sama) ---------- */
       .hub-by { font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 700; color: var(--primary-dark); margin: -6px 0 12px; }
       .hub-table-wrap { width: 100%; overflow-x: auto; border-top: 2px solid var(--ink); margin-top: 16px; }
       .hub-table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -392,6 +392,12 @@
       .hub-table td { padding: 13px 14px 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); vertical-align: top; }
       .hub-table td:first-child { font-weight: 600; color: var(--ink); }
       .btn:disabled { background: var(--surface-2); color: var(--ink-faint); border-color: var(--line); cursor: not-allowed; }
+      .bs-row { border: 1.5px solid var(--line); padding: 12px 14px; margin-bottom: 10px; }
+      .bs-row .bs-stmt { font-weight: 600; margin-bottom: 10px; }
+      .bs-btns { display: flex; gap: 10px; }
+      .bs-btn { flex: 1; min-height: 46px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 700; font-size: 15px; border-radius: 0px; }
+      .bs-btn.on-benar { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+      .bs-btn.on-salah { background: var(--red-soft); border-color: var(--red); color: var(--red); }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
   </head>
@@ -402,8 +408,8 @@
       <!-- ================= HUB ================= -->
       <section id="screen-hub">
         <div class="start-hero">
-          <p class="subject">Penilaian Sumatif Akhir Jenjang &middot; Kelas 12 &middot; Tahun Ajaran 2026/2027</p>
-          <h1>PSAJ Prep</h1>
+          <p class="subject">Penilaian Sumatif Akhir Jenjang &middot; Kelas 12 &middot; SMK Negeri 2 Pekalongan &middot; Tahun Ajaran 2026/2027</p>
+          <h1>Simulasi PSAJ</h1>
           <p class="hub-by">by Hima</p>
           <p class="lead">Satu tempat latihan PSAJ: <strong>pelajari pembahasannya</strong>, lalu <strong>uji dirimu</strong> lewat simulasi.</p>
         </div>
@@ -442,8 +448,9 @@
             <h3>Bahasa Jawa</h3>
             <p>Selasa, 8 Desember 2026 &middot; 09.00&ndash;10.00</p>
             <ul class="feature-list">
-              <li>Pembahasan Materi dan Latihan Soal sedang disiapkan</li>
-              <li>Akan tampil di sini begitu kisi-kisinya diterima</li>
+              <li><strong>32 soal</strong> &middot; Pembahasan 4 bab</li>
+              <li>Simulasi 90 menit / latihan semua 120 menit</li>
+              <li>Skor maksimal 128</li>
             </ul>
             <button class="btn btn-primary" id="btn-hub-jawa" type="button">Buka Bahasa Jawa</button>
           </article>
@@ -484,27 +491,83 @@
             <button class="btn btn-ghost" type="button" disabled>Coming Soon</button>
           </article>
         </div>
-        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; PSAJ Prep &mdash; Dibuat oleh Hima</footer>
+        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; Simulasi PSAJ &mdash; Dibuat oleh Hima</footer>
       </section>
 
-      <!-- TODO: Bahasa Jawa — isi Pembahasan Materi dan bank soal setelah file kisi-kisi
-           Bahasa Jawa diterima. JANGAN isi dengan materi/soal karangan. -->
-      <!-- ================= BAHASA JAWA (MENYUSUL) ================= -->
+      <!-- ================= BAHASA JAWA ================= -->
       <section id="screen-jawa" class="hidden">
-        <div class="materi-top">
-          <button class="btn btn-ghost" id="btn-jawa-hub" type="button">&larr; Kembali ke Semua Mapel</button>
+        <div class="materi-top" style="margin-bottom:8px">
+          <button class="btn btn-ghost" id="btn-jawa-hub" type="button">&larr; Semua Mapel</button>
         </div>
         <div class="start-hero">
-          <p class="subject">Bahasa Jawa &middot; Kelas 12 &middot; PSAJ</p>
-          <h1>Bahasa Jawa</h1>
-          <p class="lead">Ujian: <strong>Selasa, 8 Desember 2026, 09.00&ndash;10.00</strong>.</p>
+          <p class="subject">Bahasa Jawa &middot; Kelas 12 &middot; PSAJ &middot; SMK Negeri 2 Pekalongan</p>
+          <h1>Belajar materinya, latih soalnya.</h1>
+          <p class="lead">Satu tempat persiapan PSAJ Bahasa Jawa: <strong>pelajari dulu</strong> poin-poin pentingnya di Pembahasan Materi, lalu <strong>uji dirimu</strong> lewat simulasi 32 soal dari bank 32 soal yang disusun mengikuti 12 materi kisi-kisi resmi &mdash; dari panatacara sampai unggah-ungguh basa.</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-cell"><div class="num">32</div><div class="lbl">Soal latihan di bank</div></div>
+          <div class="info-cell"><div class="num">32</div><div class="lbl">Soal per simulasi acak</div></div>
+          <div class="info-cell"><div class="num">90</div><div class="lbl">Menit simulasi</div></div>
+          <div class="info-cell"><div class="num">4</div><div class="lbl">Bab pembahasan materi</div></div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card indigo">
+            <p class="feature-tag">1 &middot; Pelajari dulu</p>
+            <h3>Pembahasan Materi</h3>
+            <p>Poin wajib hafal, contoh, dan trik cepat untuk semua 32 soal &mdash; bukan sekadar kunci jawaban.</p>
+            <ul class="feature-list">
+              <li><strong>Bab 1</strong> &mdash; Berbicara: Teks Panatacara, sesorah, unggah-ungguh basa (No. 1&ndash;2, 18&ndash;20, 30&ndash;32)</li>
+              <li><strong>Bab 2</strong> &mdash; Menyimak: busana adat, pawarta, crita wayang (No. 3&ndash;4, 10&ndash;12, 21&ndash;23)</li>
+              <li><strong>Bab 3</strong> &mdash; Menulis: geguritan, cerkak, pariwara (No. 5&ndash;6, 15&ndash;17, 27&ndash;29)</li>
+              <li><strong>Bab 4</strong> &mdash; Membaca: aksara Jawa, macapat, novel (No. 7&ndash;9, 13&ndash;14, 24&ndash;26)</li>
+              <li>3 contoh analisis cepat untuk soal paling rawan salah</li>
+            </ul>
+            <button class="btn btn-ghost" id="btn-materi-jawa-card" type="button">Buka Pembahasan Materi</button>
+          </article>
+          <article class="feature-card teal">
+            <p class="feature-tag">2 &middot; Uji dirimu</p>
+            <h3>Latihan Soal &mdash; Simulasi Ujian</h3>
+            <p>Kerjakan seperti ujian sungguhan: ada batas waktu dan jawaban tidak bisa diubah setelah selesai.</p>
+            <ul class="feature-list">
+              <li><strong>Bank 32 soal</strong> &mdash; 20 PG, 6 MCMA (pilih 3), 6 Benar-Salah</li>
+              <li><strong>Simulasi:</strong> 32 soal, timer 90 menit &middot; <strong>Semua soal:</strong> 32 soal, timer 120 menit</li>
+              <li>Navigasi nomor 1&ndash;32 &amp; tanda ragu-ragu</li>
+              <li>Skor total /128 di kedua mode (4 poin/soal), skor per elemen, + pembahasan tiap soal</li>
+            </ul>
+            <button class="btn btn-primary" id="btn-jawa-start-card" type="button">Simulasi 32 Soal (Acak)</button>
+            <button class="btn btn-ghost" id="btn-jawa-all-card" type="button" style="margin-top:10px">Latihan Semua 32 Soal</button>
+          </article>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-faint);margin:0 0 14px">Mode normal (simulasi): 32 soal dipilih acak, 1 soal dari tiap indikator &mdash; porsinya tetap sama seperti ujian (Berbicara 8, Menyimak 8, Menulis 8, Membaca 8), jadi tiap kali mengulang, soalnya berbeda tapi komposisinya sama.</p>
+        <div class="panel">
+          <h2>Cara pakai &mdash; 3 langkah</h2>
+          <div class="steps">
+            <div class="step"><span class="step-num">01</span><strong>Pelajari materinya</strong><span>Buka Pembahasan Materi, hafalkan poin penting tiap bab.</span></div>
+            <div class="step"><span class="step-num">02</span><strong>Kerjakan simulasinya</strong><span>32 soal, 90 menit, seperti ujian sungguhan.</span></div>
+            <div class="step"><span class="step-num">03</span><strong>Tinjau &amp; ulangi</strong><span>Lihat skor per elemen dan pembahasan, lalu ulangi elemen yang masih lemah.</span></div>
+          </div>
         </div>
         <div class="panel">
-          <h2>Sedang disiapkan</h2>
-          <p style="color:var(--ink-soft);margin:0">Pembahasan Materi dan Latihan Soal Bahasa Jawa sedang disiapkan dan akan tampil di sini begitu file kisi-kisinya diterima. Sementara ini, silakan berlatih Pendidikan Pancasila dulu.</p>
+          <h2>Materi yang diujikan</h2>
+          <div class="block-row"><span class="bname">Berbicara</span><span class="bdetail">Soal 1&ndash;2, 18&ndash;20, 30&ndash;32 &middot; maks 32 poin</span></div>
+          <div class="block-row"><span class="bname">Menyimak</span><span class="bdetail">Soal 3&ndash;4, 10&ndash;12, 21&ndash;23 &middot; maks 32 poin</span></div>
+          <div class="block-row"><span class="bname">Menulis</span><span class="bdetail">Soal 5&ndash;6, 15&ndash;17, 27&ndash;29 &middot; maks 32 poin</span></div>
+          <div class="block-row"><span class="bname">Membaca</span><span class="bdetail">Soal 7&ndash;9, 13&ndash;14, 24&ndash;26 &middot; maks 32 poin</span></div>
+          <p style="font-size:13.5px;color:var(--ink-faint);margin:10px 0 0">Keempat elemen di atas juga dibahas lengkap di Pembahasan Materi.</p>
         </div>
-        <button class="btn btn-primary" id="btn-jawa-pp" type="button">Buka Pendidikan Pancasila</button>
-        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; PSAJ Prep &mdash; Dibuat oleh Hima</footer>
+        <div class="panel">
+          <h2>Aturan pengerjaan</h2>
+          <ul class="rules">
+            <li>20 soal pilihan ganda (5 opsi A&ndash;E), 6 soal pilihan ganda kompleks (pilih <strong>3 jawaban</strong> yang benar), dan 6 soal Benar-Salah (nilai <strong>3 pernyataan</strong>; soal benar hanya bila ketiga penilaianmu tepat). Setiap soal bernilai 4 poin. Tidak ada pengurangan nilai untuk jawaban salah.</li>
+            <li>Timer berjalan 90 menit (simulasi) atau 120 menit (semua soal), dan jawaban <strong>terkirim otomatis</strong> saat waktu habis.</li>
+            <li>Gunakan tombol nomor soal untuk berpindah, dan tandai soal yang ragu-ragu agar mudah kembali lagi.</li>
+            <li>Setelah menekan Selesai, kamu akan melihat skor total, skor per elemen, dan pembahasan setiap soal.</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" id="btn-jawa-start" type="button">Mulai Latihan Soal</button>
+        <button class="btn btn-ghost" id="btn-materi-jawa" type="button" style="width:100%;margin-top:10px">Pembahasan Materi &mdash; Poin Penting &amp; Contoh</button>
+        <button class="btn btn-ghost" id="btn-jawa-pp" type="button" style="width:100%;margin-top:10px">Buka Pendidikan Pancasila</button>
+        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; Simulasi PSAJ &mdash; Dibuat oleh Hima</footer>
       </section>
 
       <!-- ================= START ================= -->
@@ -579,7 +642,7 @@
         </div>
         <button class="btn btn-primary" id="btn-start" type="button">Mulai Latihan Soal</button>
         <button class="btn btn-ghost" id="btn-materi" type="button" style="width:100%;margin-top:10px">Pembahasan Materi &mdash; Poin Penting &amp; Contoh</button>
-        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; PSAJ Prep &mdash; Dibuat oleh Hima</footer>
+        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; Simulasi PSAJ &mdash; Dibuat oleh Hima</footer>
       </section>
 
 
@@ -933,7 +996,371 @@
           <button class="btn btn-ghost" id="btn-materi-back-2" type="button">&larr; Kembali ke Beranda</button>
           <button class="btn btn-primary" id="btn-materi-start-2" type="button" style="width:auto;flex:2">Mulai Ujian</button>
         </div>
-        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; PSAJ Prep &mdash; Dibuat oleh Hima</footer>
+        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; Simulasi PSAJ &mdash; Dibuat oleh Hima</footer>
+      </section>
+
+      <!-- ================= PEMBAHASAN MATERI BAHASA JAWA ================= -->
+      <section id="screen-materi-jawa" class="hidden">
+        <div class="materi-top">
+          <button class="btn btn-ghost" id="btn-materi-jawa-back" type="button">&larr; Kembali ke Beranda</button>
+          <button class="btn btn-primary" id="btn-materi-jawa-start" type="button" style="width:auto;flex:2">Mulai Ujian</button>
+        </div>
+        <nav class="materi-nav" aria-label="Daftar bab pembahasan materi Bahasa Jawa">
+          <a href="#jawa-bab1">Bab 1 &middot; Berbicara</a>
+          <a href="#jawa-bab2">Bab 2 &middot; Menyimak</a>
+          <a href="#jawa-bab3">Bab 3 &middot; Menulis</a>
+          <a href="#jawa-bab4">Bab 4 &middot; Membaca</a>
+          <a href="#jawa-contoh">Contoh Analisis Cepat</a>
+        </nav>
+        <div class="materi-guide">
+<header class="grid">
+    <div class="hero-left">
+      <h1>Panduan Poin Penting PSAJ Bahasa Jawa Kelas XII</h1>
+      <p class="deck">Ringkasan cepat seluruh 32 soal PSAJ Bahasa Jawa: <strong>Berbicara</strong>, <strong>Menyimak</strong>, <strong>Menulis</strong>, dan <strong>Membaca</strong>, lengkap dengan poin wajib hafal dan contohnya. Disusun dari Kisi-Kisi PSAJ Bahasa Jawa SMK Negeri 2 Pekalongan Tahun Ajaran 2026/2027.</p>
+    </div>
+    <div class="hero-right">
+      <div class="emphasis-num">32</div>
+      <p class="emphasis-sub"><strong>20 PG</strong> &middot; <strong>6 MCMA</strong> &middot; <strong>6 Benar-Salah</strong><br>Skor maksimal <strong>128</strong> (4 poin/soal)</p>
+    </div>
+  </header>
+
+  <!-- VISUAL 1: 4-ELEMEN BAR CHART -->
+  <section class="sec-s grid">
+    <div class="full-col">
+      <figure>
+        <div class="fig-title">Keempat elemen sama besar: masing-masing 8 soal PSAJ Bahasa Jawa</div>
+        <svg viewBox="0 0 720 265" width="100%" role="img" aria-label="Proporsi soal per elemen PSAJ Bahasa Jawa Kelas XII">
+          <line x1="250" y1="12" x2="250" y2="215" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="350" y1="12" x2="350" y2="215" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 4"/>
+          <line x1="450" y1="12" x2="450" y2="215" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 4"/>
+          <line x1="550" y1="12" x2="550" y2="215" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 4"/>
+
+          <text x="250" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#334155">0</text>
+          <text x="350" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#334155">3</text>
+          <text x="450" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#334155">6</text>
+          <text x="550" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#334155">9</text>
+          <text x="425" y="256" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#334155">Jumlah soal (total 32 soal)</text>
+
+          <!-- Berbicara: 8 -> 267px -->
+          <text x="236" y="42" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Berbicara</text>
+          <rect x="250" y="24" width="267" height="24" rx="2" fill="#4338CA"/>
+          <text x="527" y="41" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600" fill="#3730A3">8 (No. 1&ndash;2, 18&ndash;20, 30&ndash;32)</text>
+
+          <!-- Menyimak: 8 -> 267px -->
+          <text x="236" y="92" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Menyimak</text>
+          <rect x="250" y="74" width="267" height="24" rx="2" fill="#0D9488"/>
+          <text x="527" y="91" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600" fill="#0F5C56">8 (No. 3&ndash;4, 10&ndash;12, 21&ndash;23)</text>
+
+          <!-- Menulis: 8 -> 267px -->
+          <text x="236" y="142" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Menulis</text>
+          <rect x="250" y="124" width="267" height="24" rx="2" fill="#475569"/>
+          <text x="527" y="141" font-family="JetBrains Mono, monospace" font-size="13.5" fill="#334155">8 (No. 5&ndash;6, 15&ndash;17, 27&ndash;29)</text>
+
+          <!-- Membaca: 8 -> 267px -->
+          <text x="236" y="192" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Membaca</text>
+          <rect x="250" y="174" width="267" height="24" rx="2" fill="#94A3B8"/>
+          <text x="527" y="191" font-family="JetBrains Mono, monospace" font-size="13.5" fill="#334155">8 (No. 7&ndash;9, 13&ndash;14, 24&ndash;26)</text>
+        </svg>
+        <figcaption>Sumber: Kisi-Kisi PSAJ Bahasa Jawa Kelas 12 Tahun Ajaran 2026/2027 (32 soal: 20 PG, 6 MCMA, 6 Benar-Salah).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- BAB 1: BERBICARA -->
+  <section class="sec-s grid" id="jawa-bab1">
+    <div class="full-col">
+      <h2>Bab 1: Berbicara (No. 1&ndash;2, 18&ndash;20, 30&ndash;32)</h2>
+      <p class="measure">Delapan soal Berbicara: panatacara, sesorah, dan unggah-ungguh basa. Hafalkan <strong>struktur sesorah</strong> dan <strong>tingkatan kata</strong> (ngoko &ndash; krama &ndash; krama inggil).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 1</td>
+              <td>Pengertian panatacara</td>
+              <td>Panatacara = <span class="formula">pambyawara</span>; tugasnya mengatur dan memandu jalannya upacara adat</td>
+              <td>Bahasa panatacara: <strong>krama inggil</strong> (basa rinengga), suara lantang. Panatacara &ne; dalang (dalang memainkan wayang).</td>
+            </tr>
+            <tr>
+              <td class="num">No. 2</td>
+              <td>Tugas panatacara</td>
+              <td>Membacakan susunan acara, mempersilakan tamu berbicara, menutup acara</td>
+              <td>Dalam upacara manten, panatacara yang memandu jalannya acara dari awal sampai akhir.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 18</td>
+              <td>Menelaah teks sesorah</td>
+              <td>Struktur sesorah: <span class="formula">salam pembuka &rarr; purwaka &rarr; surasa (isi) &rarr; panutup/wasana &rarr; salam penutup</span></td>
+              <td>Surasa = pokok-pokok pikiran; purwaka = pendahuluan (sapaan dan maksud pidato).</td>
+            </tr>
+            <tr>
+              <td class="num">No. 19</td>
+              <td>Struktur dan metode teks sesorah</td>
+              <td>Metode sesorah: <span class="formula">impromptu</span> (dadakan), <span class="formula">memoriter</span> (hafalan), <span class="formula">naskah</span> (membaca teks), <span class="formula">ekstemporan</span> (catatan kecil)</td>
+              <td>Trik: ekstemporan = kerangka/catatan kecil, bukan hafalan; impromptu = tanpa persiapan naskah.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 20</td>
+              <td>Sesorah: metode dan struktur</td>
+              <td>Bahasa sesorah: <span class="formula">krama inggil</span> agar sopan; purwaka adalah pendahuluan, bukan penutup</td>
+              <td>Jangan tertukar: purwaka (awal) vs panutup/wasana (akhir).</td>
+            </tr>
+            <tr>
+              <td class="num">No. 30</td>
+              <td>Unggah-ungguh basa: krama inggil</td>
+              <td>&ldquo;Makan&rdquo;: <span class="formula">mangan</span> (ngoko) &ndash; <span class="formula">nedha</span> (krama) &ndash; <span class="formula">dhahar</span> (krama inggil)</td>
+              <td>Pasangan lain: turu &ndash; tilem &ndash; <strong>sare</strong>; lunga &ndash; kesah &ndash; <strong>tindak</strong>.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 31</td>
+              <td>Unggah-ungguh basa dalam dialog</td>
+              <td>Kepada guru/orang tua: <span class="formula">krama inggil</span>; kepada teman sebaya: ngoko</td>
+              <td>Lihat lawan bicara dulu: lebih tua/dihormati &rarr; krama inggil; sebaya/akrab &rarr; ngoko.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 32</td>
+              <td>Unggah-ungguh basa: ngoko dan krama</td>
+              <td>Ngoko untuk sebaya/muda; krama inggil untuk menghormati; &ldquo;turu&rdquo; adalah ngoko, krama inggilnya <span class="formula">sare</span></td>
+              <td>Hafalkan pasangan kata yang sering keluar: mangan&ndash;nedha&ndash;dhahar, turu&ndash;tilem&ndash;sare.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 2: MENYIMAK -->
+  <section class="sec-s grid" id="jawa-bab2">
+    <div class="full-col">
+      <h2>Bab 2: Menyimak (No. 3&ndash;4, 10&ndash;12, 21&ndash;23)</h2>
+      <p class="measure">Delapan soal Menyimak: busana adat Jawa, pawarta, dan crita wayang Mahabharata. Kunci bab ini: <strong>bagian-bagian busana</strong>, <strong>5W+1H</strong>, dan <strong>lima Pandhawa</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 3</td>
+              <td>Unsur teks eksposisi dan filosofi Busana Adat Jawa</td>
+              <td>Pria: blangkon, beskap, jarik, keris; wanita: kebaya, jarik, sanggul, selendang; teks eksposisi: <span class="formula">tesis &ndash; argumentasi &ndash; penegasan ulang</span></td>
+              <td>Busana adat mencerminkan kesopanan dan identitas budaya Jawa.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 4</td>
+              <td>Bagian-bagian Busana Adat Jawa</td>
+              <td><span class="formula">Blangkon</span> = penutup kepala pria; beskap = atasan pria; jarik = kain batik bawahan; keris = pusaka di pinggang</td>
+              <td>Jangan tertukar: sanggul untuk wanita, blangkon untuk pria.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 10</td>
+              <td>Menganalisis gagasan dalam pawarta</td>
+              <td>Pawarta: <span class="formula">faktual, aktual, objektif</span>; struktur: judul &ndash; teras &ndash; isi</td>
+              <td>Pawarta &ne; cerita khayalan; bahasanya lugas, bukan puitis.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 11</td>
+              <td>Unsur 5W+1H dalam pawarta</td>
+              <td><span class="formula">Apa, siapa, kapan, di mana, mengapa, bagaimana</span></td>
+              <td>5W+1H menjawab pertanyaan pokok peristiwa &mdash; berita yang lengkap memuat keenamnya.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 12</td>
+              <td>Pawarta: isi dan gagasan</td>
+              <td>Teras berita = ringkasan isi berita yang paling penting; opini penulis <span class="formula">bukan fakta</span></td>
+              <td>Berita yang baik memisahkan fakta dan opini.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 21</td>
+              <td>Tokoh dan isi cerita wayang Mahabharata</td>
+              <td>Pandhawa: <span class="formula">Yudhistira, Bima, Arjuna, Nakula, Sadewa</span> (putra Pandu); Kurawa: 100 putra Drestarata, dipimpin Duryudana; perang <span class="formula">Baratayuda</span></td>
+              <td>Kresna = penasihat Pandhawa; Nakula dan Sadewa putra Pandu (dari Dewi Madri), bukan putra Drestarata.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 22</td>
+              <td>Tokoh Pandhawa dalam Mahabharata</td>
+              <td><span class="formula">Arjuna</span> = pemanah ulung; Bima = kuat, bersenjata gada; Yudhistira = bijaksana; Nakula&ndash;Sadewa = kembar</td>
+              <td>Hafalkan satu keistimewaan tiap Pandhawa.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 23</td>
+              <td>Nilai dalam cerita wayang Mahabharata</td>
+              <td>Yudhistira: <span class="formula">jujur, sabar, bijaksana</span>; Kurawa: serakah dan angkuh</td>
+              <td>Nilai Pandhawa berlawanan dengan watak Kurawa &mdash; soal nilai hampir selalu mengarah ke kejujuran dan kebaikan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 3: MENULIS -->
+  <section class="sec-s grid" id="jawa-bab3">
+    <div class="full-col">
+      <h2>Bab 3: Menulis (No. 5&ndash;6, 15&ndash;17, 27&ndash;29)</h2>
+      <p class="measure">Delapan soal Menulis: geguritan, cerkak, dan pariwara. Bedakan <strong>geguritan (bebas)</strong> dari <strong>macapat (terikat paugeran)</strong>, dan ingat cerkak itu cerita pendek.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 5</td>
+              <td>Mengidentifikasi unsur Geguritan</td>
+              <td>Unsur geguritan: tema, <span class="formula">pitutur luhur</span> (amanat), diksi, majas, rima</td>
+              <td>Pitutur luhur = pesan/nasihat penyair; guru gatra/wilangan/lagu itu paugeran macapat, bukan geguritan.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 6</td>
+              <td>Mencari pitutur luhur teks geguritan</td>
+              <td>Geguritan <span class="formula">tidak terikat paugeran tembang</span>; bahasa bebas, puisi Jawa modern</td>
+              <td>Ciri pembeda utama dari macapat: bebas jumlah larik dan suku kata.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 15</td>
+              <td>Menganalisis unsur intrinsik crita cekak</td>
+              <td>Unsur intrinsik: tema, tokoh/penokohan, <span class="formula">latar</span>, alur, sudut pandang, amanat; latar = tempat, waktu, suasana</td>
+              <td>Soal latar hampir selalu menanyakan tempat, waktu, atau suasana cerita.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 16</td>
+              <td>Unsur intrinsik cerkak: amanat dan tema</td>
+              <td>Amanat dapat <span class="formula">tersirat</span> lewat perilaku tokoh; tema dan amanat = intrinsik; latar belakang pengarang = ekstrinsik</td>
+              <td>Cerkak pendek: satu konflik utama, tokoh terbatas.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 17</td>
+              <td>Ciri-ciri teks cerkak</td>
+              <td>Cerita pendek berbahasa Jawa; bahasa memakai <span class="formula">unggah-ungguh sesuai tokoh</span></td>
+              <td>Cerkak punya tema; tokohnya terbatas dan ceritanya singkat.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 27</td>
+              <td>Unsur teks pariwara</td>
+              <td>Pariwara = iklan; unsur: nama produk, keunggulan, <span class="formula">ajakan</span>, alamat/kontak</td>
+              <td>Pariwara ada di media cetak, elektronik, dan daring &mdash; bukan hanya cetak.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 28</td>
+              <td>Menganalisis teks pariwara</td>
+              <td>Tujuan pariwara: <span class="formula">membujuk khalayak</span> memakai produk/jasa</td>
+              <td>Bahasa persuasif = ciri pariwara; bedakan dari berita (informatif) dan dongeng (hiburan).</td>
+            </tr>
+            <tr>
+              <td class="num">No. 29</td>
+              <td>Bahasa teks pariwara</td>
+              <td>Bahasa pariwara: <span class="formula">singkat, jelas, menarik, persuasif</span></td>
+              <td>Bahasa panjang berbelit-belit justru membuat pesan iklan tidak tersampaikan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 4: MEMBACA -->
+  <section class="sec-s grid" id="jawa-bab4">
+    <div class="full-col">
+      <h2>Bab 4: Membaca (No. 7&ndash;9, 13&ndash;14, 24&ndash;26)</h2>
+      <p class="measure">Delapan soal Membaca: aksara Jawa, tembang macapat, dan kutipan novel. Hafalkan <strong>sandhangan swara</strong>, <strong>paugeran macapat</strong>, dan beda <strong>tersirat vs tersurat</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 7</td>
+              <td>Mengklasifikasi sandhangan</td>
+              <td>Sandhangan swara: <span class="formula">wulu (i), suku (u), taling (e), pepet (&ecirc;), taling tarung (o)</span>; cecak = &ldquo;ng&rdquo;</td>
+              <td>Wulu bunyinya &ldquo;i&rdquo; &mdash; ingat huruf i seperti kait wulu.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 8</td>
+              <td>Menganalisis kegunaan aksara Rekan</td>
+              <td>Aksara Rekan (kha, gha, fa, za, dza) untuk <span class="formula">kata serapan bahasa asing</span> (Arab, Belanda)</td>
+              <td>Rekan = &ldquo;rekan&rdquo; bunyi asing yang tidak ada dalam bahasa Jawa.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 9</td>
+              <td>Aksara Jawa: pasangan dan sandhangan</td>
+              <td><span class="formula">Pasangan</span> ditulis di bawah aksara sebelumnya dan mematikan vokal; aksara murda hanya untuk nama orang/gelar/tempat</td>
+              <td>Murda &ne; semua kata benda; hanya nama dan gelar penting.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 13</td>
+              <td>Menganalisis paugeran tembang macapat</td>
+              <td><span class="formula">Guru gatra</span> (jumlah larik), <span class="formula">guru wilangan</span> (jumlah suku kata), <span class="formula">guru lagu</span> (vokal akhir larik)</td>
+              <td>Tiga paugeran selalu muncul bersamaan dalam soal macapat.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 14</td>
+              <td>Sastra piwulang: Serat Wedhatama</td>
+              <td>Serat Wedhatama karya <span class="formula">KGPAA Mangkunegara IV</span>; piwulang budi pekerti dan laku hidup; pupuh: Pangkur, Sinom, Pocung, Gambuh, Kinanthi</td>
+              <td>Wedhatama = wejangan (ajaran) &mdash; isinya nasihat, bukan kisah perang.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 24</td>
+              <td>Unsur teks novel</td>
+              <td>Novel: alur panjang, tokoh banyak; latar = tempat, waktu, suasana; <span class="formula">sudut pandang</span> menentukan cara cerita disampaikan</td>
+              <td>Novel vs cerkak: novel lebih panjang dan tokohnya lebih banyak.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 25</td>
+              <td>Menganalisis teks novel</td>
+              <td>Pesan <span class="formula">tersirat</span> = tidak dinyatakan langsung; tersurat = dinyatakan langsung</td>
+              <td>Tersirat harus ditafsirkan dari peristiwa/dialog/perilaku tokoh.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 26</td>
+              <td>Penokohan dalam kutipan novel</td>
+              <td>Penokohan diketahui lewat <span class="formula">dialog, perilaku tokoh</span>, dan penggambaran pengarang</td>
+              <td>Judul, jumlah halaman, dan harga buku tidak menunjukkan watak tokoh.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- DARK BAND: CONTOH ANALISIS CEPAT -->
+  <section class="band-dark" id="jawa-contoh">
+    <div class="grid">
+      <div class="full-col">
+        <h2>Tiga contoh analisis cepat untuk soal paling rawan salah</h2>
+      </div>
+
+      <div class="col-4">
+        <h3>1. Paugeran Tembang Macapat (No. 13)</h3>
+        <p>Tembang Kinanthi mempunyai <span class="formula-teal">6 gatra</span>, guru wilangan <span class="formula-teal">8-8-8-8-8-8</span>, guru lagu <span class="formula-teal">u-i-a-i-a-i</span>.<br>
+        Cara cepat: hafalkan <strong>ketiga paugeran</strong> (gatra = larik, wilangan = suku kata, lagu = vokal akhir) &mdash; soal macapat hampir selalu menanyakan salah satunya.</p>
+      </div>
+
+      <div class="col-4">
+        <h3>2. Pasangan dan Aksara Rekan (No. 8&ndash;9)</h3>
+        <p>Pasangan ditulis <span class="formula-teal">di bawah aksara sebelumnya</span> dan mematikan bunyi vokal, misalnya aksara &ldquo;ka&rdquo; berpasangan &ldquo;ka&rdquo; dibaca &ldquo;k&rdquo;.<br>
+        Aksara Rekan dipakai untuk kata serapan, misalnya bunyi &ldquo;f&rdquo; dan &ldquo;z&rdquo; dari bahasa Arab/Belanda &mdash; <strong>bukan</strong> untuk nama orang Jawa.</p>
+      </div>
+
+      <div class="col-4">
+        <h3>3. Unggah-ungguh Basa (No. 30&ndash;32)</h3>
+        <p>&ldquo;Makan&rdquo;: <span class="formula-teal">mangan</span> (ngoko) &ndash; <span class="formula-teal">nedha</span> (krama) &ndash; <span class="formula-teal">dhahar</span> (krama inggil).<br>
+        &ldquo;Tidur&rdquo;: <span class="formula-teal">turu</span> &ndash; <span class="formula-teal">tilem</span> &ndash; <span class="formula-teal">sare</span>.<br>
+        Kepada guru/orang tua selalu pakai <strong>krama inggil</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="quote-note">Disusun berdasarkan Kisi-Kisi PSAJ Bahasa Jawa Kelas 12 Tahun Ajaran 2026/2027, SMK Negeri 2 Pekalongan (32 soal: 20 PG, 6 MCMA, 6 Benar-Salah).</p>
+        </div>
+        <div class="materi-top" style="margin-top:28px">
+          <button class="btn btn-ghost" id="btn-materi-jawa-back-2" type="button">&larr; Kembali ke Beranda</button>
+          <button class="btn btn-primary" id="btn-materi-jawa-start-2" type="button" style="width:auto;flex:2">Mulai Ujian</button>
+        </div>
+        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; Simulasi PSAJ &mdash; Dibuat oleh Hima</footer>
       </section>
 
       <!-- ================= EXAM ================= -->
@@ -973,7 +1400,7 @@
         <div id="timeout-note" class="timeout-note hidden">Waktu habis — jawabanmu terkirim otomatis.</div>
         <div class="result-head">
           <p class="done-label">Hasil Simulasi</p>
-          <p class="score-big"><span id="score-total">0</span><small> / 120</small></p>
+          <p class="score-big"><span id="score-total">0</span><small> / <span id="score-max">120</span></small></p>
           <p class="score-sub" id="score-sub"></p>
         </div>
         <div class="result-stats">
@@ -991,7 +1418,7 @@
         <div id="review-list"></div>
         <button class="btn btn-primary" id="btn-retry-2" type="button">Ulangi Ujian</button>
         <button class="btn btn-ghost" id="btn-result-hub" type="button" style="width:100%;margin-top:10px">&larr; Semua Mapel</button>
-        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; PSAJ Prep &mdash; Dibuat oleh Hima</footer>
+        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; Simulasi PSAJ &mdash; Dibuat oleh Hima</footer>
       </section>
     </div>
 
@@ -1145,6 +1572,186 @@
         explain: "Pasal 22E ayat (1) UUD NRI Tahun 1945 menyatakan pemilihan umum dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil setiap lima tahun sekali. Pemilu adalah salah satu wujud praktik demokrasi Pancasila yang berlandaskan kedaulatan rakyat." }
     ];
 
+    var JAWA_BANK = [
+      { block: "berbicara", type: "bs", indicator: "Pengertian panatacara",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang panatacara.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Panatacara disebut juga pambyawara.", "Panatacara bertugas menabuh gamelan dalam upacara adat.", "Panatacara menggunakan bahasa ngoko kasar saat bertugas."],
+        answer: [true, false, false],
+        explain: "Panatacara (pambyawara) adalah orang yang bertugas mengatur dan memandu jalannya upacara adat Jawa. Ia memakai bahasa krama inggil (basa rinengga) dengan suara lantang, bukan bahasa ngoko kasar, dan tidak menabuh gamelan." },
+      { block: "berbicara", type: "pg", indicator: "Tugas panatacara",
+        stem: "<p>Dalam upacara adat Jawa, panatacara bertugas ....</p>",
+        options: ["mengatur dan memandu jalannya acara", "merias pengantin dan keluarganya", "menabuh gamelan pengiring", "memasak hidangan untuk tamu", "memainkan wayang kulit"], answer: 0,
+        explain: "Tugas panatacara adalah mengatur dan memandu jalannya acara, misalnya membacakan susunan acara dan mempersilakan tamu berbicara. Menabuh gamelan tugas pengrawit, merias tugas perias, dan memainkan wayang tugas dalang." },
+      { block: "menyimak", type: "mcma", indicator: "Unsur teks eksposisi dan filosofi Busana Adat Jawa",
+        stem: "<p>Pernyataan yang benar tentang Busana Adat Jawa adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Blangkon adalah penutup kepala yang dikenakan pria",
+          "Kebaya merupakan busana atas yang dikenakan pria",
+          "Keris disematkan di pinggang sebagai pusaka",
+          "Jarik adalah kain batik yang dikenakan sebagai bawahan",
+          "Beskap adalah alas kaki tradisional Jawa"
+        ], answer: [0, 2, 3],
+        explain: "Blangkon adalah penutup kepala pria, keris disematkan di pinggang sebagai pusaka, dan jarik adalah kain batik bawahan. Kebaya dikenakan wanita, sedangkan beskap adalah busana atas pria, bukan alas kaki." },
+      { block: "menyimak", type: "pg", indicator: "Bagian-bagian Busana Adat Jawa",
+        stem: "<p>Bagian busana adat Jawa yang dikenakan sebagai penutup kepala laki-laki adalah ....</p>",
+        options: ["Beskap", "Jarik", "Keris", "Sanggul", "Blangkon"], answer: 4,
+        explain: "Blangkon adalah penutup kepala laki-laki dalam busana adat Jawa. Beskap adalah atasan, jarik adalah kain bawahan, keris adalah pusaka yang disematkan di pinggang, dan sanggul adalah tatanan rambut wanita." },
+      { block: "menulis", type: "pg", indicator: "Mengidentifikasi unsur Geguritan",
+        stem: "<p>Unsur geguritan yang berisi pesan atau nasihat yang hendak disampaikan penyair disebut ....</p>",
+        options: ["Guru gatra", "Guru wilangan", "Guru lagu", "Pitutur luhur", "Pupuh"], answer: 3,
+        explain: "Pitutur luhur adalah pesan atau nasihat luhur yang terkandung dalam geguritan. Unsur geguritan antara lain tema, pitutur luhur (amanat), diksi, majas, dan rima. Guru gatra, guru wilangan, dan guru lagu adalah paugeran tembang macapat, bukan geguritan." },
+      { block: "menulis", type: "pg", indicator: "Mencari pitutur luhur teks geguritan",
+        stem: "<p>Perbedaan geguritan dengan tembang macapat adalah geguritan ....</p>",
+        options: ["harus dinyanyikan dengan gamelan", "terikat pada guru gatra, guru wilangan, dan guru lagu", "tidak terikat paugeran tembang (guru gatra, guru wilangan, guru lagu)", "hanya boleh berisi cerita wayang", "wajib memakai bahasa Jawa kuno"], answer: 2,
+        explain: "Geguritan adalah puisi Jawa modern yang bahasanya bebas dan tidak terikat paugeran tembang macapat (guru gatra, guru wilangan, guru lagu). Karena itu penyair geguritan bebas menentukan jumlah larik dan suku kata, asalkan pitutur luhurnya tersampaikan." },
+      { block: "membaca", type: "pg", indicator: "Mengklasifikasi sandhangan",
+        stem: "<p>Sandhangan yang berfungsi mengubah bunyi vokal \u201ca\u201d menjadi \u201ci\u201d adalah ....</p>",
+        options: ["Suku", "Wulu", "Taling", "Pepet", "Cecak"], answer: 1,
+        explain: "Sandhangan swara: wulu mengubah \u201ca\u201d menjadi \u201ci\u201d, suku menjadi \u201cu\u201d, taling menjadi \u201ce\u201d, pepet menjadi \u201c\u00ea\u201d, dan taling tarung menjadi \u201co\u201d. Cecak adalah sandhangan panyigeg yang berbunyi \u201cng\u201d." },
+      { block: "membaca", type: "pg", indicator: "Menganalisis kegunaan aksara Rekan",
+        stem: "<p>Aksara Rekan dalam aksara Jawa digunakan untuk menulis ....</p>",
+        options: ["Nama orang Jawa", "Angka dalam bahasa Jawa", "Tembang macapat", "Aksara murda", "Kata serapan dari bahasa asing"], answer: 4,
+        explain: "Aksara Rekan (misalnya kha, gha, fa, za, dza) digunakan untuk menulis bunyi dari bahasa asing yang tidak ada dalam bahasa Jawa, misalnya kata serapan dari bahasa Arab dan Belanda." },
+      { block: "membaca", type: "bs", indicator: "Aksara Jawa: pasangan dan sandhangan",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang aksara Jawa.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Pasangan ditulis di bawah aksara sebelumnya dan berfungsi mematikan bunyi vokal.", "Aksara murda digunakan untuk menulis semua kata benda.", "Cecak adalah sandhangan yang berbunyi \u201cng\u201d."],
+        answer: [true, false, true],
+        explain: "Pasangan memang ditulis di bawah aksara sebelumnya untuk mematikan bunyi vokalnya, dan cecak berbunyi \u201cng\u201d. Aksara murda tidak dipakai untuk semua kata benda, melainkan hanya untuk nama orang, gelar, dan nama tempat penting." },
+      { block: "menyimak", type: "mcma", indicator: "Menganalisis gagasan dalam pawarta",
+        stem: "<p>Pernyataan yang benar tentang pawarta adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Pawarta memuat peristiwa yang faktual dan aktual",
+          "Pawarta ditulis berdasarkan khayalan penulis",
+          "Unsur 5W+1H harus ada dalam pawarta",
+          "Bahasa pawarta bersifat puitis dan penuh kiasan",
+          "Judul pawarta harus menarik dan sesuai dengan isi"
+        ], answer: [0, 2, 4],
+        explain: "Pawarta (teks berita) memuat peristiwa faktual dan aktual, disusun dengan unsur 5W+1H (apa, siapa, kapan, di mana, mengapa, bagaimana), dan judulnya menarik serta sesuai isi. Pawarta tidak berdasarkan khayalan dan bahasanya lugas, bukan puitis." },
+      { block: "menyimak", type: "pg", indicator: "Unsur 5W+1H dalam pawarta",
+        stem: "<p>Unsur 5W+1H dalam pawarta berfungsi untuk ....</p>",
+        options: ["Memperindah bahasa pawarta", "Menambah jumlah kata dalam berita", "Menghibur pembaca", "Menjawab pertanyaan pokok tentang peristiwa", "Menyembunyikan fakta dari pembaca"], answer: 3,
+        explain: "Unsur 5W+1H \u2014 apa, siapa, kapan, di mana, mengapa, dan bagaimana \u2014 berfungsi menjawab pertanyaan pokok tentang peristiwa, sehingga pembaca memperoleh gambaran peristiwa yang lengkap." },
+      { block: "menyimak", type: "bs", indicator: "Pawarta: isi dan gagasan",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang pawarta.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Pawarta harus berdasarkan fakta yang benar-benar terjadi.", "Teras berita berisi ringkasan isi berita yang paling penting.", "Pawarta boleh memuat opini penulis sebagai fakta."],
+        answer: [true, true, false],
+        explain: "Pawarta wajib berdasarkan fakta yang benar-benar terjadi, dan teras berita (lead) berisi ringkasan isi berita yang paling penting. Opini penulis tidak boleh disajikan sebagai fakta karena pawarta harus objektif." },
+      { block: "membaca", type: "pg", indicator: "Menganalisis paugeran tembang macapat",
+        stem: "<p>Paugeran tembang macapat terdiri atas ....</p>",
+        options: ["guru gatra, guru wilangan, dan guru lagu", "guru lagu, guru wilangan, dan guru swara", "guru gatra, guru lagu, dan guru sastra", "guru wilangan, guru lagu, dan guru tembang", "guru gatra, guru wilangan, dan guru pupuh"], answer: 0,
+        explain: "Paugeran tembang macapat adalah guru gatra (jumlah larik dalam satu bait), guru wilangan (jumlah suku kata tiap larik), dan guru lagu (bunyi vokal akhir tiap larik). Ketiganya harus dipatuhi agar tembang sesuai dengan pupuhnya." },
+      { block: "membaca", type: "pg", indicator: "Sastra piwulang: Serat Wedhatama",
+        stem: "<p>Serat Wedhatama karya KGPAA Mangkunegara IV berisi ....</p>",
+        options: ["Kisah Pandhawa dalam perang Baratayuda", "Piwulang tentang budi pekerti dan laku hidup", "Cerita Panji dan perjalanannya", "Ramalan nasib dan hari baik", "Hukum adat kerajaan Mataram"], answer: 1,
+        explain: "Serat Wedhatama adalah sastra piwulang (ajaran) karya KGPAA Mangkunegara IV yang berisi ajaran tentang budi pekerti, laku hidup, dan pengendalian diri. Pupuh-pupuh dalam Wedhatama antara lain Pangkur, Sinom, Pocung, Gambuh, dan Kinanthi." },
+      { block: "menulis", type: "pg", indicator: "Menganalisis unsur intrinsik crita cekak",
+        stem: "<p>Unsur intrinsik cerkak yang menunjukkan tempat, waktu, dan suasana cerita adalah ....</p>",
+        options: ["Tema", "Amanat", "Latar", "Alur", "Sudut pandang"], answer: 2,
+        explain: "Latar (setting) adalah unsur intrinsik yang menunjukkan tempat, waktu, dan suasana cerita. Unsur intrinsik cerkak lainnya adalah tema, tokoh dan penokohan, alur, sudut pandang, dan amanat." },
+      { block: "menulis", type: "bs", indicator: "Unsur intrinsik cerkak: amanat dan tema",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang cerkak.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Amanat cerkak dapat tersirat melalui perilaku tokoh.", "Cerkak selalu terdiri atas ratusan halaman.", "Unsur ekstrinsik cerkak meliputi latar belakang pengarang."],
+        answer: [true, false, true],
+        explain: "Amanat cerkak sering tersirat melalui perilaku dan peristiwa yang dialami tokoh, dan latar belakang pengarang termasuk unsur ekstrinsik. Cerkak adalah cerita pendek dengan satu konflik utama, jadi tidak terdiri atas ratusan halaman." },
+      { block: "menulis", type: "mcma", indicator: "Ciri-ciri teks cerkak",
+        stem: "<p>Pernyataan yang benar tentang teks cerkak adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Cerkak merupakan cerita pendek berbahasa Jawa",
+          "Cerkak selalu terdiri atas ratusan halaman",
+          "Amanat cerkak tersirat melalui perilaku tokoh",
+          "Cerkak tidak memiliki tema",
+          "Bahasa cerkak memakai unggah-ungguh sesuai tokohnya"
+        ], answer: [0, 2, 4],
+        explain: "Cerkak adalah cerita pendek berbahasa Jawa dengan tokoh terbatas dan satu konflik utama; amanatnya tersirat melalui perilaku tokoh, dan bahasanya memakai unggah-ungguh yang sesuai dengan tokohnya. Cerkak tentu memiliki tema dan tidak sepanjang ratusan halaman." },
+      { block: "berbicara", type: "pg", indicator: "Menelaah teks sesorah",
+        stem: "<p>Bagian sesorah yang berisi pokok-pokok pikiran yang hendak disampaikan disebut ....</p>",
+        options: ["Salam pembuka", "Purwaka", "Panutup", "Surasa", "Salam penutup"], answer: 3,
+        explain: "Struktur sesorah adalah salam pembuka, purwaka (pendahuluan), surasa (isi yang berisi pokok-pokok pikiran), panutup atau wasana (penutup), dan salam penutup." },
+      { block: "berbicara", type: "pg", indicator: "Menganalisis struktur teks sesorah",
+        stem: "<p>Metode sesorah yang disampaikan dengan berpedoman pada catatan kecil atau kerangka disebut ....</p>",
+        options: ["Ekstemporan", "Impromptu", "Memoriter", "Naskah", "Dialog"], answer: 0,
+        explain: "Metode sesorah ada empat: impromptu (dadakan tanpa persiapan), memoriter (hafalan), naskah (membaca teks lengkap), dan ekstemporan (berpedoman pada catatan kecil atau kerangka)." },
+      { block: "berbicara", type: "bs", indicator: "Sesorah: metode dan struktur",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang sesorah.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Purwaka adalah bagian penutup sesorah.", "Sesorah disampaikan dengan bahasa krama inggil agar sopan.", "Metode naskah berarti berpidato dengan membaca teks lengkap."],
+        answer: [false, true, true],
+        explain: "Purwaka adalah bagian pendahuluan sesorah, bukan penutup. Sesorah disampaikan dengan bahasa krama inggil agar sopan, dan metode naskah berarti berpidato dengan membaca teks yang sudah disiapkan secara lengkap." },
+      { block: "menyimak", type: "mcma", indicator: "Tokoh dan isi cerita wayang Mahabharata",
+        stem: "<p>Pernyataan yang benar tentang cerita wayang Mahabharata adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Pandhawa terdiri atas lima bersaudara putra Pandu",
+          "Kurawa dipimpin oleh Duryudana",
+          "Perang Baratayuda terjadi antara Pandhawa dan Kurawa",
+          "Kresna menjadi penasihat pihak Kurawa",
+          "Nakula dan Sadewa adalah putra Drestarata"
+        ], answer: [0, 1, 2],
+        explain: "Pandhawa adalah lima putra Pandu (Yudhistira, Bima, Arjuna, Nakula, Sadewa), Kurawa adalah seratus putra Drestarata yang dipimpin Duryudana, dan keduanya berperang dalam Baratayuda. Kresna adalah penasihat Pandhawa, sedangkan Nakula dan Sadewa adalah putra Pandu (dari Dewi Madri)." },
+      { block: "menyimak", type: "pg", indicator: "Tokoh Pandhawa dalam Mahabharata",
+        stem: "<p>Putra Pandu yang terkenal sebagai pemanah ulung dalam cerita Mahabharata adalah ....</p>",
+        options: ["Yudhistira", "Bima", "Nakula", "Duryudana", "Arjuna"], answer: 4,
+        explain: "Arjuna, putra ketiga Pandu, terkenal sebagai pemanah ulung. Yudhistira dikenal bijaksana dan jujur, Bima kuat dan bersenjata gada, Nakula dan Sadewa adalah saudara kembar, sedangkan Duryudana adalah pemimpin Kurawa." },
+      { block: "menyimak", type: "pg", indicator: "Nilai dalam cerita wayang Mahabharata",
+        stem: "<p>Nilai yang dapat diteladani dari tokoh Yudhistira dalam cerita Mahabharata adalah ....</p>",
+        options: ["Licik dan ambisius", "Jujur dan bijaksana", "Pemarah dan pendendam", "Sombong dan serakah", "Pengecut dan pemalas"], answer: 1,
+        explain: "Yudhistira (Dharmaputra), putra sulung Pandu, dikenal jujur, sabar, dan bijaksana. Sikap itu menjadi teladan, berlawanan dengan keserakahan dan keangkuhan Kurawa yang dipimpin Duryudana." },
+      { block: "membaca", type: "mcma", indicator: "Unsur teks novel",
+        stem: "<p>Pernyataan yang benar tentang teks novel adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Novel memiliki alur yang lebih panjang daripada cerkak",
+          "Tokoh novel hanya satu orang",
+          "Amanat novel dapat tersirat melalui peristiwa",
+          "Latar novel hanya berupa tempat",
+          "Sudut pandang menentukan cara cerita disampaikan"
+        ], answer: [0, 2, 4],
+        explain: "Novel memiliki alur yang lebih panjang dan tokoh yang lebih banyak daripada cerkak; amanatnya dapat tersirat melalui peristiwa; dan sudut pandang menentukan cara cerita disampaikan. Latar novel meliputi tempat, waktu, dan suasana, bukan hanya tempat." },
+      { block: "membaca", type: "pg", indicator: "Menganalisis teks novel",
+        stem: "<p>Pesan yang tidak dinyatakan secara langsung dalam kutipan novel disebut pesan ....</p>",
+        options: ["Tersurat", "Eksplisit", "Tersirat", "Denotatif", "Harfiah"], answer: 2,
+        explain: "Pesan tersirat adalah pesan yang tidak dinyatakan secara langsung dan harus ditafsirkan pembaca dari peristiwa, dialog, atau perilaku tokoh. Pesan tersurat adalah pesan yang dinyatakan secara langsung dan eksplisit dalam teks." },
+      { block: "membaca", type: "pg", indicator: "Penokohan dalam kutipan novel",
+        stem: "<p>Penokohan tokoh dalam novel dapat diketahui melalui ....</p>",
+        options: ["Judul novel saja", "Jumlah halaman novel", "Nama pengarang novel", "Dialog dan perilaku tokoh", "Harga buku novel"], answer: 3,
+        explain: "Penokohan (cara pengarang menggambarkan watak tokoh) dapat diketahui melalui dialog antartokoh, perilaku tokoh, dan penggambaran langsung oleh pengarang. Judul, jumlah halaman, nama pengarang, dan harga buku tidak menunjukkan watak tokoh." },
+      { block: "menulis", type: "mcma", indicator: "Unsur teks pariwara",
+        stem: "<p>Pernyataan yang benar tentang teks pariwara adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Pariwara bertujuan membujuk pembaca menggunakan produk",
+          "Bahasa pariwara singkat, jelas, dan menarik",
+          "Pariwara tidak perlu memuat informasi produk",
+          "Pariwara hanya dimuat di media cetak",
+          "Pariwara memuat ajakan dan keunggulan produk"
+        ], answer: [0, 1, 4],
+        explain: "Pariwara (iklan) bertujuan membujuk khalayak menggunakan produk atau jasa, bahasanya singkat, jelas, dan menarik, serta memuat ajakan dan keunggulan produk. Pariwara harus memuat informasi produk dan dapat dimuat di media cetak, elektronik, maupun daring." },
+      { block: "menulis", type: "pg", indicator: "Menganalisis teks pariwara",
+        stem: "<p>Tujuan utama teks pariwara adalah ....</p>",
+        options: ["Menghibur pembaca", "Membujuk khalayak memakai produk atau jasa", "Menceritakan dongeng", "Menyampaikan berita", "Mengkritik pemerintah"], answer: 1,
+        explain: "Tujuan utama pariwara adalah membujuk atau memengaruhi khalayak agar membeli atau menggunakan produk atau jasa yang ditawarkan. Karena itu bahasanya persuasif dan menonjolkan keunggulan produk." },
+      { block: "menulis", type: "pg", indicator: "Bahasa teks pariwara",
+        stem: "<p>Ciri bahasa pariwara yang baik adalah ....</p>",
+        options: ["Singkat, jelas, dan menarik", "Panjang dan berbelit-belit", "Memakai bahasa asing seluruhnya", "Tanpa ajakan apa pun", "Kaku dan formal"], answer: 0,
+        explain: "Bahasa pariwara yang baik adalah singkat, jelas, menarik, dan persuasif agar mudah diingat dan membujuk pembaca. Bahasa yang panjang dan berbelit-belit justru membuat pesan iklan tidak tersampaikan." },
+      { block: "berbicara", type: "pg", indicator: "Unggah-ungguh basa: krama inggil",
+        stem: "<p>Kata krama inggil dari \u201cmangan\u201d (makan) adalah ....</p>",
+        options: ["Mangan", "Nedha", "Turu", "Sare", "Dhahar"], answer: 4,
+        explain: "Tingkatan kata \u201cmakan\u201d: mangan (ngoko), nedha (krama), dhahar (krama inggil). Pasangan yang sama untuk \u201ctidur\u201d: turu (ngoko), tilem (krama), sare (krama inggil)." },
+      { block: "berbicara", type: "pg", indicator: "Unggah-ungguh basa dalam dialog",
+        stem: "<p>Dalam dialog, seorang siswa berbicara kepada gurunya. Ragam bahasa yang tepat digunakan siswa adalah ....</p>",
+        options: ["Ngoko kasar", "Ngoko lugu", "Krama inggil", "Basa walikan", "Basa kedhaton"], answer: 2,
+        explain: "Kepada guru atau orang yang lebih tua dan dihormati, dipakai krama inggil (krama alus). Ngoko dipakai kepada teman sebaya atau orang yang lebih muda dan akrab." },
+      { block: "berbicara", type: "bs", indicator: "Unggah-ungguh basa: ngoko dan krama",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang unggah-ungguh basa.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Ngoko digunakan kepada teman sebaya atau orang yang lebih muda.", "Kata \u201cturu\u201d termasuk krama inggil dari \u201ctidur\u201d.", "Krama inggil digunakan untuk menghormati lawan bicara yang lebih tua."],
+        answer: [true, false, true],
+        explain: "Ngoko dipakai kepada teman sebaya atau orang yang lebih muda dan akrab, sedangkan krama inggil dipakai untuk menghormati lawan bicara yang lebih tua. Kata \u201cturu\u201d adalah ngoko; krama inggil dari \u201ctidur\u201d adalah \u201csare\u201d." }
+    ];
+
+    var JAWA_BLOCKS = { berbicara: "Berbicara", menyimak: "Menyimak", menulis: "Menulis", membaca: "Membaca" };
+    var SUBJECTS = {
+      pp: { bank: QUESTION_BANK, blocks: BLOCKS, order: ["pancasila", "uud", "bhinneka", "nkri"] },
+      jawa: { bank: JAWA_BANK, blocks: JAWA_BLOCKS, order: ["berbicara", "menyimak", "menulis", "membaca"] }
+    };
+    var SUBJECT = "pp";
+    var BLOCK_ORDER = SUBJECTS.pp.order;
 
     var QUESTIONS = []; /* soal sesi aktif, diisi buildSession */
     var SESSION_MODE = "exam";
@@ -1156,14 +1763,18 @@
       }
       return a;
     }
-    function buildSession(mode) {
+    function buildSession(subject, mode) {
+      SUBJECT = subject || SUBJECT;
       SESSION_MODE = mode;
+      var BANK = SUBJECTS[SUBJECT].bank;
+      BLOCKS = SUBJECTS[SUBJECT].blocks;
+      BLOCK_ORDER = SUBJECTS[SUBJECT].order;
       if (mode === "all") {
-        QUESTIONS = QUESTION_BANK.slice();
+        QUESTIONS = BANK.slice();
       } else {
         var groups = {};
         var order = [];
-        QUESTION_BANK.forEach(function (q) {
+        BANK.forEach(function (q) {
           if (!groups[q.indicator]) { groups[q.indicator] = []; order.push(q.indicator); }
           groups[q.indicator].push(q);
         });
@@ -1180,7 +1791,7 @@
     /* ================= State ================= */
     var TOTAL_TIME = 90 * 60; /* 90 menit, dalam detik */
     var current = 0;
-    var answers = {};   /* pg: index, mcma: array index, isian: string */
+    var answers = {};   /* pg: index, mcma: array index, bs: array bool, isian: string */
     var flagged = {};   /* nomor soal (index) -> true */
     var remaining = TOTAL_TIME;
     var timerId = null;
@@ -1195,6 +1806,7 @@
       if (a === undefined || a === null) return false;
       var item = QUESTIONS[q];
       if (item.type === "mcma") return a.length > 0;
+      if (item.type === "bs") return a.length === 3 && a.every(function (v) { return v === true || v === false; });
       if (item.type === "isian") return String(a).trim() !== "";
       return true;
     }
@@ -1217,11 +1829,12 @@
       $("screen-exam").classList.toggle("hidden", name !== "exam");
       $("screen-result").classList.toggle("hidden", name !== "result");
       $("screen-materi").classList.toggle("hidden", name !== "materi");
+      $("screen-materi-jawa").classList.toggle("hidden", name !== "materi-jawa");
       window.scrollTo(0, 0);
     }
 
-    function startExam(mode) {
-      buildSession(mode || SESSION_MODE);
+    function startExam(subject, mode) {
+      buildSession(subject, mode || SESSION_MODE);
       current = 0;
       answers = {};
       flagged = {};
@@ -1255,7 +1868,7 @@
       var html = "";
       html += '<div class="qmeta"><span class="qnum">Soal ' + (current + 1) + ' dari ' + QUESTIONS.length + '</span>' +
         '<span class="chip">' + BLOCKS[q.block] + '</span>' +
-        '<span class="chip type">' + (q.type === "pg" ? "Pilihan Ganda" : q.type === "mcma" ? "Pilihan Ganda Kompleks" : "Isian Singkat") + '</span></div>';
+        '<span class="chip type">' + (q.type === "pg" ? "Pilihan Ganda" : q.type === "mcma" ? "Pilihan Ganda Kompleks" : q.type === "bs" ? "Benar-Salah" : "Isian Singkat") + '</span></div>';
       html += '<div class="qstem">' + q.stem + '</div>';
 
       if (q.type === "pg") {
@@ -1280,6 +1893,16 @@
             '<span class="opt-text">' + q.options[j] + '</span></label>';
         }
         html += '</div>';
+      } else if (q.type === "bs") {
+        var bsAns = answers[current] || [null, null, null];
+        html += '<p class="mcma-note">Nilai setiap pernyataan: pilih Benar atau Salah. Soal benar bila ketiga penilaianmu tepat.</p>';
+        for (var s = 0; s < 3; s++) {
+          html += '<div class="bs-row"><div class="bs-stmt">' + (s + 1) + '. ' + q.options[s] + '</div>' +
+            '<div class="bs-btns">' +
+            '<button type="button" class="bs-btn' + (bsAns[s] === true ? " on-benar" : "") + '" data-bs="' + s + '" data-val="true">Benar</button>' +
+            '<button type="button" class="bs-btn' + (bsAns[s] === false ? " on-salah" : "") + '" data-bs="' + s + '" data-val="false">Salah</button>' +
+            '</div></div>';
+        }
       } else {
         var val = answers[current] || "";
         html += '<input class="isian-input" id="isian-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Ketik jawabanmu di sini (angka saja)" value="' + val.replace(/"/g, "&quot;") + '" aria-label="Jawaban isian">';
@@ -1294,6 +1917,16 @@
       var radios = document.querySelectorAll('input[name="qopt"]');
       for (var r = 0; r < radios.length; r++) {
         radios[r].addEventListener("change", onOptionChange);
+      }
+      var bsBtns = document.querySelectorAll(".bs-btn");
+      for (var b = 0; b < bsBtns.length; b++) {
+        bsBtns[b].addEventListener("click", function () {
+          var arr = answers[current] ? answers[current].slice() : [null, null, null];
+          arr[parseInt(this.getAttribute("data-bs"), 10)] = this.getAttribute("data-val") === "true";
+          answers[current] = arr;
+          renderQuestion();
+          updateChrome();
+        });
       }
       var isian = $("isian-input");
       if (isian) {
@@ -1400,6 +2033,11 @@
         var norm = String(a).trim().replace(/\./g, "").replace(",", ".");
         return parseFloat(norm) === parseFloat(q.answer);
       }
+      if (q.type === "bs") {
+        if (!a || a.length !== 3) return false;
+        for (var i = 0; i < 3; i++) if (a[i] !== q.answer[i]) return false;
+        return true;
+      }
       if (q.type === "mcma") {
         if (a.length !== q.answer.length) return false;
         var sorted = a.slice().sort();
@@ -1423,6 +2061,11 @@
         }
         return q.answer.map(function (i) { return LETTERS[i] + ". " + q.options[i]; }).join("; ");
       }
+      if (q.type === "bs") {
+        var fmt = function (arr) { return arr.map(function (v, i) { return (i + 1) + ". " + (v ? "Benar" : "Salah"); }).join("; "); };
+        if (which === "user") return isAnswered(idx) ? fmt(a) : "Tidak dijawab";
+        return fmt(q.answer);
+      }
       if (which === "user") return isAnswered(idx) ? String(a).trim() : "Tidak dijawab";
       return q.answer;
     }
@@ -1437,7 +2080,7 @@
 
       var correct = 0, empty = 0;
       var blockStat = {};
-      var order = ["pancasila", "uud", "bhinneka", "nkri"];
+      var order = BLOCK_ORDER;
       order.forEach(function (b) { blockStat[b] = { total: 0, correct: 0 }; });
       QUESTIONS.forEach(function (q, i) {
         blockStat[q.block].total++;
@@ -1446,13 +2089,15 @@
       });
       var wrong = QUESTIONS.length - correct - empty;
       var score = correct * POINTS_PER_Q;
+      var maxScore = QUESTIONS.length * POINTS_PER_Q;
 
       $("timeout-note").classList.toggle("hidden", !auto);
       $("score-total").textContent = score;
+      $("score-max").textContent = maxScore;
       var mins = Math.floor(elapsedUsed / 60), secs = elapsedUsed % 60;
       $("score-sub").textContent = "Kamu menjawab benar " + correct + " dari " + QUESTIONS.length + " soal dalam waktu " +
         (mins > 0 ? mins + " menit " : "") + secs + " detik." +
-        (score >= 96 ? " Kerja yang bagus — pertahankan!" : score >= 72 ? " Sudah cukup baik, tinjau lagi blok yang masih lemah di bawah." : " Jangan menyerah — pelajari pembahasannya dan coba lagi.");
+        (score >= maxScore * 0.8 ? " Kerja yang bagus — pertahankan!" : score >= maxScore * 0.6 ? " Sudah cukup baik, tinjau lagi blok yang masih lemah di bawah." : " Jangan menyerah — pelajari pembahasannya dan coba lagi.");
 
       $("stat-correct").textContent = correct;
       $("stat-wrong").textContent = wrong;
@@ -1490,7 +2135,7 @@
     }
 
     /* ================= Wiring ================= */
-    $("btn-start").addEventListener("click", function () { startExam("exam"); });
+    $("btn-start").addEventListener("click", function () { startExam("pp", "exam"); });
     $("btn-prev").addEventListener("click", function () {
       if (current > 0) { current--; renderQuestion(); updateChrome(); window.scrollTo({ top: 0, behavior: "smooth" }); }
     });
@@ -1501,23 +2146,32 @@
     $("btn-cancel-finish").addEventListener("click", closeConfirm);
     $("btn-confirm-finish").addEventListener("click", function () { finishExam(false); });
     $("modal-overlay").addEventListener("click", function (e) { if (e.target === this) closeConfirm(); });
-    $("btn-retry").addEventListener("click", function () { startExam("exam"); });
-    $("btn-retry-2").addEventListener("click", function () { startExam("exam"); });
+    $("btn-retry").addEventListener("click", function () { startExam(SUBJECT, SESSION_MODE); });
+    $("btn-retry-2").addEventListener("click", function () { startExam(SUBJECT, SESSION_MODE); });
     $("btn-materi").addEventListener("click", function () { showScreen("materi"); });
     $("btn-materi-card").addEventListener("click", function () { showScreen("materi"); });
-    $("btn-all-card").addEventListener("click", function () { startExam("all"); });
-    $("btn-start-card").addEventListener("click", function () { startExam("exam"); });
-    $("btn-materi-2").addEventListener("click", function () { showScreen("materi"); });
+    $("btn-all-card").addEventListener("click", function () { startExam("pp", "all"); });
+    $("btn-start-card").addEventListener("click", function () { startExam("pp", "exam"); });
+    $("btn-materi-2").addEventListener("click", function () { showScreen(SUBJECT === "jawa" ? "materi-jawa" : "materi"); });
     $("btn-materi-back").addEventListener("click", function () { showScreen("start"); });
     $("btn-materi-back-2").addEventListener("click", function () { showScreen("start"); });
-    $("btn-materi-start").addEventListener("click", function () { startExam("exam"); });
-    $("btn-materi-start-2").addEventListener("click", function () { startExam("exam"); });
+    $("btn-materi-start").addEventListener("click", function () { startExam("pp", "exam"); });
+    $("btn-materi-start-2").addEventListener("click", function () { startExam("pp", "exam"); });
     $("btn-hub-pp").addEventListener("click", function () { showScreen("start"); });
     $("btn-hub-jawa").addEventListener("click", function () { showScreen("jawa"); });
     $("btn-start-hub").addEventListener("click", function () { showScreen("hub"); });
     $("btn-jawa-hub").addEventListener("click", function () { showScreen("hub"); });
     $("btn-jawa-pp").addEventListener("click", function () { showScreen("start"); });
     $("btn-result-hub").addEventListener("click", function () { showScreen("hub"); });
+    $("btn-jawa-start").addEventListener("click", function () { startExam("jawa", "exam"); });
+    $("btn-jawa-start-card").addEventListener("click", function () { startExam("jawa", "exam"); });
+    $("btn-jawa-all-card").addEventListener("click", function () { startExam("jawa", "all"); });
+    $("btn-materi-jawa").addEventListener("click", function () { showScreen("materi-jawa"); });
+    $("btn-materi-jawa-card").addEventListener("click", function () { showScreen("materi-jawa"); });
+    $("btn-materi-jawa-back").addEventListener("click", function () { showScreen("jawa"); });
+    $("btn-materi-jawa-back-2").addEventListener("click", function () { showScreen("jawa"); });
+    $("btn-materi-jawa-start").addEventListener("click", function () { startExam("jawa", "exam"); });
+    $("btn-materi-jawa-start-2").addEventListener("click", function () { startExam("jawa", "exam"); });
     </script>
   </body>
 </html>
