@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>Simulasi Ujian PSAJ Kelas 12 — Pendidikan Pancasila</title>
-    <meta name="description" content="Persiapan PSAJ Kelas 12 Pendidikan Pancasila: bank 30 soal latihan, pembahasan materi lengkap (4 bab), simulasi 30 soal atau latihan semua 30 soal." />
+    <title>PSAJ Prep by Hima — Simulasi &amp; Pembahasan PSAJ Kelas 12</title>
+    <meta name="description" content="PSAJ Prep by Hima: satu tempat latihan Penilaian Sumatif Akhir Jenjang Kelas 12 — Pendidikan Pancasila (30 soal), Bahasa Jawa, Bahasa Indonesia, Bahasa Inggris, PAI, dan Matematika. Pelajari pembahasannya, lalu uji dirimu lewat simulasi." />
     <meta name="author" content="hima" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -374,6 +374,8 @@
         .materi-guide table { min-width: 620px; }
         .materi-guide td { font-size: 14px; padding: 11px 10px 11px 0; }
         .materi-guide .band-dark { margin: 36px -14px 0; padding: 32px 16px; }
+        .hub-table { min-width: 560px; }
+        .hub-by { font-size: 18px; }
       }
       @media (max-width: 360px) {
         .wrap { padding-left: 12px; padding-right: 12px; }
@@ -381,14 +383,135 @@
         .timer-chip { font-size: 14px; }
         .score-big { font-size: 56px; }
       }
+
+      /* ---------- Hub PSAJ Prep (token tema yang sama) ---------- */
+      .hub-by { font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 700; color: var(--primary-dark); margin: -6px 0 12px; }
+      .hub-table-wrap { width: 100%; overflow-x: auto; border-top: 2px solid var(--ink); margin-top: 16px; }
+      .hub-table { width: 100%; border-collapse: collapse; text-align: left; }
+      .hub-table th { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; color: var(--ink-faint); padding: 12px 14px 10px 0; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+      .hub-table td { padding: 13px 14px 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); vertical-align: top; }
+      .hub-table td:first-child { font-weight: 600; color: var(--ink); }
+      .btn:disabled { background: var(--surface-2); color: var(--ink-faint); border-color: var(--line); cursor: not-allowed; }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
   </head>
   <body>
     <div class="wrap">
 
+
+      <!-- ================= HUB ================= -->
+      <section id="screen-hub">
+        <div class="start-hero">
+          <p class="subject">Penilaian Sumatif Akhir Jenjang &middot; Kelas 12 &middot; Tahun Ajaran 2026/2027</p>
+          <h1>PSAJ Prep</h1>
+          <p class="hub-by">by Hima</p>
+          <p class="lead">Satu tempat latihan PSAJ: <strong>pelajari pembahasannya</strong>, lalu <strong>uji dirimu</strong> lewat simulasi.</p>
+        </div>
+        <div class="panel">
+          <h2>Jadwal ujian</h2>
+          <div class="hub-table-wrap">
+            <table class="hub-table">
+              <thead>
+                <tr><th>Hari / Tanggal</th><th>Waktu</th><th>Mapel</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Selasa, 8 Desember 2026</td><td>07.45&ndash;09.00</td><td>Pendidikan Pancasila</td><td><span class="badge ok">Terbuka</span></td></tr>
+                <tr><td>Selasa, 8 Desember 2026</td><td>09.00&ndash;10.00</td><td>Bahasa Jawa</td><td><span class="badge ok">Malam Ini</span></td></tr>
+                <tr><td>Rabu, 9 Desember 2026</td><td>07.45&ndash;09.00</td><td>Bahasa Indonesia</td><td><span class="badge empty">Coming Soon</span></td></tr>
+                <tr><td>Kamis, 10 Desember 2026</td><td>07.45&ndash;09.00</td><td>Bahasa Inggris</td><td><span class="badge empty">Coming Soon</span></td></tr>
+                <tr><td>Jumat, 11 Desember 2026</td><td>07.45&ndash;09.00</td><td>PAI</td><td><span class="badge empty">Coming Soon</span></td></tr>
+                <tr><td>Senin, 14 Desember 2026</td><td>07.45&ndash;09.30</td><td>Matematika</td><td><span class="badge empty">Coming Soon</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card indigo">
+            <p class="feature-tag">Terbuka</p>
+            <h3>Pendidikan Pancasila</h3>
+            <p>Selasa, 8 Desember 2026 &middot; 07.45&ndash;09.00</p>
+            <ul class="feature-list">
+              <li><strong>30 soal</strong> &middot; Pembahasan 4 bab</li>
+              <li>Simulasi 90 menit / latihan semua 120 menit</li>
+              <li>Skor maksimal 120</li>
+            </ul>
+            <button class="btn btn-primary" id="btn-hub-pp" type="button">Buka Pendidikan Pancasila</button>
+          </article>
+          <article class="feature-card teal">
+            <p class="feature-tag">Malam Ini</p>
+            <h3>Bahasa Jawa</h3>
+            <p>Selasa, 8 Desember 2026 &middot; 09.00&ndash;10.00</p>
+            <ul class="feature-list">
+              <li>Pembahasan Materi dan Latihan Soal sedang disiapkan</li>
+              <li>Akan tampil di sini begitu kisi-kisinya diterima</li>
+            </ul>
+            <button class="btn btn-primary" id="btn-hub-jawa" type="button">Buka Bahasa Jawa</button>
+          </article>
+          <article class="feature-card">
+            <p class="feature-tag">Coming Soon</p>
+            <h3>Bahasa Indonesia</h3>
+            <p>Rabu, 9 Desember 2026 &middot; 07.45&ndash;09.00</p>
+            <ul class="feature-list">
+              <li>Pembahasan Materi dan Latihan Soal belum tersedia</li>
+            </ul>
+            <button class="btn btn-ghost" type="button" disabled>Coming Soon</button>
+          </article>
+          <article class="feature-card">
+            <p class="feature-tag">Coming Soon</p>
+            <h3>Bahasa Inggris</h3>
+            <p>Kamis, 10 Desember 2026 &middot; 07.45&ndash;09.00</p>
+            <ul class="feature-list">
+              <li>Pembahasan Materi dan Latihan Soal belum tersedia</li>
+            </ul>
+            <button class="btn btn-ghost" type="button" disabled>Coming Soon</button>
+          </article>
+          <article class="feature-card">
+            <p class="feature-tag">Coming Soon</p>
+            <h3>PAI</h3>
+            <p>Jumat, 11 Desember 2026 &middot; 07.45&ndash;09.00</p>
+            <ul class="feature-list">
+              <li>Pembahasan Materi dan Latihan Soal belum tersedia</li>
+            </ul>
+            <button class="btn btn-ghost" type="button" disabled>Coming Soon</button>
+          </article>
+          <article class="feature-card">
+            <p class="feature-tag">Coming Soon</p>
+            <h3>Matematika</h3>
+            <p>Senin, 14 Desember 2026 &middot; 07.45&ndash;09.30</p>
+            <ul class="feature-list">
+              <li>Pembahasan Materi dan Latihan Soal belum tersedia</li>
+            </ul>
+            <button class="btn btn-ghost" type="button" disabled>Coming Soon</button>
+          </article>
+        </div>
+        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; PSAJ Prep &mdash; Dibuat oleh Hima</footer>
+      </section>
+
+      <!-- TODO: Bahasa Jawa — isi Pembahasan Materi dan bank soal setelah file kisi-kisi
+           Bahasa Jawa diterima. JANGAN isi dengan materi/soal karangan. -->
+      <!-- ================= BAHASA JAWA (MENYUSUL) ================= -->
+      <section id="screen-jawa" class="hidden">
+        <div class="materi-top">
+          <button class="btn btn-ghost" id="btn-jawa-hub" type="button">&larr; Kembali ke Semua Mapel</button>
+        </div>
+        <div class="start-hero">
+          <p class="subject">Bahasa Jawa &middot; Kelas 12 &middot; PSAJ</p>
+          <h1>Bahasa Jawa</h1>
+          <p class="lead">Ujian: <strong>Selasa, 8 Desember 2026, 09.00&ndash;10.00</strong>.</p>
+        </div>
+        <div class="panel">
+          <h2>Sedang disiapkan</h2>
+          <p style="color:var(--ink-soft);margin:0">Pembahasan Materi dan Latihan Soal Bahasa Jawa sedang disiapkan dan akan tampil di sini begitu file kisi-kisinya diterima. Sementara ini, silakan berlatih Pendidikan Pancasila dulu.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-jawa-pp" type="button">Buka Pendidikan Pancasila</button>
+        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; PSAJ Prep &mdash; Dibuat oleh Hima</footer>
+      </section>
+
       <!-- ================= START ================= -->
-      <section id="screen-start">
+      <section id="screen-start" class="hidden">
+        <div class="materi-top" style="margin-bottom:8px">
+          <button class="btn btn-ghost" id="btn-start-hub" type="button">&larr; Semua Mapel</button>
+        </div>
         <div class="start-hero">
           <p class="subject">Pendidikan Pancasila &middot; Kelas 12 &middot; PSAJ</p>
           <h1>Belajar materinya, latih soalnya.</h1>
@@ -456,7 +579,7 @@
         </div>
         <button class="btn btn-primary" id="btn-start" type="button">Mulai Latihan Soal</button>
         <button class="btn btn-ghost" id="btn-materi" type="button" style="width:100%;margin-top:10px">Pembahasan Materi &mdash; Poin Penting &amp; Contoh</button>
-        <footer class="site-footer">&copy; 2026 <strong>hima</strong> &middot; Simulasi Ujian PSAJ Kelas 12 Pendidikan Pancasila &middot; Hak cipta dilindungi.</footer>
+        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; PSAJ Prep &mdash; Dibuat oleh Hima</footer>
       </section>
 
 
@@ -810,7 +933,7 @@
           <button class="btn btn-ghost" id="btn-materi-back-2" type="button">&larr; Kembali ke Beranda</button>
           <button class="btn btn-primary" id="btn-materi-start-2" type="button" style="width:auto;flex:2">Mulai Ujian</button>
         </div>
-        <footer class="site-footer">&copy; 2026 <strong>hima</strong> &middot; Simulasi Ujian PSAJ Kelas 12 Pendidikan Pancasila &middot; Hak cipta dilindungi.</footer>
+        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; PSAJ Prep &mdash; Dibuat oleh Hima</footer>
       </section>
 
       <!-- ================= EXAM ================= -->
@@ -821,7 +944,7 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
               <span id="timer-text">01:30:00</span>
             </span>
-            <span class="progress-text" id="progress-text">0 dari 25 terjawab</span>
+            <span class="progress-text" id="progress-text">0 dari 30 terjawab</span>
           </div>
           <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
         </div>
@@ -867,7 +990,8 @@
         <h2 class="section-title">Pembahasan Soal</h2>
         <div id="review-list"></div>
         <button class="btn btn-primary" id="btn-retry-2" type="button">Ulangi Ujian</button>
-        <footer class="site-footer">© 2026 <strong>hima</strong> · Simulasi Ujian PSAJ Kelas 12 Pendidikan Pancasila · Hak cipta dilindungi.</footer>
+        <button class="btn btn-ghost" id="btn-result-hub" type="button" style="width:100%;margin-top:10px">&larr; Semua Mapel</button>
+        <footer class="site-footer">&copy; 2026 <strong>Hima</strong> &middot; PSAJ Prep &mdash; Dibuat oleh Hima</footer>
       </section>
     </div>
 
@@ -1087,6 +1211,8 @@
 
     /* ================= Exam flow ================= */
     function showScreen(name) {
+      $("screen-hub").classList.toggle("hidden", name !== "hub");
+      $("screen-jawa").classList.toggle("hidden", name !== "jawa");
       $("screen-start").classList.toggle("hidden", name !== "start");
       $("screen-exam").classList.toggle("hidden", name !== "exam");
       $("screen-result").classList.toggle("hidden", name !== "result");
@@ -1386,6 +1512,12 @@
     $("btn-materi-back-2").addEventListener("click", function () { showScreen("start"); });
     $("btn-materi-start").addEventListener("click", function () { startExam("exam"); });
     $("btn-materi-start-2").addEventListener("click", function () { startExam("exam"); });
+    $("btn-hub-pp").addEventListener("click", function () { showScreen("start"); });
+    $("btn-hub-jawa").addEventListener("click", function () { showScreen("jawa"); });
+    $("btn-start-hub").addEventListener("click", function () { showScreen("hub"); });
+    $("btn-jawa-hub").addEventListener("click", function () { showScreen("hub"); });
+    $("btn-jawa-pp").addEventListener("click", function () { showScreen("start"); });
+    $("btn-result-hub").addEventListener("click", function () { showScreen("hub"); });
     </script>
   </body>
 </html>
