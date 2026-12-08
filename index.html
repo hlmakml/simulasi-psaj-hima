@@ -2476,25 +2476,34 @@
       if (name === currentScreen && how !== "replace") return;
       currentScreen = name;
       try {
-        if (how === "replace") history.replaceState({ screen: name }, "");
-        else history.pushState({ screen: name }, "");
+        var st = { screen: name };
+        if (name === "exam") st.subject = SUBJECT;
+        if (how === "replace") history.replaceState(st, "");
+        else history.pushState(st, "");
       } catch (e) {}
     }
 
-    /* Tombol back HP: di layar ujian harus konfirmasi dulu supaya tidak
-       keluar karena salah pencet. Saat dialog muncul, entri ujian
-       didorong lagi ke riwayat supaya posisi tetap di ujian; bila user
+    /* Tombol back HP: di layar ujian tidak boleh keluar sembarangan.
+       Mode Simulasi: back diblokir sepenuhnya (namanya juga simulasi
+       ujian) — entri ujian didorong lagi ke riwayat dan tidak ada dialog.
+       Mode bebas: tampilkan dialog konfirmasi keluar dulu. Bila user
        memilih keluar, history.back() dijalankan dengan flag leavingExam. */
     var leavingExam = false;
     window.addEventListener("popstate", function (e) {
-      var s = (e.state && e.state.screen) || "hub";
+      var st = e.state || {};
+      var s = st.screen || "hub";
       if (currentScreen === "exam" && examRunning && !leavingExam) {
-        try { history.pushState({ screen: "exam" }, ""); } catch (err) {}
-        openExitConfirm();
+        try { history.pushState({ screen: "exam", subject: SUBJECT }, ""); } catch (err) {}
+        if (TOTAL_TIME === null) openExitConfirm();
         return;
       }
       leavingExam = false;
-      if (s === "exam" && !examRunning) s = "hub";
+      /* Entri ujian lama (misal dari back yang diblokir saat Simulasi)
+         tidak boleh menampilkan layar ujian yang sudah selesai: kembali
+         ke halaman mapelnya. */
+      if (s === "exam" && !examRunning) {
+        s = { pp: "start", jawa: "jawa", indo: "indo" }[st.subject] || "hub";
+      }
       showScreen(s, "silent");
     });
     function openExitConfirm() {
