@@ -198,10 +198,6 @@
       .reveal-hint { font-size: 13px; color: var(--ink-faint); margin: 8px 0 0; }
       .reveal-box { border-top: 2px solid var(--ink); margin-top: 16px; padding-top: 14px; }
       .reveal-box .reveal-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 15px; }
-      .option.opt-right { border-color: var(--green); background: var(--green-soft); }
-      .option.opt-wrong { border-color: var(--red); background: var(--red-soft); }
-      .bs-btn.bs-right { background: var(--green-soft); border-color: var(--green); color: var(--green); }
-      .bs-btn.bs-wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
 
       .nav-panel { background: var(--surface); border: none; border-top: 1px solid var(--line); border-radius: 0; padding: 16px 0; margin-top: 14px; }
       .nav-panel h3 { font-family: "Space Grotesk", sans-serif; margin: 0 0 4px; font-size: 15px; font-weight: 700; }
@@ -450,6 +446,19 @@
       .bs-btn { flex: 1; min-height: 46px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 700; font-size: 15px; border-radius: 0px; }
       .bs-btn.on-benar { background: var(--green-soft); border-color: var(--green); color: var(--green); }
       .bs-btn.on-salah { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+      /* Saat pembahasan dibuka (Mode Bebas): warna berarti benar/salah, BUKAN
+         lagi pilihan. Pilihan user ditandai garis tebal + jawaban benar/salah
+         ditandai ✓/✗, supaya keduanya tidak tertukar. Aturan ini wajib berada
+         setelah .on-benar/.on-salah agar warnanya yang menang. */
+      .option.opt-right { border-color: var(--green); background: var(--green-soft); }
+      .option.opt-wrong { border-color: var(--red); background: var(--red-soft); }
+      .option.opt-right::after { content: "\2713"; color: var(--green); font-weight: 800; margin-left: auto; flex: none; }
+      .option.opt-wrong::after { content: "\2717"; color: var(--red); font-weight: 800; margin-left: auto; flex: none; }
+      .option.picked, .bs-btn.picked { outline: 2.5px solid var(--ink); outline-offset: 1px; }
+      .bs-btn.bs-right { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+      .bs-btn.bs-wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+      .bs-btn.bs-right::after { content: " \2713"; }
+      .bs-btn.bs-wrong::after { content: " \2717"; }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
   </head>
@@ -2591,7 +2600,8 @@
           var sel = answers[current] === i;
           var mark = "";
           if (isRevealed) mark = i === q.answer ? " opt-right" : (sel ? " opt-wrong" : "");
-          html += '<label class="option' + (sel ? " selected" : "") + mark + '">' +
+          var pickMark = (isRevealed && sel) ? " picked" : "";
+          html += '<label class="option' + (sel ? " selected" : "") + mark + pickMark + '">' +
             '<input type="radio" name="qopt" value="' + i + '"' + (sel ? " checked" : "") + '>' +
             '<span class="opt-letter">' + LETTERS[i] + '.</span>' +
             '<span class="opt-text">' + q.options[i] + '</span></label>';
@@ -2605,7 +2615,8 @@
           var on = chosen.indexOf(j) !== -1;
           var mark = "";
           if (isRevealed) mark = q.answer.indexOf(j) !== -1 ? " opt-right" : (on ? " opt-wrong" : "");
-          html += '<label class="option' + (on ? " selected" : "") + mark + '">' +
+          var pickMark = (isRevealed && on) ? " picked" : "";
+          html += '<label class="option' + (on ? " selected" : "") + mark + pickMark + '">' +
             '<input type="checkbox" name="qopt" value="' + j + '"' + (on ? " checked" : "") + '>' +
             '<span class="opt-letter">' + LETTERS[j] + '.</span>' +
             '<span class="opt-text">' + q.options[j] + '</span></label>';
@@ -2621,10 +2632,21 @@
             if (q.answer[s] === true) { markB = " bs-right"; if (bsAns[s] === false) markS = " bs-wrong"; }
             else { markS = " bs-right"; if (bsAns[s] === true) markB = " bs-wrong"; }
           }
+          /* Saat pembahasan dibuka, tombol tidak lagi memakai warna pilihan
+             (on-benar hijau / on-salah merah) karena warna itu kini berarti
+             benar/salah. Pilihan user ditandai kelas picked (garis tebal). */
+          var pickB = "", pickS = "";
+          if (isRevealed) {
+            if (bsAns[s] === true) pickB = " picked";
+            else if (bsAns[s] === false) pickS = " picked";
+          } else {
+            if (bsAns[s] === true) pickB = " on-benar";
+            else if (bsAns[s] === false) pickS = " on-salah";
+          }
           html += '<div class="bs-row"><div class="bs-stmt">' + (s + 1) + '. ' + q.options[s] + '</div>' +
             '<div class="bs-btns">' +
-            '<button type="button" class="bs-btn' + (bsAns[s] === true ? " on-benar" : "") + markB + '" data-bs="' + s + '" data-val="true">Benar</button>' +
-            '<button type="button" class="bs-btn' + (bsAns[s] === false ? " on-salah" : "") + markS + '" data-bs="' + s + '" data-val="false">Salah</button>' +
+            '<button type="button" class="bs-btn' + pickB + markB + '" data-bs="' + s + '" data-val="true">Benar</button>' +
+            '<button type="button" class="bs-btn' + pickS + markS + '" data-bs="' + s + '" data-val="false">Salah</button>' +
             '</div></div>';
         }
       } else {
