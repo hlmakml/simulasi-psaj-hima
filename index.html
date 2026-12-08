@@ -595,7 +595,9 @@
             <h3>PAIBP</h3>
             <p>Jumat, 11 Desember 2026 &middot; 07.45&ndash;09.00</p>
             <ul class="feature-list">
-              <li>Pembahasan Materi dan Latihan Soal belum tersedia</li>
+              <li><strong>30 soal</strong> &middot; Pembahasan <strong>5 bab</strong></li>
+              <li>Mode Simulasi 75 menit / Mode Bebas tanpa batas waktu</li>
+              <li>Skor maksimal 100</li>
             </ul>
             <button class="btn btn-ghost" id="btn-hub-pai" type="button" data-subject="pai" disabled>Coming Soon</button>
           </article>
@@ -778,6 +780,65 @@
             </ul>
             <button class="btn btn-primary" id="btn-inggris-start-card" type="button">Mode Simulasi 30 Soal (Acak)</button>
             <button class="btn btn-ghost" id="btn-inggris-all-card" type="button" style="margin-top:10px">Mode Bebas 30 Soal</button>
+          </article>
+        </div>
+        <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
+      </section>
+
+      <!-- ================= PAIBP ================= -->
+      <section id="screen-pai" class="hidden">
+        <div class="materi-top" style="margin-bottom:8px">
+          <button class="btn btn-ghost" id="btn-pai-hub" type="button">&larr; Semua Mapel</button>
+        </div>
+        <div class="start-hero">
+          <p class="subject">PAIBP</p>
+          <h1>Belajar materinya, latih soalnya.</h1>
+        </div>
+        <div class="info-grid">
+          <div class="info-cell"><div class="num">30</div><div class="lbl">Soal latihan di bank</div></div>
+          <div class="info-cell"><div class="num">30</div><div class="lbl">Soal per ujian</div></div>
+          <div class="info-cell"><div class="num">75</div><div class="lbl">Menit simulasi</div></div>
+          <div class="info-cell"><div class="num">5</div><div class="lbl">Bab pembahasan materi</div></div>
+        </div>
+
+        <div class="panel">
+          <h2>Materi yang diujikan</h2>
+          <div class="block-row"><span class="bname">Al-Qur'an dan Hadis</span><span class="bdetail">No. 1&ndash;6 &middot; maks 100</span></div>
+          <div class="block-row"><span class="bname">Akidah</span><span class="bdetail">No. 7&ndash;12 &middot; maks 100</span></div>
+          <div class="block-row"><span class="bname">Akhlak</span><span class="bdetail">No. 13&ndash;19 &middot; maks 100</span></div>
+          <div class="block-row"><span class="bname">Fikih</span><span class="bdetail">No. 20&ndash;26 &middot; maks 100</span></div>
+          <div class="block-row"><span class="bname">Sejarah Peradaban Islam</span><span class="bdetail">No. 27&ndash;30 &middot; maks 100</span></div>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <h2>Riwayat Mengerjakan</h2>
+          <div id="history-list-pai"></div>
+        </div>
+        <div class="feature-grid" style="margin-top:18px">
+          <article class="feature-card indigo">
+            <p class="feature-tag">1 &middot; Pelajari dulu</p>
+            <h3>Pembahasan Materi</h3>
+            <p>Poin wajib hafal, contoh, dan trik cepat untuk semua 30 soal &mdash; bukan sekadar kunci jawaban.</p>
+            <ul class="feature-list">
+              <li><strong>Bab 1</strong> &mdash; Al-Qur'an dan Hadis (No. 1&ndash;6)</li>
+              <li><strong>Bab 2</strong> &mdash; Akidah (No. 7&ndash;12)</li>
+              <li><strong>Bab 3</strong> &mdash; Akhlak (No. 13&ndash;19)</li>
+              <li><strong>Bab 4</strong> &mdash; Fikih (No. 20&ndash;26)</li>
+              <li><strong>Bab 5</strong> &mdash; Sejarah Peradaban Islam (No. 27&ndash;30)</li>
+            </ul>
+            <button class="btn btn-ghost" id="btn-materi-pai-card" type="button">Buka Pembahasan Materi</button>
+          </article>
+          <article class="feature-card indigo">
+            <p class="feature-tag">2 &middot; Uji dirimu</p>
+            <h3>Latihan Soal &mdash; Simulasi Ujian</h3>
+            <p>Kerjakan seperti ujian sungguhan: ada batas waktu di Mode Simulasi dan jawaban tidak bisa diubah setelah selesai.</p>
+            <ul class="feature-list">
+              <li><strong>Bank 30 soal</strong> &mdash; 19 PG, 4 MCMA (pilih 3), 7 BS</li>
+              <li><strong>Mode Simulasi:</strong> 30 soal, timer 75 menit (sesuai ujian) &middot; <strong>Mode Bebas:</strong> 30 soal, tanpa batas waktu</li>
+              <li>Navigasi nomor 1&ndash;30 &amp; tanda ragu-ragu</li>
+              <li>Skor total /100 di kedua mode (skor persen), skor per blok, + pembahasan tiap soal</li>
+            </ul>
+            <button class="btn btn-primary" id="btn-pai-start-card" type="button">Mode Simulasi 30 Soal (Acak)</button>
+            <button class="btn btn-ghost" id="btn-pai-all-card" type="button" style="margin-top:10px">Mode Bebas 30 Soal</button>
           </article>
         </div>
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
@@ -1403,6 +1464,304 @@
         <div class="materi-top">
           <button class="btn btn-ghost" id="btn-materi-inggris-back-2" type="button">&larr; Kembali ke Beranda</button>
           <button class="btn btn-primary" id="btn-materi-inggris-start-2" type="button" style="width:auto;flex:2">Mulai Ujian</button>
+        </div>
+        <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
+      </section>
+
+      <!-- ================= PEMBAHASAN MATERI PAIBP ================= -->
+      <section id="screen-materi-pai" class="hidden">
+        <div class="materi-top">
+          <button class="btn btn-ghost" id="btn-materi-pai-back" type="button">&larr; Kembali ke Beranda</button>
+          <button class="btn btn-primary" id="btn-materi-pai-start" type="button" style="width:auto;flex:2">Mulai Ujian</button>
+        </div>
+        <nav class="materi-nav" aria-label="Daftar bab pembahasan materi PAIBP">
+          <a href="#materi-pai-bab1">Bab 1 &middot; Al-Qur'an dan Hadis</a>
+          <a href="#materi-pai-bab2">Bab 2 &middot; Akidah</a>
+          <a href="#materi-pai-bab3">Bab 3 &middot; Akhlak</a>
+          <a href="#materi-pai-bab4">Bab 4 &middot; Fikih</a>
+          <a href="#materi-pai-bab5">Bab 5 &middot; Sejarah Peradaban Islam</a>
+        </nav>
+        <div class="materi-guide">
+<header class="grid">
+    <div class="hero-left">
+      <h1>Panduan Poin Penting PSAJ PAIBP Kelas XII</h1>
+      <p class="deck">Ringkasan cepat seluruh 30 soal PSAJ PAIBP: <strong>Al-Qur'an dan Hadis</strong> (6 soal), <strong>Akidah</strong> (6 soal), <strong>Akhlak</strong> (7 soal), <strong>Fikih</strong> (7 soal), dan <strong>Sejarah Peradaban Islam</strong> (4 soal), lengkap dengan poin wajib hafal dan contohnya. Disusun berdasarkan Kisi-Kisi PSAJ PAIBP SMK Negeri 2 Pekalongan Tahun Ajaran 2026/2027 (Mohamad Atfal, S.Ag.).</p>
+    </div>
+    <div class="hero-right">
+      <div class="emphasis-num">30</div>
+      <p class="emphasis-sub"><strong>19 PG</strong> &middot; <strong>4 MCMA</strong> &middot; <strong>7 Benar-Salah</strong><br><strong>5 Bab</strong> &middot; Skor maksimal <strong>100</strong></p>
+    </div>
+  </header>
+
+  <!-- BAB 1: AL-QUR'AN DAN HADIS -->
+  <section class="sec-s grid" id="materi-pai-bab1">
+    <div class="full-col">
+      <h2>Bab 1: Al-Qur'an dan Hadis (No. 1&ndash;6)</h2>
+      <p class="measure">Enam soal tentang ayat-ayat perintah berlomba dalam kebaikan, larangan zina, berpikir kritis, memelihara kehidupan, dan moderasi beragama. Hafalkan <strong>arti penggalan ayat</strong> dan <strong>hukum tajwid</strong> yang ditanyakan.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 1</td>
+              <td>Arti Q.S. al-Maidah/5:48</td>
+              <td><span class="formula">فَاسْتَبِقُوا الْخَيْرَاتِ</span> = berlomba-lombalah dalam kebaikan</td>
+              <td>&ldquo;Berpegang teguh pada tali Allah&rdquo; dan &ldquo;jangan berpecah belah&rdquo; adalah Q.S. Ali 'Imran/3:103, bukan ayat ini.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 2</td>
+              <td>Hukum bacaan Q.S. an-Nur/24:2</td>
+              <td>Huruf qalqalah <span class="formula">ق ط ب ج د</span>; jim sukun di tengah kata pada <span class="formula">فَاجْلِدُوا</span> = qalqalah sugra</td>
+              <td>Qalqalah sukun di tengah kata = sugra (memantul ringan); di akhir kata saat waqaf = kubra (memantul kuat).</td>
+            </tr>
+            <tr>
+              <td class="num">No. 3</td>
+              <td>Makna ulul albab</td>
+              <td>Ulul albab = <span class="formula">orang-orang yang berakal sehat</span>; cirinya: berzikir (berdiri, duduk, berbaring) dan bertafakur atas penciptaan langit dan bumi</td>
+              <td>Soal menanyakan makna istilah, bukan hafalan ayatnya; kata kunci: berakal + zikir + tafakur.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 4</td>
+              <td>Arti Q.S. al-Ma'idah/5:32</td>
+              <td>Membunuh satu jiwa tanpa hak = <span class="formula">membunuh seluruh manusia</span>; memelihara satu nyawa = memelihara seluruh manusia</td>
+              <td>Ayat ini dasar larangan pembunuhan dan kewajiban menjaga keselamatan jiwa.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 5</td>
+              <td>Terjemah Q.S. al-Baqarah/2:143</td>
+              <td><span class="formula">أُمَّةً وَسَطًا</span> = umat yang pertengahan (moderat); umat Islam menjadi <span class="formula">saksi</span> atas manusia</td>
+              <td>&ldquo;Wasath&rdquo; = pertengahan: tidak ekstrem (ghuluw) dan tidak lalai.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 6</td>
+              <td>Prinsip moderasi beragama</td>
+              <td><span class="formula">Tawassuth</span> = jalan tengah; tawazun = seimbang; tasamuh = toleran; i'tidal = adil/proporsional</td>
+              <td>Moderasi bukan mengorbankan prinsip, melainkan tidak berlebih-lebihan dalam beragama.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 2: AKIDAH -->
+  <section class="sec-s grid" id="materi-pai-bab2">
+    <div class="full-col">
+      <h2>Bab 2: Akidah (No. 7&ndash;12)</h2>
+      <p class="measure">Enam soal tentang cabang-cabang iman dan keterkaitan iman, Islam, dan ihsan. Hafalkan <strong>makna tiap cabang iman</strong> dan <strong>perbedaan khauf, raja', tawakkal, dan mahabbatullah</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 7</td>
+              <td>Definisi syu'abul iman</td>
+              <td>Iman memiliki <span class="formula">70 lebih cabang</span>; tertinggi: la ilaha illallah; terendah: menyingkirkan gangguan dari jalan; malu bagian dari iman</td>
+              <td>Rukun iman ada 6 — bedakan dengan cabang iman yang berjumlah 70 lebih.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 8</td>
+              <td>Mahabbatullah, Khauf, Raja', Tawakkal</td>
+              <td><span class="formula">Mahabbatullah</span> = cinta; <span class="formula">khauf</span> = takut azab; <span class="formula">raja'</span> = harap rahmat; <span class="formula">tawakkal</span> = berserah setelah ikhtiar</td>
+              <td>Berdoa penuh harap akan ampunan = raja'; beribadah karena cinta = mahabbatullah; keduanya harus seimbang.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 9</td>
+              <td>Syu'abul iman: janji, syukur, lisan, aib</td>
+              <td>Menutupi aib saudara: Allah akan <span class="formula">menutupi aibnya</span> di dunia dan akhirat</td>
+              <td>Menasihati yang benar dilakukan secara rahasia, bukan dengan mempermalukan di depan umum.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 10</td>
+              <td>Syu'abul iman: muru'ah, ikhlas, malu, zuhud</td>
+              <td><span class="formula">Malu (haya')</span> = tidak nyaman berbuat buruk karena sadar Allah Maha Melihat; malu sebagian dari iman</td>
+              <td>Malu berbuat baik atau malu menuntut ilmu bukan haya' yang dimaksud — itu malu yang tercela.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 11</td>
+              <td>Penerapan ihsan</td>
+              <td>Ihsan = beribadah <span class="formula">seolah-olah melihat Allah</span>; jika tidak mampu, yakin Allah melihatmu</td>
+              <td>Ihsan diuji saat tidak ada yang mengawasi: tetap jujur saat ujian meski guru tidak melihat.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 12</td>
+              <td>Keterkaitan iman, islam, ihsan</td>
+              <td><span class="formula">Iman</span> = keyakinan hati; <span class="formula">Islam</span> = amalan lahiriah; <span class="formula">Ihsan</span> = kualitas penghayatan; ketiganya saling terkait (hadis Jibril)</td>
+              <td>Iman tanpa amal menjadi pincang; ketiganya satu kesatuan, bukan tiga hal yang terpisah.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 3: AKHLAK -->
+  <section class="sec-s grid" id="materi-pai-bab3">
+    <div class="full-col">
+      <h2>Bab 3: Akhlak (No. 13&ndash;19)</h2>
+      <p class="measure">Tujuh soal tentang penyakit hati, penyakit sosial, dan adab. Semua soal berbentuk <strong>studi kasus</strong> — bacalah kasusnya, lalu cocokkan dengan sikap yang diajarkan Islam.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 13</td>
+              <td>Menghindari hasad</td>
+              <td>Hasad = <span class="formula">tidak senang atas nikmat orang lain</span> dan berharap nikmat itu hilang</td>
+              <td>Lawannya: mendoakan keberkahan, bersyukur, dan berusaha memperbaiki diri tanpa menjatuhkan orang lain.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 14</td>
+              <td>Mengendalikan gadab</td>
+              <td>&ldquo;Jangan marah&rdquo; (HR Bukhari); marah dari setan, dipadamkan dengan <span class="formula">wudu, diam, atau mengubah posisi</span></td>
+              <td>Membentak balik atau meninggalkan kelompok bukan pengendalian diri — itu gadab yang tidak terkendali.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 15</td>
+              <td>Mencegah perkelahian dan zat adiktif</td>
+              <td>Pencegahan: <span class="formula">pembinaan akhlak + pendampingan + lingkungan pergaulan yang baik</span>; khamr haram karena merusak akal</td>
+              <td>Hukuman tanpa pembinaan bukan solusi Islami; pembiaran juga bukan.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 16</td>
+              <td>Etika bermedia sosial</td>
+              <td><span class="formula">Tabayyun</span> (Q.S. al-Hujurat/49:6): periksa kebenaran berita sebelum menyebarkannya; larangan ghibah dan pencemaran nama baik</td>
+              <td>Kata kunci soal: provokatif + pencemaran nama baik &rarr; jawabannya tabayyun dan tidak menyebarkan aib.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 17</td>
+              <td>Kandungan hadis adab berbicara</td>
+              <td>&ldquo;Barangsiapa beriman kepada Allah dan hari akhir, hendaklah ia <span class="formula">berkata baik atau diam</span>&rdquo;</td>
+              <td>Lisan cermin iman; diam lebih baik daripada berkata buruk, tetapi berkata baik lebih utama daripada diam.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 18</td>
+              <td>Adab kepada orang tua</td>
+              <td>Q.S. al-Isra/17:23: jangan berkata <span class="formula">&ldquo;ah&rdquo;</span>, jangan membentak; berkatalah mulia; <span class="formula">birrul walidain</span> wajib dalam segala keadaan</td>
+              <td>Mendoakan orang tua, hidup maupun wafat, adalah bakti yang tidak terputus.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 19</td>
+              <td>Dampak adab bermasyarakat</td>
+              <td>Adab &rarr; <span class="formula">rukun, saling menghormati, terhindar dari konflik</span>; mencakup tetangga, kebersihan, dan menolong</td>
+              <td>Adab mengatur <em>cara</em> berpendapat (santun), bukan menghilangkan hak berpendapat.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 4: FIKIH -->
+  <section class="sec-s grid" id="materi-pai-bab4">
+    <div class="full-col">
+      <h2>Bab 4: Fikih (No. 20&ndash;26)</h2>
+      <p class="measure">Tujuh soal tentang sumber hukum, al-Kulliyat al-Khamsah, khotbah, nikah, dan waris. Hafalkan <strong>lima prinsip hukum</strong>, <strong>lima rukun khotbah</strong>, dan <strong>rumus faraid</strong> (asal masalah, 2:1).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 20</td>
+              <td>Fungsi hadis terhadap Al-Qur'an</td>
+              <td><span class="formula">Bayan taqrir</span> = menguatkan; <span class="formula">bayan tafsir</span> = merinci (mis. tata cara salat); <span class="formula">bayan tasyri'</span> = hukum baru (mis. sutra bagi laki-laki)</td>
+              <td>Hadis sumber hukum kedua — tidak menghapus atau menggantikan Al-Qur'an.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 21</td>
+              <td>Al-Kulliyat al-Khamsah</td>
+              <td>Lima prinsip: <span class="formula">hifz ad-din, hifz an-nafs, hifz al-aql, hifz an-nasl, hifz al-mal</span></td>
+              <td>Kesehatan gratis &rarr; hifz an-nafs; larangan khamr &rarr; hifz al-aql dan hifz an-nasl.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 22</td>
+              <td>Rukun khotbah Jumat</td>
+              <td>Urutan: <span class="formula">hamdalah &rarr; salawat &rarr; wasiat takwa &rarr; membaca ayat &rarr; doa untuk kaum mukminin</span>; wajib tertib</td>
+              <td>Mengacak urutan rukun membuat khotbah tidak sah; hafalkan urutannya, bukan hanya daftarnya.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 23</td>
+              <td>Hukum nikah</td>
+              <td><span class="formula">Wajib</span> = mampu + khawatir zina; <span class="formula">sunnah</span> = mampu, tak khawatir; <span class="formula">haram</span> = tak mampu menafkahi + menyakiti pasangan</td>
+              <td>Hukum nikah berubah menurut kondisi — tidak selalu wajib bagi setiap orang.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 24</td>
+              <td>Penghitungan radd</td>
+              <td><span class="formula">Radd</span> = sisa dikembalikan ke zawil furud (kecuali suami/istri) secara proporsional; 1/2 : 1/6 = 3 : 1 &rarr; 3/4 dan 1/4</td>
+              <td>Bukan dibagi rata dan bukan ke baitul mal — proporsional dengan bagian masing-masing.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 25</td>
+              <td>Pembagian waris zawil furud dan ashabah</td>
+              <td>Istri = <span class="formula">1/8 bila ada anak</span>; asal masalah 8; sisa untuk ashabah bil ghair dengan perbandingan <span class="formula">anak laki-laki : anak perempuan = 2 : 1</span></td>
+              <td>Rp120 jt: istri 15 jt, sisa 105 jt &rarr; anak laki-laki 70 jt, anak perempuan 35 jt.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 26</td>
+              <td>Keadilan dalam pembagian waris</td>
+              <td>Keadilan = <span class="formula">mengikuti faraid</span>; musyawarah hanya mengatur cara, bukan mengubah besar bagian; kekuatan ekonomi tidak menambah hak</td>
+              <td>Ahli waris yang lemah justru harus dilindungi haknya, bukan dikalahkan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 5: SEJARAH PERADABAN ISLAM -->
+  <section class="sec-s grid" id="materi-pai-bab5">
+    <div class="full-col">
+      <h2>Bab 5: Sejarah Peradaban Islam (No. 27&ndash;30)</h2>
+      <p class="measure">Empat soal tentang Wali Songo, ulama pembaharuan modern, dan organisasi Islam. Hafalkan <strong>strategi dakwah Wali Songo</strong> dan <strong>tahun berdiri Muhammadiyah (1912) dan NU (1926)</strong> — keduanya sering tertukar.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 27</td>
+              <td>Strategi dakwah Wali Songo</td>
+              <td>Dakwah dengan <span class="formula">hikmah dan akulturasi budaya</span>: Sunan Kalijaga (wayang), Sunan Bonang (gamelan), Sunan Kudus (menara), Sunan Ampel (pesantren)</td>
+              <td>Islam disebarkan damai lewat budaya, pendidikan, dan keteladanan — bukan paksaan atau penghapusan adat.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 28</td>
+              <td>Pemikiran ulama pembaharuan modern</td>
+              <td>Muhammad Abduh: <span class="formula">ijtihad + pendidikan modern</span>; Ahmad Dahlan: Muhammadiyah <span class="formula">1912</span> Yogyakarta; Hasyim Asy'ari: NU <span class="formula">1926</span> Jombang</td>
+              <td>Jebakan umum: NU 1926, bukan 1912 — tahun 1912 adalah Muhammadiyah.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 29</td>
+              <td>Inovasi pendidikan organisasi Islam</td>
+              <td>Muhammadiyah: <span class="formula">agama + kurikulum umum/modern</span>; NU: <span class="formula">pesantren + jaringan Ma'arif</span></td>
+              <td>Keduanya mempelopori pembaharuan pendidikan — bukan menolak pendidikan modern.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 30</td>
+              <td>Hikmah peran organisasi Islam</td>
+              <td>Hikmah: <span class="formula">teladan ulama, kontribusi kemerdekaan dan bangsa, ukhuwah berorganisasi</span></td>
+              <td>Fanatisme golongan dan sikap menganggap organisasi tidak relevan bertentangan dengan hikmah ini.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+        </div>
+        <p class="quote-note">Disusun berdasarkan Kisi-Kisi PSAJ PAIBP Kelas 10, 11, 12 Tahun Ajaran 2026/2027, SMK Negeri 2 Pekalongan (30 soal: 19 PG, 4 MCMA, 7 Benar-Salah).</p>
+        <div class="materi-top">
+          <button class="btn btn-ghost" id="btn-materi-pai-back-2" type="button">&larr; Kembali ke Beranda</button>
+          <button class="btn btn-primary" id="btn-materi-pai-start-2" type="button" style="width:auto;flex:2">Mulai Ujian</button>
         </div>
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
       </section>
@@ -2996,11 +3355,159 @@
         ], answer: [true, true, false],
         explain: "Teks ini analytical exposition: tesis (sekolah sebaiknya melarang kantong plastik sekali pakai) didukung tiga argumen, lalu ditegaskan kembali di paragraf terakhir (reiteration). Tujuannya meyakinkan pembaca (to persuade), bukan menghibur dengan cerita lucu." }
     ];
+    var PAIBP_BLOCKS = { quran: "Al-Qur'an dan Hadis", akidah: "Akidah", akhlak: "Akhlak", fikih: "Fikih", spi: "Sejarah Peradaban Islam" };
+    var PAIBP_BANK = [
+      { block: "quran", type: "pg", indicator: "Arti Q.S. al-Maidah/5:48",
+        stem: "<p>Perhatikan penggalan Q.S. al-Maidah/5:48 berikut.</p><p><strong>... فَاسْتَبِقُوا الْخَيْرَاتِ ...</strong></p><p>Arti penggalan ayat tersebut yang tepat adalah ....</p>",
+        options: ["Berlomba-lombalah dalam kebaikan", "Berpegang teguhlah pada tali Allah", "Janganlah kamu berpecah belah", "Bersabarlah dalam menghadapi ujian", "Tolong-menolonglah dalam berbuat dosa"], answer: 0,
+        explain: "فَاسْتَبِقُوا الْخَيْرَاتِ artinya 'berlomba-lombalah dalam kebaikan' — perintah untuk bersegera dan bersaing dalam amal saleh. 'Berpegang teguh pada tali Allah' dan 'jangan berpecah belah' adalah isi Q.S. Ali 'Imran/3:103, bukan ayat ini." },
+      { block: "quran", type: "pg", indicator: "Hukum bacaan Q.S. an-Nur/24:2",
+        stem: "<p>Perhatikan penggalan Q.S. an-Nur/24:2 berikut.</p><p><strong>... فَاجْلِدُوا كُلَّ وَاحِدٍ مِنْهُمَا مِائَةَ جَلْدَةٍ ...</strong></p><p>Hukum bacaan yang terdapat pada kata <strong>fajlidū</strong> (فَاجْلِدُوا) adalah ....</p>",
+        options: ["Qalqalah sugra", "Idgham bighunnah", "Ikhfa haqiqi", "Mad wajib muttasil", "Izhar halqi"], answer: 0,
+        explain: "Huruf jim sukun (جْ) pada kata فَاجْلِدُوا adalah huruf qalqalah yang sukun di tengah kata, jadi hukumnya qalqalah sugra (memantul ringan). Idgham bighunnah dan ikhfa berlaku untuk nun sukun/tanwin, mad wajib muttasil untuk mad bertemu hamzah dalam satu kata, dan izhar halqi untuk nun sukun bertemu huruf halqi — tidak ada pada kata ini." },
+      { block: "quran", type: "pg", indicator: "Makna ulul albab",
+        stem: "<p>Dalam Q.S. Ali 'Imran/3:190-191 disebutkan istilah <strong>ulul albab</strong>. Makna istilah tersebut yang tepat adalah ....</p>",
+        options: ["Orang-orang yang berakal, yang berzikir kepada Allah dan memikirkan penciptaan langit dan bumi", "Orang-orang yang hafal seluruh Al-Qur'an", "Orang-orang yang kaya dan dermawan", "Orang-orang yang berkuasa di muka bumi", "Orang-orang yang tidak pernah berbuat dosa"], answer: 0,
+        explain: "Ulul albab (أُولُو الْأَلْبَابِ) berarti orang-orang yang berakal sehat. Cirinya pada ayat 190-191: berzikir kepada Allah sambil berdiri, duduk, dan berbaring, serta bertafakur (memikirkan) penciptaan langit dan bumi. Hafal Al-Qur'an, kaya, atau berkuasa bukan makna istilah ini." },
+      { block: "quran", type: "pg", indicator: "Arti Q.S. al-Ma'idah/5:32",
+        stem: "<p>Perhatikan terjemahan penggalan Q.S. al-Ma'idah/5:32 berikut.</p><p>\"... barangsiapa yang memelihara kehidupan seorang manusia, maka seolah-olah dia telah memelihara kehidupan manusia semuanya ...\"</p><p>Pelajaran yang terkandung dalam penggalan ayat tersebut adalah ....</p>",
+        options: ["Nyawa manusia sangat berharga; membunuh satu jiwa tanpa hak sama dengan membunuh seluruh manusia", "Harta yang banyak harus dibagikan kepada semua orang", "Berpuasa dapat menghapus seluruh dosa", "Berlomba dalam kebaikan menghapus kesalahan", "Menuntut ilmu wajib bagi setiap muslim"], answer: 0,
+        explain: "Q.S. al-Ma'idah/5:32 menegaskan kesucian nyawa manusia: membunuh satu jiwa tanpa alasan yang benar sama dengan membunuh seluruh manusia, dan memelihara satu nyawa sama dengan memelihara seluruh manusia. Karena itu Islam sangat melarang pembunuhan dan mewajibkan menjaga keselamatan jiwa." },
+      { block: "quran", type: "pg", indicator: "Terjemah Q.S. al-Baqarah/2:143",
+        stem: "<p>Perhatikan penggalan Q.S. al-Baqarah/2:143 berikut.</p><p><strong>... وَكَذَٰلِكَ جَعَلْنَاكُمْ أُمَّةً وَسَطًا ...</strong></p><p>Terjemahan penggalan ayat tersebut yang tepat adalah ....</p>",
+        options: ["Dan demikian (pula) Kami telah menjadikan kamu (umat Islam) umat yang pertengahan (moderat)", "Dan Kami telah menjadikan kamu umat yang paling banyak jumlahnya", "Dan Kami telah menjadikan kamu umat yang pertama masuk surga", "Dan Kami telah menjadikan kamu umat yang tidak pernah berselisih", "Dan Kami telah menjadikan kamu umat yang hanya beribadah di masjid"], answer: 0,
+        explain: "أُمَّةً وَسَطًا (ummatan wasathan) berarti umat yang pertengahan — moderat, adil, tidak ekstrem (berlebih-lebihan) dan tidak lalai. Karena sifat wasath inilah umat Islam dijadikan saksi atas perbuatan manusia, sebagaimana lanjutan ayat tersebut." },
+      { block: "quran", type: "pg", indicator: "Prinsip moderasi beragama",
+        stem: "<p>Salah satu nilai dasar moderasi beragama adalah <strong>tawassuth</strong>. Makna tawassuth yang tepat adalah ....</p>",
+        options: ["Bersikap moderat dan mengambil jalan tengah, tidak ekstrem", "Mementingkan kepentingan pribadi di atas kepentingan kelompok", "Menolak semua pendapat yang berbeda dengan pendapat sendiri", "Beribadah sebanyak-banyaknya tanpa mengenal istirahat", "Mengikuti semua tradisi tanpa seleksi"], answer: 0,
+        explain: "Tawassuth berarti mengambil jalan tengah (moderat), tidak ekstrem ke kanan maupun ke kiri. Nilai moderasi lainnya: tawazun (seimbang), tasamuh (toleran), dan i'tidal (adil dan proporsional). Moderasi bukan berarti mengorbankan prinsip, melainkan bersikap adil dan tidak berlebih-lebihan." },
+      { block: "akidah", type: "pg", indicator: "Definisi syu'abul iman",
+        stem: "<p>Cabang-cabang iman (syu'abul iman) adalah ....</p>",
+        options: ["Rincian amal kebajikan yang menjadi cabang dan bukti keimanan, berjumlah lebih dari 70 cabang", "Rukun iman yang berjumlah 6", "Syarat sah salat yang berjumlah 8", "Nama-nama Allah yang berjumlah 99", "Tingkatan surga yang berjumlah 7"], answer: 0,
+        explain: "Rasulullah saw. bersabda bahwa iman memiliki lebih dari 70 cabang (HR Muslim). Cabang yang paling tinggi adalah ucapan la ilaha illallah, yang paling rendah menyingkirkan gangguan dari jalan, dan malu adalah sebagian dari iman. Rukun iman berjumlah 6, sedangkan syu'abul iman adalah rincian amal dari keimanan itu." },
+      { block: "akidah", type: "pg", indicator: "Mahabbatullah, Khauf, Raja', Tawakkal",
+        stem: "<p>Rani selalu berdoa dengan penuh harap agar Allah menerima amal ibadahnya dan mengampuni dosa-dosanya. Sikap Rani tersebut mencerminkan cabang iman ....</p>",
+        options: ["Raja' (berharap rahmat Allah)", "Khauf (takut akan azab Allah)", "Tawakkal (berserah diri setelah berusaha)", "Mahabbatullah (cinta kepada Allah)", "Zuhud (menjauhi kemewahan dunia)"], answer: 0,
+        explain: "Raja' adalah harapan akan rahmat, ampunan, dan pahala Allah. Khauf adalah rasa takut akan azab-Nya; tawakkal adalah berserah diri kepada Allah setelah berikhtiar; mahabbatullah adalah cinta kepada Allah yang mendorong ketaatan; zuhud adalah menjauhi kemewahan dunia. Keempat sikap pertama harus seimbang dalam hati seorang mukmin." },
+      { block: "akidah", type: "pg", indicator: "Syu'abul iman: janji, syukur, lisan, aib",
+        stem: "<p>Salah satu cabang iman adalah menutupi aib saudara sesama muslim. Perilaku yang mencerminkan cabang iman ini adalah ....</p>",
+        options: ["Tidak menyebarluaskan keburukan orang lain yang diketahuinya", "Mengingatkan kesalahan orang lain di depan umum", "Menceritakan aib teman agar yang lain berhati-hati", "Menyimpan rahasia hanya jika diberi imbalan", "Membiarkan teman berbuat salah tanpa peduli"], answer: 0,
+        explain: "Menutupi aib saudara adalah cabang iman: barangsiapa menutupi aib saudaranya, Allah akan menutupi aibnya di dunia dan akhirat. Mengumbar aib di depan umum justru membuka aib sendiri dan merusak ukhuwah; menasihati yang benar dilakukan secara rahasia, bukan dengan mempermalukan." },
+      { block: "akidah", type: "pg", indicator: "Syu'abul iman: muru'ah, ikhlas, malu, zuhud",
+        stem: "<p>Sikap malu (haya') dalam Islam bermakna ....</p>",
+        options: ["Perasaan tidak nyaman berbuat buruk karena sadar Allah Maha Melihat, sehingga mencegah dari maksiat", "Rasa takut berbicara di depan umum", "Sikap menarik diri dari pergaulan dengan orang lain", "Rasa minder karena kekurangan harta", "Sikap menolak semua pemberian orang lain"], answer: 0,
+        explain: "Malu adalah sebagian dari iman (HR Bukhari-Muslim): rasa tidak nyaman berbuat buruk karena sadar Allah Maha Melihat, sehingga malu menjadi penghalang dari maksiat. Malu yang tercela adalah malu berbuat baik atau malu menuntut ilmu — itu bukan haya' yang dimaksud." },
+      { block: "akidah", type: "pg", indicator: "Penerapan ihsan",
+        stem: "<p>Di sekolah, Andi melihat temannya menyontek saat ujian. Sikap yang mencerminkan ihsan adalah ....</p>",
+        options: ["Tetap jujur dan tidak menyontek karena yakin Allah selalu mengawasinya", "Menyontek dengan hati-hati agar tidak ketahuan guru", "Membiarkan teman menyontek karena bukan urusannya", "Melaporkan teman agar dihukum seberat-beratnya", "Menyontek hanya pada soal yang sulit"], answer: 0,
+        explain: "Ihsan adalah beribadah seolah-olah melihat Allah; jika tidak mampu, yakinlah bahwa Allah melihatmu (hadis Jibril). Orang yang berihsan tetap jujur walau tidak ada guru yang mengawasi, karena pengawas yang sebenarnya adalah Allah. Membiarkan kemungkaran tanpa nasihat juga bukan sikap ihsan." },
+      { block: "akidah", type: "bs", indicator: "Keterkaitan iman, islam, ihsan",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang keterkaitan iman, Islam, dan ihsan.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Iman berkaitan dengan keyakinan hati, Islam dengan amalan lahiriah, dan Ihsan dengan kualitas penghayatan ibadah.", "Iman, Islam, dan Ihsan adalah tiga hal yang terpisah dan tidak saling berkaitan.", "Ihsan berarti beribadah seolah-olah melihat Allah, atau yakin bahwa Allah selalu melihat hamba-Nya."], answer: [true, false, true],
+        explain: "Iman, Islam, dan Ihsan adalah tiga dimensi ajaran yang saling terkait (hadis Jibril): iman keyakinan hati, Islam amalan lahiriah (syahadat, salat, zakat, puasa, haji), dan ihsan kualitas penghayatan — beribadah seolah melihat Allah. Ketiganya tidak terpisah; iman tanpa amal menjadi pincang." },
+      { block: "akhlak", type: "mcma", indicator: "Menghindari hasad",
+        stem: "<p>Perilaku berikut yang menunjukkan sikap menghindari hasad adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Mendoakan keberkahan bagi teman yang mendapat prestasi",
+          "Merasa senang melihat teman gagal dalam ujian",
+          "Belajar lebih giat agar prestasinya meningkat tanpa menjatuhkan orang lain",
+          "Menyebarkan kabar buruk tentang teman yang lebih sukses",
+          "Bersyukur atas nikmat yang Allah berikan kepada diri sendiri"
+        ], answer: [0, 2, 4],
+        explain: "Hasad adalah tidak senang atas nikmat orang lain dan berharap nikmat itu hilang. Lawannya: mendoakan keberkahan bagi yang diberi nikmat, bersyukur atas nikmat sendiri, dan berusaha memperbaiki diri. Senang melihat orang gagal dan menyebarkan kabar buruk justru wujud hasad itu sendiri." },
+      { block: "akhlak", type: "pg", indicator: "Mengendalikan gadab",
+        stem: "<p>Dalam proyek kejuruan, kelompok Budi berselisih karena ada anggota yang tidak menyelesaikan tugasnya. Budi marah besar dan membentak teman-temannya. Sikap pengendalian diri (menghindari gadab) yang tepat bagi Budi adalah ....</p>",
+        options: ["Menahan amarah, berwudu, lalu membicarakan masalah dengan kepala dingin", "Membalas dengan membentak lebih keras agar ditakuti", "Meninggalkan kelompok tanpa penjelasan", "Menyalahkan anggota lain di depan guru", "Diam dan membiarkan proyek gagal"], answer: 0,
+        explain: "Rasulullah saw. bersabda: 'Jangan marah.' Marah berasal dari setan dan dipadamkan dengan berwudu, diam, atau mengubah posisi (duduk bila berdiri). Membentak balik, meninggalkan kelompok, atau menyalahkan orang lain justru memperbesar konflik dan merusak kerja sama." },
+      { block: "akhlak", type: "pg", indicator: "Mencegah perkelahian dan zat adiktif",
+        stem: "<p>Sekolah menemukan sekelompok siswa terlibat perkelahian dan mengonsumsi minuman keras. Strategi pencegahan yang paling sesuai dengan prinsip akhlak Islam adalah ....</p>",
+        options: ["Pembinaan akhlak, pendampingan guru/BK, dan penguatan lingkungan pergaulan yang baik", "Membiarkan siswa menyelesaikan masalahnya sendiri tanpa campur tangan", "Mengeluarkan semua siswa yang terlibat tanpa pembinaan", "Menyediakan minuman keras di tempat yang diawasi", "Menyalahkan sepenuhnya orang tua siswa"], answer: 0,
+        explain: "Islam mencegah perkelahian dan khamr melalui pembinaan akhlak, keteladanan, dan lingkungan pergaulan yang baik, bukan dengan pembiaran atau hukuman tanpa pembinaan. Khamr diharamkan karena merusak akal (hifz al-aql), dan perkelahian merusak jiwa serta persaudaraan (hifz an-nafs)." },
+      { block: "akhlak", type: "pg", indicator: "Etika bermedia sosial",
+        stem: "<p>Seseorang menyebarkan tangkapan layar yang memprovokasi dan mencemarkan nama baik temannya di media sosial. Tindakan yang sesuai dengan etika bermedia sosial dalam Islam adalah ....</p>",
+        options: ["Melakukan tabayyun (memeriksa kebenaran) sebelum menyebarkan informasi dan tidak menyebarkan aib", "Menyebarkan informasi itu agar cepat viral", "Menambahkan komentar provokatif agar ramai", "Menghapus pertemanan tanpa klarifikasi", "Membalas dengan menyebarkan aib pelaku"], answer: 0,
+        explain: "Q.S. al-Hujurat/49:6 memerintahkan tabayyun — memeriksa kebenaran berita sebelum menyebarkannya — dan Islam melarang ghibah serta pencemaran nama baik. Menyebarluaskan provokasi, menambah komentar jahat, atau membalas dengan aib justru memperluas dosa dan permusuhan." },
+      { block: "akhlak", type: "pg", indicator: "Kandungan hadis adab berbicara",
+        stem: "<p>Rasulullah saw. bersabda: \"Barangsiapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.\" Kandungan hadis tersebut adalah ....</p>",
+        options: ["Seorang mukmin menjaga lisannya: hanya berkata baik atau memilih diam", "Seorang mukmin harus selalu berbicara dalam setiap kesempatan", "Diam lebih utama daripada berkata baik", "Berkata baik hanya wajib saat berada di masjid", "Lisan tidak berpengaruh terhadap keimanan seseorang"], answer: 0,
+        explain: "Hadis ini mengaitkan lisan dengan iman: mukmin sejati menjaga ucapannya — berkata baik (jujur, bermanfaat, santun) atau diam bila tidak ada kebaikan yang bisa diucapkan. Diam bukan lebih utama dari berkata baik; berkata baik tetap lebih baik, tetapi diam lebih baik daripada berkata buruk." },
+      { block: "akhlak", type: "bs", indicator: "Adab kepada orang tua",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang adab kepada kedua orang tua.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Berkata \"ah\" kepada orang tua ketika diminta membantu adalah sikap yang dilarang dalam Islam.", "Berbakti kepada orang tua hanya wajib ketika mereka masih mampu memberi nafkah.", "Mendoakan orang tua, baik yang masih hidup maupun yang sudah wafat, termasuk bentuk bakti kepada keduanya."], answer: [true, false, true],
+        explain: "Q.S. al-Isra/17:23 melarang berkata 'ah' dan membentak orang tua, serta memerintahkan berkata mulia dan merendahkan diri penuh kasih sayang. Birrul walidain wajib dalam segala keadaan — justru lebih ditekankan saat orang tua sudah tua dan lemah. Mendoakan mereka, hidup maupun wafat, adalah bakti yang tidak terputus." },
+      { block: "akhlak", type: "bs", indicator: "Dampak adab bermasyarakat",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang dampak menerapkan adab bermasyarakat.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Masyarakat yang menerapkan adab akan hidup rukun, saling menghormati, dan terhindar dari konflik.", "Menerapkan adab bermasyarakat menyebabkan seseorang kehilangan kebebasan berpendapat.", "Adab bermasyarakat mencakup menghormati tetangga, menjaga kebersihan lingkungan, dan menolong yang membutuhkan."], answer: [true, false, true],
+        explain: "Adab bermasyarakat melahirkan kerukunan: menghormati tetangga, menjaga kebersihan, menolong yang membutuhkan, dan bertutur santun. Adab tidak menghilangkan kebebasan berpendapat — ia hanya mengatur caranya agar pendapat disampaikan dengan santun tanpa menyakiti orang lain." },
+      { block: "fikih", type: "mcma", indicator: "Fungsi hadis terhadap Al-Qur'an",
+        stem: "<p>Berikut ini yang termasuk fungsi hadis terhadap Al-Qur'an adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Menguatkan hukum yang sudah ditetapkan Al-Qur'an (bayan taqrir)",
+          "Menjelaskan hal-hal yang masih global dalam Al-Qur'an, seperti tata cara salat (bayan tafsir)",
+          "Menetapkan hukum baru yang tidak disebutkan Al-Qur'an, seperti haramnya memakai sutra bagi laki-laki (bayan tasyri')",
+          "Menghapus seluruh hukum yang ada dalam Al-Qur'an",
+          "Menggantikan kedudukan Al-Qur'an sebagai sumber hukum"
+        ], answer: [0, 1, 2],
+        explain: "Hadis berfungsi sebagai bayan (penjelas) Al-Qur'an: taqrir (menguatkan hukum yang sudah ada), tafsir (merinci hal yang global, misalnya tata cara salat dan zakat), dan tasyri' (menetapkan hukum baru, misalnya haramnya sutra dan emas bagi laki-laki). Hadis adalah sumber hukum kedua — ia tidak menghapus atau menggantikan Al-Qur'an." },
+      { block: "fikih", type: "bs", indicator: "Al-Kulliyat al-Khamsah",
+        stem: "<p>Pemerintah daerah mewajibkan pemeriksaan kesehatan gratis bagi warga kurang mampu dan melarang penjualan minuman keras di dekat sekolah. Perhatikan pernyataan-pernyataan berikut tentang kebijakan tersebut.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Kebijakan pemeriksaan kesehatan gratis sejalan dengan hifz an-nafs (memelihara jiwa).", "Larangan minuman keras di dekat sekolah sejalan dengan hifz al-aql (memelihara akal) dan hifz an-nasl (memelihara keturunan).", "Al-Kulliyat al-Khamsah hanya terdiri atas hifz ad-din dan hifz al-mal saja."], answer: [true, true, false],
+        explain: "Al-Kulliyat al-Khamsah adalah lima prinsip hukum Islam: hifz ad-din (agama), hifz an-nafs (jiwa), hifz al-aql (akal), hifz an-nasl (keturunan), dan hifz al-mal (harta). Layanan kesehatan gratis menjaga jiwa, sedangkan larangan khamr menjaga akal dan keturunan dari kerusakan." },
+      { block: "fikih", type: "pg", indicator: "Rukun khotbah Jumat",
+        stem: "<p>Dalam pelaksanaan khotbah Jumat di sekolah, urutan rukun khotbah yang benar adalah ....</p>",
+        options: ["Hamdalah — salawat kepada Nabi — wasiat takwa — membaca ayat Al-Qur'an — doa untuk kaum mukminin", "Salawat — hamdalah — doa — wasiat takwa — membaca ayat Al-Qur'an", "Wasiat takwa — hamdalah — salawat — doa — membaca ayat Al-Qur'an", "Membaca ayat Al-Qur'an — hamdalah — salawat — wasiat takwa — doa", "Doa — hamdalah — salawat — wasiat takwa — membaca ayat Al-Qur'an"], answer: 0,
+        explain: "Rukun khotbah Jumat ada lima dan wajib tertib: (1) memuji Allah (hamdalah), (2) bersalawat kepada Nabi, (3) berwasiat takwa, (4) membaca ayat Al-Qur'an pada salah satu khotbah, dan (5) berdoa untuk kaum mukminin pada khotbah kedua. Mengacak urutan rukun membuat khotbah tidak sah." },
+      { block: "fikih", type: "mcma", indicator: "Hukum nikah",
+        stem: "<p>Berdasarkan kondisi calon mempelai, berikut ini pernyataan yang benar tentang hukum nikah adalah .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Nikah menjadi wajib bagi orang yang mampu dan khawatir terjerumus zina bila tidak menikah",
+          "Nikah menjadi sunnah bagi orang yang mampu dan tidak khawatir terjerumus zina",
+          "Nikah menjadi haram bagi orang yang tidak mampu memberi nafkah dan berniat menyakiti pasangannya",
+          "Nikah selalu wajib bagi setiap orang tanpa memandang kondisi",
+          "Nikah menjadi makruh bagi orang yang mampu dan sangat menginginkan keturunan"
+        ], answer: [0, 1, 2],
+        explain: "Hukum asal nikah adalah sunnah, tetapi berubah menurut kondisi: wajib bagi yang mampu dan khawatir zina, sunnah bagi yang mampu tanpa kekhawatiran itu, haram bagi yang tidak mampu menafkahi dan akan menyakiti pasangan, dan makruh bagi yang tidak menginginkan keturunan serta khawatir tidak adil. Nikah tidak selalu wajib bagi setiap orang." },
+      { block: "fikih", type: "pg", indicator: "Penghitungan radd",
+        stem: "<p>Seorang meninggal dunia meninggalkan seorang anak perempuan dan seorang ibu, tanpa ahli waris lain. Bagian anak perempuan 1/2 dan ibu 1/6 sehingga total 2/3 dan tersisa 1/3. Penyelesaian sisa harta tersebut adalah ....</p>",
+        options: ["Sisa harta dikembalikan (radd) kepada anak perempuan dan ibu secara proporsional", "Sisa harta diberikan seluruhnya kepada anak perempuan", "Sisa harta diserahkan ke baitul mal dan ahli waris tidak mendapat tambahan", "Sisa harta dibagi rata antara anak perempuan dan ibu", "Sisa harta hangus karena tidak ada ashabah"], answer: 0,
+        explain: "Radd adalah mengembalikan sisa harta kepada ahli waris zawil furud (selain suami/istri) secara proporsional dengan bagian masing-masing. Di sini perbandingan 1/2 : 1/6 = 3 : 1, sehingga anak perempuan menerima 3/4 dan ibu 1/4 dari seluruh harta. Membagi rata atau menyerahkan ke baitul mal bukan cara radd." },
+      { block: "fikih", type: "pg", indicator: "Pembagian waris zawil furud dan ashabah",
+        stem: "<p>Pak Ahmad meninggal dunia meninggalkan harta Rp120.000.000,00. Ahli warisnya: seorang istri, seorang anak laki-laki, dan seorang anak perempuan. Pembagian yang benar adalah ....</p>",
+        options: ["Istri Rp15.000.000,00; anak laki-laki Rp70.000.000,00; anak perempuan Rp35.000.000,00", "Istri Rp30.000.000,00; anak laki-laki Rp60.000.000,00; anak perempuan Rp30.000.000,00", "Istri Rp15.000.000,00; anak laki-laki Rp52.500.000,00; anak perempuan Rp52.500.000,00", "Istri Rp20.000.000,00; anak laki-laki Rp66.000.000,00; anak perempuan Rp34.000.000,00", "Seluruh harta dibagi rata bertiga, masing-masing Rp40.000.000,00"], answer: 0,
+        explain: "Asal masalah 8: istri mendapat 1/8 karena ada anak, yaitu Rp15.000.000,00. Sisa Rp105.000.000,00 untuk ashabah bil ghair — anak laki-laki mendapat 2 bagian dan anak perempuan 1 bagian (2:1), sehingga anak laki-laki Rp70.000.000,00 dan anak perempuan Rp35.000.000,00. Total 15 + 70 + 35 = Rp120.000.000,00." },
+      { block: "fikih", type: "bs", indicator: "Keadilan dalam pembagian waris",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang keadilan dalam pembagian harta warisan.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Pembagian harta waris harus mengikuti ketentuan faraid, bukan semata keinginan salah satu ahli waris.", "Ahli waris boleh bermusyawarah tentang cara pembagian selama tidak mengurangi hak yang telah ditetapkan syariat.", "Ahli waris yang paling kuat secara ekonomi berhak mengambil bagian yang lebih besar dari ketentuan faraid."], answer: [true, true, false],
+        explain: "Keadilan dalam waris berarti mengikuti ketentuan faraid yang Allah tetapkan; musyawarah hanya boleh mengatur cara pelaksanaannya, bukan mengubah besar bagian. Kekuatan ekonomi tidak menambah hak waris — justru ahli waris yang lemah harus dilindungi haknya." },
+      { block: "spi", type: "pg", indicator: "Strategi dakwah Wali Songo",
+        stem: "<p>Salah satu strategi dakwah Wali Songo yang paling dikenal adalah ....</p>",
+        options: ["Menggunakan kesenian dan budaya setempat, seperti wayang dan gamelan, sebagai media dakwah", "Memaksa penduduk memeluk Islam dengan kekuatan militer", "Melarang seluruh tradisi dan kesenian masyarakat", "Menyebarkan Islam hanya melalui perdagangan tanpa interaksi budaya", "Mendirikan kerajaan Islam dengan segera mengganti seluruh adat"], answer: 0,
+        explain: "Wali Songo berdakwah dengan hikmah dan akulturasi: Sunan Kalijaga memakai wayang, Sunan Bonang memakai gamelan, Sunan Kudus membangun Menara Kudus, dan Sunan Ampel mendirikan pesantren. Islam disebarkan dengan damai melalui budaya, pendidikan, dan keteladanan — bukan paksaan atau penghapusan adat." },
+      { block: "spi", type: "bs", indicator: "Pemikiran ulama pembaharuan modern",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang pemikiran dan peran tokoh ulama pembaharuan pada masa modern.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Muhammad Abduh mempelopori pembaharuan Islam dengan menekankan ijtihad dan pendidikan modern.", "K.H. Ahmad Dahlan mendirikan Muhammadiyah pada tahun 1912 di Yogyakarta.", "K.H. Hasyim Asy'ari mendirikan Nahdlatul Ulama pada tahun 1912 di Jombang."], answer: [true, true, false],
+        explain: "Muhammad Abduh mempelopori pembaharuan melalui ijtihad dan pendidikan modern di Mesir. K.H. Ahmad Dahlan mendirikan Muhammadiyah tahun 1912 di Yogyakarta. Adapun Nahdlatul Ulama didirikan K.H. Hasyim Asy'ari tahun 1926 di Jombang — bukan 1912." },
+      { block: "spi", type: "bs", indicator: "Inovasi pendidikan organisasi Islam",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang inovasi pembaharuan pendidikan Islam oleh organisasi Islam di Indonesia.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: ["Muhammadiyah memadukan pendidikan agama dengan kurikulum umum/modern di madrasah dan sekolahnya.", "Nahdlatul Ulama mengembangkan pendidikan pesantren melalui jaringan Ma'arif dan lembaga pendidikan Islam.", "Organisasi-organisasi Islam di Indonesia menolak seluruh bentuk pendidikan modern sejak awal berdirinya."], answer: [true, true, false],
+        explain: "Muhammadiyah memodernisasi pendidikan Islam dengan memadukan agama dan ilmu umum, sedangkan NU mengembangkan pesantren dan jaringan pendidikan Ma'arif. Keduanya justru mempelopori pembaharuan pendidikan — bukan menolak pendidikan modern." },
+      { block: "spi", type: "mcma", indicator: "Hikmah peran organisasi Islam",
+        stem: "<p>Hikmah mempelajari peran organisasi Islam di Indonesia antara lain .... <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Meneladani semangat perjuangan ulama dalam memajukan pendidikan dan dakwah",
+          "Memahami kontribusi organisasi Islam dalam perjuangan kemerdekaan dan pembangunan bangsa",
+          "Menguatkan ukhuwah dan kesadaran berorganisasi untuk kemaslahatan umat",
+          "Menilai organisasi lain selalu salah dan organisasinya sendiri selalu benar",
+          "Menganggap peran organisasi Islam sudah tidak relevan bagi generasi sekarang"
+        ], answer: [0, 1, 2],
+        explain: "Mempelajari peran organisasi Islam menumbuhkan keteladanan perjuangan ulama, pemahaman atas kontribusi mereka bagi kemerdekaan dan bangsa, serta ukhuwah dalam berorganisasi. Fanatisme golongan dan sikap menganggap organisasi tidak relevan justru bertentangan dengan hikmah tersebut." }
+    ];
     var SUBJECTS = {
       pp: { bank: QUESTION_BANK, blocks: BLOCKS, order: ["pancasila", "uud", "bhinneka", "nkri"], examMinutes: 75 },
       jawa: { bank: JAWA_BANK, blocks: JAWA_BLOCKS, order: ["berbicara", "menyimak", "menulis", "membaca"], examMinutes: 60 },
       indo: { bank: INDO_BANK, blocks: INDO_BLOCKS, order: ["membaca", "menulis"], examMinutes: 75 },
-      inggris: { bank: INGGRIS_BANK, blocks: INGGRIS_BLOCKS, order: ["grammar", "teks"], examMinutes: 75 }
+      inggris: { bank: INGGRIS_BANK, blocks: INGGRIS_BLOCKS, order: ["grammar", "teks"], examMinutes: 75 },
+      pai: { bank: PAIBP_BANK, blocks: PAIBP_BLOCKS, order: ["quran", "akidah", "akhlak", "fikih", "spi"], examMinutes: 75 }
     };
     var SUBJECT = "pp";
     var BLOCK_ORDER = SUBJECTS.pp.order;
@@ -3102,6 +3609,7 @@
       $("screen-jawa").classList.toggle("hidden", name !== "jawa");
       $("screen-indo").classList.toggle("hidden", name !== "indo");
       $("screen-inggris").classList.toggle("hidden", name !== "inggris");
+      $("screen-pai").classList.toggle("hidden", name !== "pai");
       $("screen-empty").classList.toggle("hidden", name !== "empty");
       $("screen-start").classList.toggle("hidden", name !== "start");
       $("screen-exam").classList.toggle("hidden", name !== "exam");
@@ -3110,6 +3618,7 @@
       $("screen-materi-jawa").classList.toggle("hidden", name !== "materi-jawa");
       $("screen-materi-indo").classList.toggle("hidden", name !== "materi-indo");
       $("screen-materi-inggris").classList.toggle("hidden", name !== "materi-inggris");
+      $("screen-materi-pai").classList.toggle("hidden", name !== "materi-pai");
       window.scrollTo({ top: 0, behavior: "smooth" });
       updateFastScroll();
       var ex = $("modal-exit-overlay");
@@ -3552,7 +4061,7 @@
       return Object.keys(inds).length;
     }
     function syncStartButtons() {
-      [["pp", "btn-start-card", "btn-all-card"], ["jawa", "btn-jawa-start-card", "btn-jawa-all-card"], ["indo", "btn-indo-start-card", "btn-indo-all-card"], ["inggris", "btn-inggris-start-card", "btn-inggris-all-card"]].forEach(function (cfg) {
+      [["pp", "btn-start-card", "btn-all-card"], ["jawa", "btn-jawa-start-card", "btn-jawa-all-card"], ["indo", "btn-indo-start-card", "btn-indo-all-card"], ["inggris", "btn-inggris-start-card", "btn-inggris-all-card"], ["pai", "btn-pai-start-card", "btn-pai-all-card"]].forEach(function (cfg) {
         var examBtn = $(cfg[1]), allBtn = $(cfg[2]);
         if (!examBtn || !allBtn) return;
         if (examCount(cfg[0]) === SUBJECTS[cfg[0]].bank.length) {
@@ -3797,6 +4306,8 @@
       renderHistory("pp");
       renderHistory("jawa");
       renderHistory("indo");
+      renderHistory("inggris");
+      renderHistory("pai");
     }
 
     /* ================= Fast scroll (layar hasil) ================= */
@@ -3951,6 +4462,7 @@
     $("btn-hub-jawa").addEventListener("click", function () { showScreen("jawa"); });
     $("btn-hub-indo").addEventListener("click", function () { showScreen("indo"); });
     $("btn-hub-inggris").addEventListener("click", function () { showScreen("inggris"); });
+    $("btn-hub-pai").addEventListener("click", function () { showScreen("pai"); });
     $("btn-start-hub").addEventListener("click", function () { showScreen("hub"); });
     $("btn-jawa-hub").addEventListener("click", function () { showScreen("hub"); });
     $("btn-jawa-pp").addEventListener("click", function () { showScreen("start"); });
@@ -3979,7 +4491,15 @@
     $("btn-materi-inggris-back-2").addEventListener("click", function () { showScreen("inggris"); });
     $("btn-materi-inggris-start").addEventListener("click", function () { openStartConfirm("inggris", "exam"); });
     $("btn-materi-inggris-start-2").addEventListener("click", function () { openStartConfirm("inggris", "exam"); });
-    ["pp", "jawa", "indo", "inggris"].forEach(function (s) {
+    $("btn-pai-hub").addEventListener("click", function () { showScreen("hub"); });
+    $("btn-pai-start-card").addEventListener("click", function () { openStartConfirm("pai", "exam"); });
+    $("btn-pai-all-card").addEventListener("click", function () { openStartConfirm("pai", "all"); });
+    $("btn-materi-pai-card").addEventListener("click", function () { showScreen("materi-pai"); });
+    $("btn-materi-pai-back").addEventListener("click", function () { showScreen("pai"); });
+    $("btn-materi-pai-back-2").addEventListener("click", function () { showScreen("pai"); });
+    $("btn-materi-pai-start").addEventListener("click", function () { openStartConfirm("pai", "exam"); });
+    $("btn-materi-pai-start-2").addEventListener("click", function () { openStartConfirm("pai", "exam"); });
+    ["pp", "jawa", "indo", "inggris", "pai"].forEach(function (s) {
       var listEl = $("history-list-" + s);
       if (listEl) listEl.addEventListener("click", function (e) {
         var tg = e.target.closest ? e.target.closest("[data-history-toggle]") : null;
@@ -4048,7 +4568,7 @@
         }
       }
     }
-    ["pai", "mtk"].forEach(function (key) {
+    ["mtk"].forEach(function (key) {
       var btn = $("btn-hub-" + key);
       if (btn) btn.addEventListener("click", function () { openEmptySubject(key); });
     });

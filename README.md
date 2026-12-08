@@ -13,8 +13,8 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 | Selasa, 8 Desember 2026 | 07.45–09.00 | Pendidikan Pancasila | Available |
 | Selasa, 8 Desember 2026 | 09.00–10.00 | Bahasa Jawa | Available |
 | Rabu, 9 Desember 2026 | 07.45–09.00 | Bahasa Indonesia | Available |
-| Kamis, 10 Desember 2026 | 07.45–09.00 | Bahasa Inggris | Coming Soon |
-| Jumat, 11 Desember 2026 | 07.45–09.00 | PAIBP | Coming Soon |
+| Kamis, 10 Desember 2026 | 07.45–09.00 | Bahasa Inggris | Available |
+| Jumat, 11 Desember 2026 | 07.45–09.00 | PAIBP | Available |
 | Senin, 14 Desember 2026 | 07.45–09.30 | Matematika | Coming Soon |
 
 ## Mode Bebas (semua mapel)
@@ -58,6 +58,14 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 - Timer, navigasi nomor soal, tanda ragu-ragu
 - Skor total (maks 100), skor per blok, dan pembahasan tiap soal
 - Pembahasan Materi: panduan poin penting lengkap (Bab 1 Passive Voice, Bab 2 Adjective Clause & Reported Speech, Bab 3 Cause & Effect, Contrary Clauses, Conditional & Degrees, Bab 4 Surat, Lowongan, Opini, Offering & Eksposisi) plus tautan belajar (video YouTube dan artikel) di setiap bab
+
+## PAIBP (buka Kamis, 10 Desember 2026 pukul 06.00 WIB)
+
+- 30 soal di bank (1 soal untuk tiap baris Kisi-Kisi PSAJ PAIBP, SMK Negeri 2 Pekalongan, penyusun Mohamad Atfal, S.Ag.): 19 pilihan ganda (5 opsi A–E), 4 pilihan ganda kompleks / MCMA (pilih 3 jawaban benar), 7 Benar-Salah (nilai 3 pernyataan); nilai sebagian berlaku untuk MCMA dan Benar-Salah
+- Dua mode latihan: Simulasi (30 soal, timer 75 menit sesuai durasi ujian) dan Latihan Semua Soal (30 soal, tanpa batas waktu); skor maksimal 100 (skor persen) di kedua mode; porsi tetap per elemen: Al-Qur'an dan Hadis 6, Akidah 6, Akhlak 7, Fikih 7, Sejarah Peradaban Islam 4
+- Timer, navigasi nomor soal, tanda ragu-ragu
+- Skor total (maks 100), skor per elemen, dan pembahasan tiap soal
+- Pembahasan Materi: panduan poin penting lengkap (Bab 1 Al-Qur'an dan Hadis, Bab 2 Akidah, Bab 3 Akhlak, Bab 4 Fikih, Bab 5 Sejarah Peradaban Islam), bisa dibuka dari beranda dan dari halaman hasil
 
 ## Tema
 
