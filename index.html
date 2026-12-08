@@ -84,7 +84,8 @@
       .history-score small { font-size: 13px; color: var(--ink-faint); }
       .history-btn { width: auto; flex: none; padding: 8px 12px; font-size: 13.5px; }
       .history-empty { color: var(--ink-faint); font-size: 14px; margin: 0; }
-      .fast-scroll { position: fixed; right: 4px; top: 50%; transform: translateY(-50%); z-index: 40; }
+      .fast-scroll { position: fixed; right: 4px; top: 50%; transform: translateY(-50%); z-index: 40; opacity: 0.3; transition: opacity 0.35s ease; }
+      .fast-scroll:not(.idle) { opacity: 1; }
       .fast-scroll-track { position: relative; width: 28px; height: min(60vh, 420px); display: flex; justify-content: center; touch-action: none; cursor: pointer; }
       .fast-scroll-track::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; transform: translateX(-50%); background: rgba(67, 56, 202, 0.25); border-radius: 999px; }
       .fast-scroll-thumb { position: absolute; left: 50%; transform: translateX(-50%); width: 22px; height: 52px; background: var(--primary); border-radius: 999px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); touch-action: none; cursor: grab; }
@@ -1816,7 +1817,7 @@
         <button class="btn btn-primary" id="btn-retry-2" type="button">Ulangi Ujian</button>
         <button class="btn btn-ghost" id="btn-result-hub" type="button" style="width:100%;margin-top:10px">&larr; Semua Mapel</button>
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
-        <div class="fast-scroll hidden" id="fast-scroll">
+        <div class="fast-scroll idle hidden" id="fast-scroll">
           <div class="fast-scroll-track" id="fast-scroll-track">
             <div class="fast-scroll-thumb" id="fast-scroll-thumb"><div class="fast-scroll-bubble hidden" id="fast-scroll-bubble">Soal 1</div></div>
           </div>
@@ -2943,6 +2944,14 @@
 
     /* ================= Fast scroll (layar hasil) ================= */
     var fastDragging = false;
+    var fastIdleTimer = null;
+    function fastWake() {
+      var w = $("fast-scroll");
+      if (!w || w.classList.contains("hidden")) return;
+      w.classList.remove("idle");
+      clearTimeout(fastIdleTimer);
+      fastIdleTimer = setTimeout(function () { w.classList.add("idle"); }, 1200);
+    }
     function fastMaxScroll() {
       return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     }
@@ -2992,6 +3001,7 @@
     $("fast-scroll-thumb").addEventListener("pointerdown", function (e) {
       e.preventDefault();
       fastDragging = true;
+      fastWake();
       $("fast-scroll").classList.add("dragging");
       fastShowBubble();
       var track = $("fast-scroll-track");
@@ -3007,6 +3017,7 @@
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener("pointerup", onUp);
         window.removeEventListener("pointercancel", onUp);
+        fastWake();
       }
       window.addEventListener("pointermove", onMove);
       window.addEventListener("pointerup", onUp);
@@ -3015,12 +3026,14 @@
     $("fast-scroll-track").addEventListener("pointerdown", function (e) {
       var thumb = $("fast-scroll-thumb");
       if (e.target === thumb || thumb.contains(e.target)) return;
+      fastWake();
       var r = $("fast-scroll-track").getBoundingClientRect();
       if (r.height <= 0) return;
       fastScrollToFraction((e.clientY - r.top) / r.height);
       setTimeout(function () { if (!fastDragging) $("fast-scroll-bubble").classList.add("hidden"); }, 900);
     });
-    window.addEventListener("scroll", function () { if (!fastDragging) fastSyncThumb(); }, { passive: true });
+    $("fast-scroll-track").addEventListener("pointerenter", fastWake);
+    window.addEventListener("scroll", function () { if (!fastDragging) fastSyncThumb(); fastWake(); }, { passive: true });
     window.addEventListener("resize", updateFastScroll);
     function showHistoryReview(id) {
       var list = loadHistory();
