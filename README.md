@@ -12,7 +12,7 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 | --- | --- | --- | --- |
 | Selasa, 8 Desember 2026 | 07.45–09.00 | Pendidikan Pancasila | Available |
 | Selasa, 8 Desember 2026 | 09.00–10.00 | Bahasa Jawa | Available |
-| Rabu, 9 Desember 2026 | 07.45–09.00 | Bahasa Indonesia | Coming Soon |
+| Rabu, 9 Desember 2026 | 07.45–09.00 | Bahasa Indonesia | Available |
 | Kamis, 10 Desember 2026 | 07.45–09.00 | Bahasa Inggris | Coming Soon |
 | Jumat, 11 Desember 2026 | 07.45–09.00 | PAIBP | Coming Soon |
 | Senin, 14 Desember 2026 | 07.45–09.30 | Matematika | Coming Soon |
@@ -41,6 +41,15 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 - Timer, navigasi nomor soal, tanda ragu-ragu
 - Skor total (maks 100), skor per elemen, dan pembahasan tiap soal
 - Pembahasan Materi: panduan poin penting lengkap (Bab 1 Teks LHO & Laporan, Bab 2 Teks Anekdot & Negosiasi, Bab 3 Puisi, Biografi, Ulasan & Eksposisi, Bab 4 Surat Lamaran Pekerjaan, plus 3 contoh analisis cepat), bisa dibuka dari beranda dan dari halaman hasil
+
+## Bahasa Inggris (buka Rabu, 9 Desember 2026 pukul 06.00 WIB)
+
+- **Sementara — bukan kisi-kisi resmi.** Disusun dari daftar 11 materi yang diujikan (passive voice, adjective clause, direct/indirect speech, cause & effect + contrary clauses, conditional, application letter, job vacancy & job interview, opinion, offering, analytical exposition, degrees of comparison); akan disesuaikan begitu kisi-kisi resmi keluar. Catatan yang sama tampil di halaman mapel dan di halaman Pembahasan Materi.
+- 30 soal di bank: 22 pilihan ganda (5 opsi A–E), 5 pilihan ganda kompleks / MCMA (pilih 3 jawaban benar), 3 Benar-Salah (nilai 3 pernyataan); nilai sebagian berlaku untuk MCMA dan Benar-Salah
+- Dua mode latihan: Simulasi (30 soal, timer 75 menit sesuai durasi ujian) dan Latihan Semua Soal (30 soal, tanpa batas waktu); skor maksimal 100 (skor persen) di kedua mode; porsi tetap per blok: Tata Bahasa 20, Teks dan Fungsi Bahasa 10
+- Timer, navigasi nomor soal, tanda ragu-ragu
+- Skor total (maks 100), skor per blok, dan pembahasan tiap soal
+- Pembahasan Materi: panduan poin penting lengkap (Bab 1 Passive Voice, Bab 2 Adjective Clause & Reported Speech, Bab 3 Cause & Effect, Contrary Clauses, Conditional & Degrees, Bab 4 Surat, Lowongan, Opini, Offering & Eksposisi) plus tautan belajar (video YouTube dan artikel) di setiap bab
 
 ## Tema
 
