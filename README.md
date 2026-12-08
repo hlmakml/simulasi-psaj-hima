@@ -21,6 +21,10 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 
 - Di Mode Bebas, begitu "Lihat Pembahasan" dibuka untuk satu soal, jawaban soal itu terkunci (tidak bisa diganti), termasuk bila kotaknya disembunyikan lagi; kuncinya tersimpan di sesi. "Tandai ragu-ragu" tetap bisa dipakai. Mode Simulasi tidak punya pembahasan.
 
+## Mode Simulasi (semua mapel)
+
+- Setiap sesi baru mengacak urutan soal dan urutan pilihan jawaban (PG/MCMA) per soal; kuncinya mengikuti teks jawaban yang sama. Pengacakan terjadi sekali saat sesi dibuka — pindah soal, buka ulang soal, atau lanjutkan sesi tidak mengubah urutannya. Pernyataan Benar-Salah tidak diacak karena itu isi soal, bukan pilihan jawaban. Mode Bebas memakai urutan bank.
+
 ## Pendidikan Pancasila (terbuka)
 
 - 30 soal di bank (1 soal untuk tiap dari 30 baris Kisi-Kisi PSAJ Pendidikan Pancasila)

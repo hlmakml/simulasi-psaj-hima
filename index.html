@@ -2988,6 +2988,19 @@
       }
       return a;
     }
+    /* Acak urutan pilihan jawaban PG/MCMA dan petakan ulang kunci ke
+       indeks baru (kunci menunjuk teks yang sama). Dipakai Mode Simulasi
+       saja; Mode Bebas memakai urutan bank. BS tidak diacak. */
+    function shuffleOptions(q) {
+      if (q.type !== "pg" && q.type !== "mcma") return q;
+      var idx = q.options.map(function (_, i) { return i; });
+      shuffleArray(idx);
+      var newOpts = idx.map(function (i) { return q.options[i]; });
+      if (q.type === "pg") q.answer = idx.indexOf(q.answer);
+      else q.answer = q.answer.map(function (a) { return idx.indexOf(a); }).sort(function (a, b) { return a - b; });
+      q.options = newOpts;
+      return q;
+    }
     function buildSession(subject, mode) {
       SUBJECT = subject || SUBJECT;
       SESSION_MODE = mode;
@@ -3006,11 +3019,15 @@
         QUESTIONS = [];
         order.forEach(function (k) {
           var g = shuffleArray(groups[k].slice());
-          QUESTIONS.push(g[0]);
+          QUESTIONS.push(JSON.parse(JSON.stringify(g[0]))); /* salin: opsi akan diacak tanpa mengubah bank */
         });
         /* Mode Simulasi: urutan soal diacak penuh, tidak urut seperti
            mode bebas, supaya seperti ujian sungguhan. */
         QUESTIONS = shuffleArray(QUESTIONS);
+        /* Mode Simulasi: pilihan jawaban PG/MCMA ikut diacak per soal
+           (kunci dipetakan ulang); pernyataan Benar-Salah tidak diacak
+           karena itu isi soal, bukan pilihan jawaban. */
+        QUESTIONS.forEach(function (q) { shuffleOptions(q); });
       }
       TOTAL_TIME = mode === "all" ? null : SUBJECTS[SUBJECT].examMinutes * 60;
     }
