@@ -17,6 +17,10 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 | Jumat, 11 Desember 2026 | 07.45–09.00 | PAIBP | Coming Soon |
 | Senin, 14 Desember 2026 | 07.45–09.30 | Matematika | Coming Soon |
 
+## Mode Bebas (semua mapel)
+
+- Di Mode Bebas, begitu "Lihat Pembahasan" dibuka untuk satu soal, jawaban soal itu terkunci (tidak bisa diganti), termasuk bila kotaknya disembunyikan lagi; kuncinya tersimpan di sesi. "Tandai ragu-ragu" tetap bisa dipakai. Mode Simulasi tidak punya pembahasan.
+
 ## Pendidikan Pancasila (terbuka)
 
 - 30 soal di bank (1 soal untuk tiap dari 30 baris Kisi-Kisi PSAJ Pendidikan Pancasila)

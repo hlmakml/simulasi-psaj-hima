@@ -190,6 +190,10 @@
       }
       .flag-btn.active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
       .reveal-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .option.locked { opacity: 0.6; cursor: not-allowed; }
+      .option.locked:hover { border-color: var(--line); }
+      .bs-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+      .isian-input:disabled { opacity: 0.6; background: var(--surface-2); }
       .reveal-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
       .reveal-box { border-top: 2px solid var(--ink); margin-top: 16px; padding-top: 14px; }
       .reveal-box .reveal-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 15px; }
@@ -3017,6 +3021,7 @@
     var answers = {};   /* pg: index, mcma: array index, bs: array bool, isian: string */
     var flagged = {};   /* nomor soal (index) -> true */
     var revealed = {};  /* nomor soal (index) -> pembahasan dibuka (Mode Bebas saja) */
+    var locked = {};  /* nomor soal (index) -> pembahasan pernah dibuka, jawaban terkunci (Mode Bebas saja) */
     var FONT_SIZES = ["small", "medium", "large"];
     var FONT_SIZE_MARKS = { small: "Aa-", medium: "Aa", large: "Aa+" };
     var fontSize = "medium";
@@ -3114,6 +3119,7 @@
       answers = {};
       flagged = {};
       revealed = {};
+      locked = {};
       remaining = TOTAL_TIME;
       examRunning = true;
       startStamp = Date.now();
@@ -3154,6 +3160,7 @@
       var freeMode = SESSION_MODE === "all";
       var answeredNow = isAnswered(current);
       var isRevealed = freeMode && answeredNow && !!revealed[current];
+      var isLocked = freeMode && answeredNow && !!locked[current]; /* pernah lihat pembahasan -> jawaban terkunci */
       var html = "";
       html += '<div class="qmeta"><div class="qmeta-left"><span class="qnum">No. ' + (current + 1) + '</span>' +
         '<span class="chip type" title="' + TYPE_FULL[q.type] + '">' + TYPE_SHORT[q.type] + '</span>' +
@@ -3169,8 +3176,8 @@
           var mark = "";
           if (isRevealed) mark = i === q.answer ? " opt-right" : (sel ? " opt-wrong" : "");
           var pickMark = (isRevealed && sel) ? " picked" : "";
-          html += '<label class="option' + (sel ? " selected" : "") + mark + pickMark + '">' +
-            '<input type="radio" name="qopt" value="' + i + '"' + (sel ? " checked" : "") + '>' +
+          html += '<label class="option' + (sel ? " selected" : "") + mark + pickMark + (isLocked ? " locked" : "") + '">' +
+            '<input type="radio" name="qopt" value="' + i + '"' + (sel ? " checked" : "") + (isLocked ? " disabled" : "") + '>' +
             '<span class="opt-letter">' + LETTERS[i] + '.</span>' +
             '<span class="opt-text">' + q.options[i] + '</span></label>';
         }
@@ -3184,8 +3191,8 @@
           var mark = "";
           if (isRevealed) mark = q.answer.indexOf(j) !== -1 ? " opt-right" : (on ? " opt-wrong" : "");
           var pickMark = (isRevealed && on) ? " picked" : "";
-          html += '<label class="option' + (on ? " selected" : "") + mark + pickMark + '">' +
-            '<input type="checkbox" name="qopt" value="' + j + '"' + (on ? " checked" : "") + '>' +
+          html += '<label class="option' + (on ? " selected" : "") + mark + pickMark + (isLocked ? " locked" : "") + '">' +
+            '<input type="checkbox" name="qopt" value="' + j + '"' + (on ? " checked" : "") + (isLocked ? " disabled" : "") + '>' +
             '<span class="opt-letter">' + LETTERS[j] + '.</span>' +
             '<span class="opt-text">' + q.options[j] + '</span></label>';
         }
@@ -3212,13 +3219,13 @@
           }
           html += '<div class="bs-row"><div class="bs-stmt">' + (s + 1) + '. ' + q.options[s] + '</div>' +
             '<div class="bs-btns">' +
-            '<button type="button" class="bs-btn' + pickB + markB + '" data-bs="' + s + '" data-val="true">Benar</button>' +
-            '<button type="button" class="bs-btn' + pickS + markS + '" data-bs="' + s + '" data-val="false">Salah</button>' +
+            '<button type="button" class="bs-btn' + pickB + markB + '"' + (isLocked ? " disabled" : "") + ' data-bs="' + s + '" data-val="true">Benar</button>' +
+            '<button type="button" class="bs-btn' + pickS + markS + '"' + (isLocked ? " disabled" : "") + ' data-bs="' + s + '" data-val="false">Salah</button>' +
             '</div></div>';
         }
       } else {
         var val = answers[current] || "";
-        html += '<input class="isian-input" id="isian-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Ketik jawabanmu di sini (angka saja)" value="' + val.replace(/"/g, "&quot;") + '" aria-label="Jawaban isian">';
+        html += '<input class="isian-input" id="isian-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Ketik jawabanmu di sini (angka saja)" value="' + val.replace(/"/g, "&quot;") + (isLocked ? " disabled" : "") + '" aria-label="Jawaban isian">';
       }
 
       html += '<div class="qactions"><button type="button" class="flag-btn' + (flagged[current] ? " active" : "") + '" id="btn-flag">' +
@@ -3248,6 +3255,7 @@
       var bsBtns = document.querySelectorAll(".bs-btn");
       for (var b = 0; b < bsBtns.length; b++) {
         bsBtns[b].addEventListener("click", function () {
+          if (locked[current]) return;
           var arr = (answers[current] || []).slice();
           while (arr.length < QUESTIONS[current].options.length) arr.push(null);
           arr[parseInt(this.getAttribute("data-bs"), 10)] = this.getAttribute("data-val") === "true";
@@ -3260,6 +3268,7 @@
       var isian = $("isian-input");
       if (isian) {
         isian.addEventListener("input", function () {
+          if (locked[current]) return;
           answers[current] = this.value;
           if (revealed[current]) { delete revealed[current]; var rb2 = document.querySelector(".reveal-box"); if (rb2) rb2.remove(); }
           updateChrome();
@@ -3274,7 +3283,7 @@
       var rb = $("btn-reveal");
       if (rb) rb.addEventListener("click", function () {
         if (!isAnswered(current)) return;
-        if (revealed[current]) delete revealed[current]; else revealed[current] = true;
+        if (revealed[current]) delete revealed[current]; else { revealed[current] = true; locked[current] = true; }
         renderQuestion();
         updateChrome();
       });
@@ -3298,6 +3307,7 @@
     }
 
     function onOptionChange(e) {
+      if (locked[current]) return;
       var q = QUESTIONS[current];
       var v = parseInt(e.target.value, 10);
       if (q.type === "pg") {
@@ -3428,7 +3438,7 @@
       try {
         localStorage.setItem(SESSION_KEY, JSON.stringify({
           v: 1, subject: SUBJECT, mode: SESSION_MODE, questions: QUESTIONS,
-          current: current, answers: answers, flagged: flagged, revealed: revealed,
+          current: current, answers: answers, flagged: flagged, revealed: revealed, locked: locked,
           startStamp: startStamp, totalTime: TOTAL_TIME
         }));
       } catch (e) {}
@@ -3445,6 +3455,8 @@
       answers = s.answers || {};
       flagged = s.flagged || {};
       revealed = s.revealed || {};
+      locked = s.locked || {};
+      for (var lk in revealed) if (revealed[lk]) locked[lk] = true; /* sesi lama: yang sudah dibuka ikut terkunci */
       startStamp = s.startStamp;
       remaining = TOTAL_TIME === null ? null : Math.max(0, TOTAL_TIME - Math.floor((Date.now() - startStamp) / 1000));
     }
@@ -3827,6 +3839,7 @@
       answers = a.answers || {};
       flagged = {};
       revealed = {};
+      locked = {};
       current = 0;
       elapsedUsed = a.elapsed || 0;
       var res = computeResult();
