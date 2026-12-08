@@ -191,7 +191,6 @@
       .flag-btn.active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
       .reveal-btn:disabled { opacity: 0.45; cursor: not-allowed; }
       .reveal-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
-      .reveal-hint { font-size: 13px; color: var(--ink-faint); margin: 8px 0 0; }
       .reveal-box { border-top: 2px solid var(--ink); margin-top: 16px; padding-top: 14px; }
       .reveal-box .reveal-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 15px; }
 
@@ -2656,7 +2655,6 @@
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>' +
         (isRevealed ? "Sembunyikan Pembahasan" : "Lihat Pembahasan") + '</button>' : "") +
         '</div>';
-      if (freeMode && !answeredNow) html += '<p class="reveal-hint">Jawab soal ini dulu, lalu ketuk Lihat Pembahasan untuk melihat jawaban dan penjelasannya.</p>';
       if (isRevealed) {
         var fNow = scoreOf(current);
         html += '<div class="reveal-box"><div class="reveal-head"><strong>Jawabanmu</strong>' +
