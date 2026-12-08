@@ -129,7 +129,6 @@
       .chip { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 0px; background: var(--primary-soft); color: var(--primary-dark); }
       .font-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 700; font-size: 13px; border-radius: 0; margin-left: auto; cursor: pointer; }
       .font-btn .fa { font-weight: 900; font-size: 15px; line-height: 1; }
-      .font-btn .fs-label { font-size: 12px; color: var(--ink-soft); font-weight: 700; }
       .font-btn[data-size="small"] .fa { font-size: 12px; }
       .font-btn[data-size="large"] .fa { font-size: 18px; }
       /* Ukuran font soal (diatur lewat tombol A di header soal) */
@@ -2412,7 +2411,7 @@
     var answers = {};   /* pg: index, mcma: array index, bs: array bool, isian: string */
     var flagged = {};   /* nomor soal (index) -> true */
     var FONT_SIZES = ["small", "medium", "large"];
-    var FONT_SIZE_LABELS = { small: "Kecil", medium: "Sedang", large: "Besar" };
+    var FONT_SIZE_MARKS = { small: "Aa-", medium: "Aa", large: "Aa+" };
     var fontSize = "medium";
     try { var savedFs = localStorage.getItem("psaj-font-size"); if (FONT_SIZES.indexOf(savedFs) !== -1) fontSize = savedFs; } catch (e) {}
     var remaining = TOTAL_TIME;
@@ -2505,7 +2504,7 @@
       html += '<div class="qmeta"><span class="qnum">Soal ' + (current + 1) + '</span>' +
         '<span class="chip">' + BLOCKS[q.block] + '</span>' +
         '<span class="chip type">' + (q.type === "pg" ? "Pilihan Ganda" : q.type === "mcma" ? "Pilihan Ganda Kompleks" : q.type === "bs" ? "Benar-Salah" : "Isian Singkat") + '</span>' +
-        '<button type="button" class="font-btn" id="btn-font-size" data-size="' + fontSize + '" aria-label="Ukuran font soal: ' + FONT_SIZE_LABELS[fontSize] + '"><span class="fa">A</span><span class="fs-label">' + FONT_SIZE_LABELS[fontSize] + '</span></button></div>';
+        '<button type="button" class="font-btn" id="btn-font-size" data-size="' + fontSize + '" aria-label="Ukuran font soal: ' + FONT_SIZE_MARKS[fontSize] + '"><span class="fa">' + FONT_SIZE_MARKS[fontSize] + '</span></button></div>';
       html += '<div class="qstem">' + q.stem + '</div>';
 
       if (q.type === "pg") {
@@ -2590,8 +2589,8 @@
         qc.classList.add("fs-" + fontSize);
         var fb = $("btn-font-size");
         fb.setAttribute("data-size", fontSize);
-        fb.setAttribute("aria-label", "Ukuran font soal: " + FONT_SIZE_LABELS[fontSize]);
-        fb.querySelector(".fs-label").textContent = FONT_SIZE_LABELS[fontSize];
+        fb.setAttribute("aria-label", "Ukuran font soal: " + FONT_SIZE_MARKS[fontSize]);
+        fb.querySelector(".fa").textContent = FONT_SIZE_MARKS[fontSize];
       });
 
       $("btn-prev").disabled = current === 0;
