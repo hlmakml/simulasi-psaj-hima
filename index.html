@@ -2416,6 +2416,9 @@
           var g = shuffleArray(groups[k].slice());
           QUESTIONS.push(g[0]);
         });
+        /* Mode Simulasi: urutan soal diacak penuh, tidak urut seperti
+           mode bebas, supaya seperti ujian sungguhan. */
+        QUESTIONS = shuffleArray(QUESTIONS);
       }
       TOTAL_TIME = mode === "all" ? null : SUBJECTS[SUBJECT].examMinutes * 60;
     }
@@ -2565,7 +2568,7 @@
       var html = "";
       html += '<div class="qmeta"><span class="qnum">Soal ' + (current + 1) + '</span>' +
         '<span class="chip type">' + (q.type === "pg" ? "Pilihan Ganda" : q.type === "mcma" ? "Pilihan Ganda Kompleks" : q.type === "bs" ? "Benar-Salah" : "Isian Singkat") + '</span>' +
-        '<span class="chip block">' + BLOCKS[q.block] + '</span>' +
+        (SESSION_MODE === "all" ? '<span class="chip block">' + BLOCKS[q.block] + '</span>' : "") +
         '<button type="button" class="font-btn" id="btn-font-size" data-size="' + fontSize + '" aria-label="Ukuran font soal: ' + FONT_SIZE_MARKS[fontSize] + '"><span class="fa">' + FONT_SIZE_MARKS[fontSize] + '</span></button></div>';
       html += '<div class="qstem">' + q.stem + '</div>';
 
