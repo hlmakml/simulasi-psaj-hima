@@ -1891,6 +1891,17 @@
       </div>
     </div>
 
+    <div class="modal-overlay hidden" id="modal-exit-overlay">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-exit-title">
+        <h2 id="modal-exit-title">Keluar dari ujian?</h2>
+        <p id="modal-exit-desc"></p>
+        <div class="modal-btns">
+          <button class="btn btn-primary" id="btn-exit-stay" type="button">Tetap di Ujian</button>
+          <button class="btn btn-ghost" id="btn-exit-leave" type="button">Ya, Keluar</button>
+        </div>
+      </div>
+    </div>
+
     <script>
     "use strict";
     var BLOCKS = {
@@ -2443,7 +2454,12 @@
     }
 
     /* ================= Exam flow ================= */
-    function showScreen(name) {
+    /* Navigasi layar dicatat ke riwayat browser agar tombol back HP
+       berpindah antar layar di dalam situs, bukan menutup situs.
+       how: "push" (bawaan) = entri baru, "replace" = ganti entri saat
+       ini, "silent" = tanpa riwayat (untuk popstate). */
+    var currentScreen = "hub";
+    function showScreen(name, how) {
       $("screen-hub").classList.toggle("hidden", name !== "hub");
       $("screen-jawa").classList.toggle("hidden", name !== "jawa");
       $("screen-indo").classList.toggle("hidden", name !== "indo");
@@ -2456,6 +2472,39 @@
       $("screen-materi-indo").classList.toggle("hidden", name !== "materi-indo");
       window.scrollTo(0, 0);
       updateFastScroll();
+      var ex = $("modal-exit-overlay");
+      if (ex) ex.classList.add("hidden");
+      if (how === "silent") { currentScreen = name; return; }
+      if (name === currentScreen && how !== "replace") return;
+      currentScreen = name;
+      try {
+        if (how === "replace") history.replaceState({ screen: name }, "");
+        else history.pushState({ screen: name }, "");
+      } catch (e) {}
+    }
+
+    /* Tombol back HP: di layar ujian harus konfirmasi dulu supaya tidak
+       keluar karena salah pencet. Saat dialog muncul, entri ujian
+       didorong lagi ke riwayat supaya posisi tetap di ujian; bila user
+       memilih keluar, history.back() dijalankan dengan flag leavingExam. */
+    var leavingExam = false;
+    window.addEventListener("popstate", function (e) {
+      var s = (e.state && e.state.screen) || "hub";
+      if (currentScreen === "exam" && examRunning && !leavingExam) {
+        try { history.pushState({ screen: "exam" }, ""); } catch (err) {}
+        openExitConfirm();
+        return;
+      }
+      leavingExam = false;
+      if (s === "exam" && !examRunning) s = "hub";
+      showScreen(s, "silent");
+    });
+    function openExitConfirm() {
+      var timed = TOTAL_TIME !== null;
+      $("modal-exit-desc").textContent = timed
+        ? "Jawabanmu sudah tersimpan dan bisa dilanjutkan nanti. Timer simulasi tetap berjalan selama kamu keluar."
+        : "Jawabanmu sudah tersimpan dan bisa dilanjutkan nanti.";
+      $("modal-exit-overlay").classList.remove("hidden");
     }
 
     function startExam(subject, mode) {
@@ -2695,6 +2744,11 @@
       $("ms-mode-all").classList.toggle("selected", !timed);
     }
     function openStartConfirm(subject, mode) {
+      /* Ada sesi tersimpan untuk mapel yang sama (misal user keluar lewat
+         back lalu menekan Latihan Soal lagi): tawarkan lanjutkan dulu,
+         jangan langsung menimpa jawaban yang sudah dikerjakan. */
+      var s = loadSavedSession();
+      if (s && s.subject === subject) { maybeResume(); return; }
       pendingStart = { subject: subject, mode: mode };
       renderStartDialog();
       $("modal-start-overlay").classList.remove("hidden");
@@ -2910,7 +2964,10 @@
       });
       $("review-list").innerHTML = rv;
 
-      showScreen("result");
+      /* Selesai dari layar ujian: ganti entri ujian dengan hasil, supaya
+         back dari hasil kembali ke halaman mapel, bukan ke ujian yang
+         sudah selesai. Dari riwayat: entri baru biasa. */
+      showScreen("result", currentScreen === "exam" ? "replace" : undefined);
     }
 
     /* ================= Riwayat mengerjakan ================= */
@@ -3210,7 +3267,19 @@
       pendingResume = null;
       $("modal-resume-overlay").classList.add("hidden");
     });
+    $("btn-exit-stay").addEventListener("click", function () {
+      $("modal-exit-overlay").classList.add("hidden");
+    });
+    $("btn-exit-leave").addEventListener("click", function () {
+      $("modal-exit-overlay").classList.add("hidden");
+      leavingExam = true;
+      history.back();
+    });
+    $("modal-exit-overlay").addEventListener("click", function (e) {
+      if (e.target === this) this.classList.add("hidden");
+    });
     renderAllHistories();
+    try { history.replaceState({ screen: "hub" }, ""); } catch (e) {}
     maybeResume();
     </script>
   </body>
