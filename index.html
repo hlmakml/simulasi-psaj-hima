@@ -2619,7 +2619,6 @@
       } else if (q.type === "bs") {
         var bsAns = (answers[current] || []).slice();
         while (bsAns.length < q.options.length) bsAns.push(null);
-        html += '<p class="mcma-note">Nilai setiap pernyataan: pilih Benar atau Salah. Tiap pernyataan yang dinilai tepat memberi poin.</p>';
         for (var s = 0; s < q.options.length; s++) {
           var markB = "", markS = "";
           if (isRevealed) {
