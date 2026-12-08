@@ -75,14 +75,14 @@
       .block-row:last-child { border-bottom: none; }
       .block-row .bname { font-weight: 600; }
       .block-row .bdetail { color: var(--ink-faint); font-size: 13.5px; text-align: right; }
-      .history-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+      .history-row { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px dashed var(--line); cursor: pointer; }
       .history-row:last-child { border-bottom: none; }
-      .history-info { flex: 1 1 170px; min-width: 0; }
-      .history-subject { font-weight: 700; font-size: 15px; }
-      .history-meta { color: var(--ink-faint); font-size: 13px; margin-top: 2px; }
-      .history-score { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 22px; color: var(--primary-dark); white-space: nowrap; }
-      .history-score small { font-size: 13px; color: var(--ink-faint); }
-      .history-btn { width: auto; flex: none; padding: 8px 12px; font-size: 13.5px; }
+      .history-row:active { background: var(--surface-2); }
+      .history-line { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; }
+      .history-score { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 17px; color: var(--primary-dark); white-space: nowrap; }
+      .history-score small { font-size: 12px; color: var(--ink-faint); }
+      .history-chev { color: var(--ink-faint); font-size: 20px; line-height: 1; flex: none; }
+      .history-toggle { width: 100%; margin-top: 10px; }
       .history-empty { color: var(--ink-faint); font-size: 14px; margin: 0; }
       .fast-scroll { position: fixed; right: 4px; top: 50%; transform: translateY(-50%); z-index: 40; opacity: 0.3; transition: opacity 0.35s ease; }
       .fast-scroll:not(.idle) { opacity: 1; }
@@ -3016,6 +3016,13 @@
       var hh = String(d.getHours()).padStart(2, "0"), mm = String(d.getMinutes()).padStart(2, "0");
       return d.getDate() + " " + MONTHS_ID[d.getMonth()] + " " + d.getFullYear() + " \u00b7 " + hh + "." + mm;
     }
+    var HISTORY_VISIBLE = 3;
+    var historyExpanded = {};
+    function fmtHistoryDateShort(ts) {
+      var d = new Date(ts);
+      var hh = String(d.getHours()).padStart(2, "0"), mm = String(d.getMinutes()).padStart(2, "0");
+      return d.getDate() + " " + MONTHS_ID[d.getMonth()] + " \u00b7 " + hh + "." + mm;
+    }
     function renderHistory(subject) {
       subject = subject || SUBJECT;
       var list = loadHistory().filter(function (a) { return a.subject === subject; });
@@ -3025,15 +3032,20 @@
         el.innerHTML = '<p class="history-empty">Belum ada riwayat untuk mapel ini. Selesaikan satu latihan untuk melihat pembahasannya di sini.</p>';
         return;
       }
+      var expanded = !!historyExpanded[subject];
+      var shown = expanded ? list : list.slice(0, HISTORY_VISIBLE);
       var html = "";
-      list.forEach(function (a) {
+      shown.forEach(function (a) {
         var modeLabel = a.mode === "all" ? "Latihan Semua" : "Simulasi";
-        html += '<div class="history-row"><div class="history-info">' +
-          '<div class="history-subject">' + modeLabel + '</div>' +
-          '<div class="history-meta">' + fmtHistoryDate(a.date) + ' \u00b7 ' + a.correct + ' dari ' + a.total + ' benar</div></div>' +
-          '<div class="history-score">' + a.score + '<small>/100</small></div>' +
-          '<button class="btn btn-ghost history-btn" type="button" data-history-id="' + a.id + '">Lihat Pembahasan</button></div>';
+        html += '<div class="history-row" role="button" tabindex="0" data-history-id="' + a.id + '">' +
+          '<span class="history-line"><b>' + modeLabel + '</b> \u00b7 ' + fmtHistoryDateShort(a.date) + '</span>' +
+          '<span class="history-score">' + a.score + '<small>/100</small></span>' +
+          '<span class="history-chev" aria-hidden="true">\u203a</span></div>';
       });
+      if (list.length > HISTORY_VISIBLE) {
+        html += '<button class="btn btn-ghost history-toggle" type="button" data-history-toggle="' + subject + '">' +
+          (expanded ? "Sembunyikan" : "Lihat semua riwayat (" + list.length + ")") + '</button>';
+      }
       el.innerHTML = html;
     }
     function renderAllHistories() {
@@ -3210,8 +3222,20 @@
     ["pp", "jawa", "indo"].forEach(function (s) {
       var listEl = $("history-list-" + s);
       if (listEl) listEl.addEventListener("click", function (e) {
+        var tg = e.target.closest ? e.target.closest("[data-history-toggle]") : null;
+        if (tg) {
+          var subj = tg.getAttribute("data-history-toggle");
+          historyExpanded[subj] = !historyExpanded[subj];
+          renderHistory(subj);
+          return;
+        }
         var t = e.target.closest ? e.target.closest("[data-history-id]") : null;
         if (t) showHistoryReview(t.getAttribute("data-history-id"));
+      });
+      if (listEl) listEl.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var t = e.target.closest ? e.target.closest("[data-history-id]") : null;
+        if (t) { e.preventDefault(); showHistoryReview(t.getAttribute("data-history-id")); }
       });
     });
 
