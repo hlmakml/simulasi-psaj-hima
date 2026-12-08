@@ -251,7 +251,7 @@
       .score-big { font-family: "Space Grotesk", sans-serif; font-size: 84px; font-weight: 900; line-height: 1; margin: 0; }
       .score-big small { font-size: 26px; color: var(--ink-faint); font-family: "Inter", sans-serif; font-weight: 700; }
       .score-sub { color: var(--ink-soft); margin: 10px 0 0; }
-      .result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 14px; }
+      .result-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 14px; }
       .result-stats .cell { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 8px; text-align: center; }
       .result-stats .cell .n { font-size: 24px; font-weight: 800; }
       .result-stats .cell .t { font-size: 12.5px; color: var(--ink-soft); }
@@ -268,6 +268,7 @@
       .badge.ok { background: var(--green-soft); color: var(--green); }
       .badge.bad { background: var(--red-soft); color: var(--red); }
       .badge.empty { background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line); }
+      .badge.part { background: var(--amber-soft); color: var(--amber); }
       .review-item .qstem { font-size: 15.5px; margin-bottom: 12px; }
       .answer-line { font-size: 14.5px; margin: 4px 0; }
       .answer-line .k { color: var(--ink-faint); font-weight: 600; }
@@ -1830,6 +1831,7 @@
         </div>
         <div class="result-stats">
           <div class="cell"><div class="n" id="stat-correct" style="color:var(--green)">0</div><div class="t">Benar</div></div>
+          <div class="cell"><div class="n" id="stat-partial" style="color:var(--amber)">0</div><div class="t">Sebagian benar</div></div>
           <div class="cell"><div class="n" id="stat-wrong" style="color:var(--red)">0</div><div class="t">Salah</div></div>
           <div class="cell"><div class="n" id="stat-empty">0</div><div class="t">Tidak dijawab</div></div>
         </div>
@@ -2456,13 +2458,7 @@
     function $(id) { return document.getElementById(id); }
 
     function isAnswered(q) {
-      var a = answers[q];
-      if (a === undefined || a === null) return false;
-      var item = QUESTIONS[q];
-      if (item.type === "mcma") return a.length > 0;
-      if (item.type === "bs") return a.length === item.options.length && a.every(function (v) { return v === true || v === false; });
-      if (item.type === "isian") return String(a).trim() !== "";
-      return true;
+      return isAnsweredFor(QUESTIONS[q], answers[q]);
     }
     function answeredCount() {
       var n = 0;
@@ -2607,7 +2603,7 @@
         html += '</div>';
       } else if (q.type === "mcma") {
         var chosen = answers[current] || [];
-        html += '<p class="mcma-note" id="mcma-note">Terpilih ' + chosen.length + ' dari 3 jawaban.</p>';
+        html += '<p class="mcma-note" id="mcma-note">Terpilih ' + chosen.length + ' dari 3 jawaban. Tiap jawaban benar memberi poin.</p>';
         html += '<div class="options">';
         for (var j = 0; j < q.options.length; j++) {
           var on = chosen.indexOf(j) !== -1;
@@ -2623,7 +2619,7 @@
       } else if (q.type === "bs") {
         var bsAns = (answers[current] || []).slice();
         while (bsAns.length < q.options.length) bsAns.push(null);
-        html += '<p class="mcma-note">Nilai setiap pernyataan: pilih Benar atau Salah. Soal benar bila semua penilaianmu tepat.</p>';
+        html += '<p class="mcma-note">Nilai setiap pernyataan: pilih Benar atau Salah. Tiap pernyataan yang dinilai tepat memberi poin.</p>';
         for (var s = 0; s < q.options.length; s++) {
           var markB = "", markS = "";
           if (isRevealed) {
@@ -2661,10 +2657,10 @@
         '</div>';
       if (freeMode && !answeredNow) html += '<p class="reveal-hint">Jawab soal ini dulu, lalu ketuk Lihat Pembahasan untuk melihat jawaban dan penjelasannya.</p>';
       if (isRevealed) {
-        var okNow = isCorrect(current);
+        var fNow = scoreOf(current);
         html += '<div class="reveal-box"><div class="reveal-head"><strong>Jawabanmu</strong>' +
-          (okNow ? '<span class="badge ok">Benar</span>' : '<span class="badge bad">Salah</span>') + '</div>' +
-          '<p class="answer-line' + (okNow ? "" : " wrong") + '"><span class="k">Jawabanmu:</span> ' + escapeHtml(answerText(current, "user")) + '</p>' +
+          (fNow === 1 ? '<span class="badge ok">Benar</span>' : fNow > 0 ? '<span class="badge part">Sebagian benar</span>' : '<span class="badge bad">Salah</span>') + '</div>' +
+          '<p class="answer-line' + (fNow === 0 ? " wrong" : "") + '"><span class="k">Jawabanmu:</span> ' + escapeHtml(answerText(current, "user")) + '</p>' +
           '<p class="answer-line right"><span class="k">Kunci jawaban:</span> ' + escapeHtml(answerText(current, "key")) + '</p>' +
           '<div class="explain"><span class="et">Pembahasan</span>' + q.explain + '</div></div>';
       }
@@ -2932,27 +2928,44 @@
     syncStartButtons();
 
     /* ================= Scoring & result ================= */
-    function isCorrect(idx) {
-      var q = QUESTIONS[idx];
-      if (!isAnswered(idx)) return false;
-      var a = answers[idx];
-      if (q.type === "pg") return a === q.answer;
+    /* Nilai sebagian: tiap pilihan/pernyataan yang tepat memberi poin.
+       PG/Isian tetap 0 atau 1. BS: pernyataan tepat / jumlah pernyataan.
+       MCMA: pilihan tepat / 3 (pilihan dibatasi 3, jadi tidak bisa diakali
+       dengan memilih semuanya). Soal yang belum dijawab lengkap bernilai 0. */
+    function fractionFor(q, a) {
+      if (a === undefined || a === null) return 0;
+      if (q.type === "pg") return a === q.answer ? 1 : 0;
       if (q.type === "isian") {
         var norm = String(a).trim().replace(/\./g, "").replace(",", ".");
-        return parseFloat(norm) === parseFloat(q.answer);
+        return parseFloat(norm) === parseFloat(q.answer) ? 1 : 0;
       }
       if (q.type === "bs") {
-        if (!a || a.length !== q.answer.length) return false;
-        for (var i = 0; i < q.answer.length; i++) if (a[i] !== q.answer[i]) return false;
-        return true;
+        if (!Array.isArray(a) || a.length !== q.answer.length) return 0;
+        var ok = 0;
+        for (var i = 0; i < q.answer.length; i++) if (a[i] === q.answer[i]) ok++;
+        return ok / q.answer.length;
       }
       if (q.type === "mcma") {
-        if (a.length !== q.answer.length) return false;
-        var sorted = a.slice().sort();
-        for (var i = 0; i < sorted.length; i++) if (sorted[i] !== q.answer[i]) return false;
-        return true;
+        if (!Array.isArray(a) || !a.length) return 0;
+        var hit = 0;
+        for (var i = 0; i < a.length; i++) if (q.answer.indexOf(a[i]) !== -1) hit++;
+        return hit / q.answer.length;
       }
-      return false;
+      return 0;
+    }
+    function isAnsweredFor(q, a) {
+      if (a === undefined || a === null) return false;
+      if (q.type === "mcma") return a.length > 0;
+      if (q.type === "bs") return a.length === q.options.length && a.every(function (v) { return v === true || v === false; });
+      if (q.type === "isian") return String(a).trim() !== "";
+      return true;
+    }
+    function scoreOf(idx) {
+      if (!isAnswered(idx)) return 0;
+      return fractionFor(QUESTIONS[idx], answers[idx]);
+    }
+    function isCorrect(idx) {
+      return scoreOf(idx) === 1;
     }
 
     function answerText(idx, which) {
@@ -2993,17 +3006,21 @@
     }
 
     function computeResult() {
-      var correct = 0, empty = 0;
+      var correct = 0, partial = 0, empty = 0, points = 0;
       var blockStat = {};
-      BLOCK_ORDER.forEach(function (b) { blockStat[b] = { total: 0, correct: 0 }; });
+      BLOCK_ORDER.forEach(function (b) { blockStat[b] = { total: 0, correct: 0, partial: 0, points: 0 }; });
       QUESTIONS.forEach(function (q, i) {
         blockStat[q.block].total++;
+        var f = scoreOf(i);
+        points += f;
+        blockStat[q.block].points += f;
         if (!isAnswered(i)) empty++;
-        else if (isCorrect(i)) { correct++; blockStat[q.block].correct++; }
+        else if (f === 1) { correct++; blockStat[q.block].correct++; }
+        else if (f > 0) { partial++; blockStat[q.block].partial++; }
       });
-      var wrong = QUESTIONS.length - correct - empty;
-      var score = Math.round(correct / QUESTIONS.length * 100);
-      return { correct: correct, wrong: wrong, empty: empty, total: QUESTIONS.length, score: score, blockStat: blockStat };
+      var wrong = QUESTIONS.length - correct - partial - empty;
+      var score = Math.round(points / QUESTIONS.length * 100);
+      return { correct: correct, partial: partial, wrong: wrong, empty: empty, total: QUESTIONS.length, score: score, blockStat: blockStat };
     }
 
     function renderResult(res, opts) {
@@ -3013,18 +3030,20 @@
       $("score-max").textContent = 100;
       var mins = Math.floor((opts.elapsed || 0) / 60), secs = (opts.elapsed || 0) % 60;
       $("score-sub").textContent = (opts.dateLabel ? "Dikerjakan " + opts.dateLabel + " \u00b7 " : "") +
-        "Kamu menjawab benar " + res.correct + " dari " + res.total + " soal dalam waktu " +
+        "Kamu menjawab benar " + res.correct + " dari " + res.total + " soal" +
+        (res.partial ? " dan " + res.partial + " soal sebagian benar" : "") + " dalam waktu " +
         (mins > 0 ? mins + " menit " : "") + secs + " detik." +
         (res.score >= 80 ? " Kerja yang bagus \u2014 pertahankan!" : res.score >= 60 ? " Sudah cukup baik, tinjau lagi blok yang masih lemah di bawah." : " Jangan menyerah \u2014 pelajari pembahasannya dan coba lagi.");
 
       $("stat-correct").textContent = res.correct;
+      $("stat-partial").textContent = res.partial || 0;
       $("stat-wrong").textContent = res.wrong;
       $("stat-empty").textContent = res.empty;
 
       var bs = "";
       BLOCK_ORDER.forEach(function (b) {
         var st = res.blockStat[b];
-        var pts = st.total ? Math.round(st.correct / st.total * 100) : 0, max = 100;
+        var pts = st.total ? Math.round((st.points !== undefined ? st.points : st.correct) / st.total * 100) : 0, max = 100;
         bs += '<div class="block-score"><div class="row"><span class="name">' + BLOCKS[b] + '</span>' +
           '<span class="val">' + st.correct + '/' + st.total + ' benar · ' + pts + '/' + max + ' poin</span></div>' +
           '<div class="track"><div class="fill" style="width:' + (max ? pts / max * 100 : 0) + '%"></div></div></div>';
@@ -3033,13 +3052,13 @@
 
       var rv = "";
       QUESTIONS.forEach(function (q, i) {
-        var ok = isCorrect(i);
+        var f = scoreOf(i);
         var answered = isAnswered(i);
-        var badge = !answered ? '<span class="badge empty">Tidak dijawab</span>' : ok ? '<span class="badge ok">Benar</span>' : '<span class="badge bad">Salah</span>';
+        var badge = !answered ? '<span class="badge empty">Tidak dijawab</span>' : f === 1 ? '<span class="badge ok">Benar</span>' : f > 0 ? '<span class="badge part">Sebagian benar</span>' : '<span class="badge bad">Salah</span>';
         rv += '<article class="review-item"><div class="rhead"><strong>No. ' + (i + 1) + '</strong>' +
           '<span class="chip">' + BLOCKS[q.block] + '</span>' + badge + '</div>' +
           '<div class="qstem">' + q.stem + '</div>' +
-          '<p class="answer-line' + (answered && !ok ? " wrong" : "") + '"><span class="k">Jawabanmu:</span> ' + escapeHtml(answerText(i, "user")) + '</p>' +
+          '<p class="answer-line' + (answered && f === 0 ? " wrong" : "") + '"><span class="k">Jawabanmu:</span> ' + escapeHtml(answerText(i, "user")) + '</p>' +
           '<p class="answer-line right"><span class="k">Kunci jawaban:</span> ' + escapeHtml(answerText(i, "key")) + '</p>' +
           '<div class="explain"><span class="et">Pembahasan</span>' + q.explain + '</div></article>';
       });
@@ -3069,7 +3088,7 @@
         list.unshift({
           id: "h" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
           subject: SUBJECT, mode: SESSION_MODE, date: Date.now(), elapsed: elapsedUsed,
-          score: res.score, correct: res.correct, wrong: res.wrong, empty: res.empty, total: res.total,
+          score: res.score, correct: res.correct, partial: res.partial, wrong: res.wrong, empty: res.empty, total: res.total,
           questions: QUESTIONS, answers: answers
         });
         if (list.length > HISTORY_MAX) list.length = HISTORY_MAX;
@@ -3102,9 +3121,20 @@
       var html = "";
       shown.forEach(function (a) {
         var modeLabel = a.mode === "all" ? "Mode Bebas" : "Mode Simulasi";
+        /* Skor dihitung ulang dengan aturan nilai sebagian, supaya baris
+           riwayat selalu cocok dengan pembahasan saat dibuka. */
+        var dispScore = a.score;
+        if (Array.isArray(a.questions) && a.questions.length) {
+          var pts = 0;
+          a.questions.forEach(function (q, i) {
+            var ans = (a.answers || {})[i];
+            if (isAnsweredFor(q, ans)) pts += fractionFor(q, ans);
+          });
+          dispScore = Math.round(pts / a.questions.length * 100);
+        }
         html += '<div class="history-row" role="button" tabindex="0" data-history-id="' + a.id + '">' +
           '<span class="history-line"><b>' + modeLabel + '</b> \u00b7 ' + fmtHistoryDateShort(a.date) + '</span>' +
-          '<span class="history-score">' + a.score + '<small>/100</small></span>' +
+          '<span class="history-score">' + dispScore + '<small>/100</small></span>' +
           '<span class="history-chev" aria-hidden="true">\u203a</span></div>';
       });
       if (list.length > HISTORY_VISIBLE) {
