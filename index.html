@@ -358,8 +358,8 @@
         .nav-grid { gap: 6px; }
         .nav-btn { min-height: 48px; font-size: 15px; }
         /* Footer ujian: satu baris — Sebelumnya | Selesai | Berikutnya */
-        .exam-footer { display: flex; gap: 8px; }
-        .exam-footer .btn { flex: 1; min-width: 0; padding: 12px 6px; font-size: 14px; white-space: nowrap; }
+        .exam-footer { display: flex; gap: 6px; }
+        .exam-footer .btn { flex: 1; min-width: 0; padding: 12px 4px; font-size: 13px; white-space: nowrap; }
         .exam-footer .btn-finish { flex: 1; grid-column: auto; }
         .modal { padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
         .modal-stats { gap: 6px; }
@@ -1776,6 +1776,12 @@
 
         <div class="qcard" id="qcard"></div>
 
+        <div class="exam-footer">
+          <button class="btn btn-ghost" id="btn-prev" type="button">← Sebelumnya</button>
+          <button class="btn btn-danger btn-finish" id="btn-finish" type="button">Selesai</button>
+          <button class="btn btn-ghost" id="btn-next" type="button">Berikutnya →</button>
+        </div>
+
         <div class="nav-panel">
           <h3>Navigasi Soal</h3>
           <div class="nav-legend">
@@ -1784,12 +1790,6 @@
             <span class="lg"><span class="swatch"></span> Belum dijawab</span>
           </div>
           <div class="nav-grid" id="nav-grid"></div>
-        </div>
-
-        <div class="exam-footer">
-          <button class="btn btn-ghost" id="btn-prev" type="button">← Sebelumnya</button>
-          <button class="btn btn-danger btn-finish" id="btn-finish" type="button">Selesai</button>
-          <button class="btn btn-ghost" id="btn-next" type="button">Berikutnya →</button>
         </div>
       </section>
 
