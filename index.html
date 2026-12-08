@@ -104,6 +104,7 @@
       .btn-primary { background: var(--primary); color: #fff; width: 100%; font-size: 17px; }
       .btn-primary:hover { background: var(--primary-dark); }
       .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+      .btn-ghost.danger { border-color: var(--red); color: var(--red); }
       .btn-danger { background: var(--red); color: #fff; }
 
       /* ---------- Exam chrome ---------- */
@@ -1899,12 +1900,12 @@
         <p id="modal-resume-desc"></p>
         <div class="modal-stats">
           <div class="cell"><div class="n" id="mr-answered">0</div><div class="t">Terjawab</div></div>
-          <div class="cell"><div class="n" id="mr-total">0</div><div class="t">Soal</div></div>
+          <div class="cell"><div class="n" id="mr-unanswered">0</div><div class="t">Belum dijawab</div></div>
           <div class="cell"><div class="n" id="mr-time">-</div><div class="t" id="mr-time-label">Sisa waktu</div></div>
         </div>
         <div class="modal-btns">
           <button class="btn btn-primary" id="btn-resume" type="button">Ya, Lanjutkan</button>
-          <button class="btn btn-ghost" id="btn-discard-resume" type="button">Buang Sesi</button>
+          <button class="btn btn-ghost danger" id="btn-discard-resume" type="button">Buang Sesi</button>
         </div>
       </div>
     </div>
@@ -2901,9 +2902,9 @@
       $("modal-resume-title").textContent = "Lanjutkan ujian?";
       $("modal-resume-desc").textContent = OPEN_SUBJECTS[SUBJECT].name + " \u00b7 " +
         (timed ? "Mode Simulasi" : "Mode Bebas") + " \u00b7 " + QUESTIONS.length + " soal" +
-        " \u00b7 soal ke-" + (current + 1) + " dari " + QUESTIONS.length + ".";
+        " \u00b7 No. " + (current + 1) + " dari " + QUESTIONS.length + ".";
       $("mr-answered").textContent = answeredCount();
-      $("mr-total").textContent = QUESTIONS.length;
+      $("mr-unanswered").textContent = QUESTIONS.length - answeredCount();
       $("mr-time").textContent = timed ? fmtCountdown(Math.max(0, TOTAL_TIME - elapsed) * 1000) : fmtCountdown(elapsed * 1000);
       $("mr-time-label").textContent = timed ? "Sisa waktu" : "Berjalan";
       $("modal-resume-overlay").classList.remove("hidden");
