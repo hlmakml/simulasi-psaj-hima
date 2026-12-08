@@ -357,10 +357,10 @@
         .flag-btn { min-height: 48px; width: 100%; justify-content: center; }
         .nav-grid { gap: 6px; }
         .nav-btn { min-height: 48px; font-size: 15px; }
-        /* Footer ujian: Sebelumnya/Berikutnya berdampingan, Selesai full-width di bawah */
-        .exam-footer { display: grid; grid-template-columns: 1fr 1fr; }
-        .exam-footer .btn-finish { grid-column: 1 / -1; }
-        .exam-footer .btn { padding: 12px 8px; font-size: 15px; }
+        /* Footer ujian: satu baris — Sebelumnya | Selesai | Berikutnya */
+        .exam-footer { display: flex; gap: 8px; }
+        .exam-footer .btn { flex: 1; min-width: 0; padding: 12px 6px; font-size: 14px; white-space: nowrap; }
+        .exam-footer .btn-finish { flex: 1; grid-column: auto; }
         .modal { padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
         .modal-stats { gap: 6px; }
         /* Hasil: skor tidak meluber di layar 320px */
@@ -1788,8 +1788,8 @@
 
         <div class="exam-footer">
           <button class="btn btn-ghost" id="btn-prev" type="button">← Sebelumnya</button>
-          <button class="btn btn-ghost" id="btn-next" type="button">Berikutnya →</button>
           <button class="btn btn-danger btn-finish" id="btn-finish" type="button">Selesai</button>
+          <button class="btn btn-ghost" id="btn-next" type="button">Berikutnya →</button>
         </div>
       </section>
 
