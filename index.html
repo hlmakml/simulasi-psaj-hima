@@ -2950,7 +2950,7 @@
       if (!w || w.classList.contains("hidden")) return;
       w.classList.remove("idle");
       clearTimeout(fastIdleTimer);
-      fastIdleTimer = setTimeout(function () { w.classList.add("idle"); }, 1200);
+      fastIdleTimer = setTimeout(function () { if (!fastDragging) w.classList.add("idle"); }, 1200);
     }
     function fastMaxScroll() {
       return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
