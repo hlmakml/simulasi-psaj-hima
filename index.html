@@ -3202,6 +3202,7 @@
       var q = QUESTIONS[current];
       var freeMode = SESSION_MODE === "all";
       var answeredNow = isAnswered(current);
+      var fullyAnsweredNow = isFullyAnswered(current);
       var isRevealed = freeMode && answeredNow && !!revealed[current];
       var isLocked = freeMode && answeredNow && !!locked[current]; /* pernah lihat pembahasan -> jawaban terkunci */
       var html = "";
@@ -3274,7 +3275,7 @@
       html += '<div class="qactions"><button type="button" class="flag-btn' + (flagged[current] ? " active" : "") + '" id="btn-flag">' +
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="' + (flagged[current] ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h13l-2.5 4L17 12H4"/></svg>' +
         (flagged[current] ? "Ditandai ragu-ragu" : "Tandai ragu-ragu") + '</button>' +
-        (freeMode ? '<button type="button" class="flag-btn reveal-btn' + (isRevealed ? " active" : "") + '" id="btn-reveal"' + (answeredNow ? "" : " disabled") + '>' +
+        (freeMode ? '<button type="button" class="flag-btn reveal-btn' + (isRevealed ? " active" : "") + '" id="btn-reveal"' + (fullyAnsweredNow ? "" : " disabled") + '>' +
         (isRevealed
           ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
           : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>') +
@@ -3327,7 +3328,7 @@
       });
       var rb = $("btn-reveal");
       if (rb) rb.addEventListener("click", function () {
-        if (!isAnswered(current)) return;
+        if (!isFullyAnswered(current)) return;
         if (revealed[current]) delete revealed[current]; else { revealed[current] = true; locked[current] = true; }
         renderQuestion();
         updateChrome();
@@ -3594,6 +3595,20 @@
       if (q.type === "bs") return a.length === q.options.length && a.every(function (v) { return v === true || v === false; });
       if (q.type === "isian") return String(a).trim() !== "";
       return true;
+    }
+    /* Pembahasan baru boleh dibuka bila soal sudah dijawab LENGKAP:
+       PG 1 pilihan, MCMA tepat 3 pilihan, BS semua pernyataan dinilai,
+       Isian terisi. isAnsweredFor sengaja tetap dipakai untuk hitungan
+       terjawab dan skor, supaya jawaban MCMA sebagian tetap dapat poin. */
+    function isFullyAnsweredFor(q, a) {
+      if (a === undefined || a === null) return false;
+      if (q.type === "mcma") return a.length === 3;
+      if (q.type === "bs") return a.length === q.options.length && a.every(function (v) { return v === true || v === false; });
+      if (q.type === "isian") return String(a).trim() !== "";
+      return true;
+    }
+    function isFullyAnswered(q) {
+      return isFullyAnsweredFor(QUESTIONS[q], answers[q]);
     }
     function scoreOf(idx) {
       if (!isAnswered(idx)) return 0;
