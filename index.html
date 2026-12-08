@@ -422,6 +422,13 @@
         .nav-grid { gap: 5px; }
         .timer-chip { font-size: 14px; }
         .score-big { font-size: 56px; }
+        /* Statistik hasil: 2 kolom x 2 baris supaya label "Sebagian benar" dan
+           "Tidak dijawab" tidak terpotong jadi dua baris di layar sempit */
+        .result-stats { grid-template-columns: repeat(2, 1fr); }
+        /* Footer ujian: tombol Selesai selebar isinya dan font 12px supaya
+           "Sebelumnya" muat satu baris sampai lebar 289px */
+        .exam-footer .btn { font-size: 12px; }
+        .exam-footer .btn-finish { flex: 0 0 auto; padding-left: 10px; padding-right: 10px; }
       }
 
       /* ---------- Hub Simulasi PSAJ (token tema yang sama) ---------- */
@@ -586,7 +593,7 @@
         </div>
         <div class="info-grid">
           <div class="info-cell"><div class="num">32</div><div class="lbl">Soal latihan di bank</div></div>
-          <div class="info-cell"><div class="num">32</div><div class="lbl">Soal per simulasi acak</div></div>
+          <div class="info-cell"><div class="num">32</div><div class="lbl">Soal per ujian</div></div>
           <div class="info-cell"><div class="num">60</div><div class="lbl">Menit simulasi</div></div>
           <div class="info-cell"><div class="num">4</div><div class="lbl">Bab pembahasan materi</div></div>
         </div>
@@ -620,7 +627,7 @@
           <article class="feature-card indigo">
             <p class="feature-tag">2 &middot; Uji dirimu</p>
             <h3>Latihan Soal &mdash; Simulasi Ujian</h3>
-            <p>Kerjakan seperti ujian sungguhan: ada batas waktu dan jawaban tidak bisa diubah setelah selesai.</p>
+            <p>Kerjakan seperti ujian sungguhan: ada batas waktu di Mode Simulasi dan jawaban tidak bisa diubah setelah selesai.</p>
             <ul class="feature-list">
               <li><strong>Bank 32 soal</strong> &mdash; 20 PG, 6 MCMA (pilih 3), 6 BS</li>
               <li><strong>Mode Simulasi:</strong> 32 soal, timer 60 menit (sesuai ujian) &middot; <strong>Mode Bebas:</strong> 32 soal, tanpa batas waktu</li>
@@ -644,7 +651,7 @@
         </div>
         <div class="info-grid">
           <div class="info-cell"><div class="num">30</div><div class="lbl">Soal latihan di bank</div></div>
-          <div class="info-cell"><div class="num">30</div><div class="lbl">Soal per simulasi acak</div></div>
+          <div class="info-cell"><div class="num">30</div><div class="lbl">Soal per ujian</div></div>
           <div class="info-cell"><div class="num">75</div><div class="lbl">Menit simulasi</div></div>
           <div class="info-cell"><div class="num">4</div><div class="lbl">Bab pembahasan materi</div></div>
         </div>
@@ -675,7 +682,7 @@
           <article class="feature-card indigo">
             <p class="feature-tag">2 &middot; Uji dirimu</p>
             <h3>Latihan Soal &mdash; Simulasi Ujian</h3>
-            <p>Kerjakan seperti ujian sungguhan: ada batas waktu dan jawaban tidak bisa diubah setelah selesai.</p>
+            <p>Kerjakan seperti ujian sungguhan: ada batas waktu di Mode Simulasi dan jawaban tidak bisa diubah setelah selesai.</p>
             <ul class="feature-list">
               <li><strong>Bank 30 soal</strong> &mdash; 22 PG, 7 MCMA (pilih 3), 1 BS</li>
               <li><strong>Mode Simulasi:</strong> 30 soal, timer 75 menit (sesuai ujian) &middot; <strong>Mode Bebas:</strong> 30 soal, tanpa batas waktu</li>
@@ -1023,7 +1030,7 @@
         </div>
         <div class="info-grid">
           <div class="info-cell"><div class="num">30</div><div class="lbl">Soal latihan di bank</div></div>
-          <div class="info-cell"><div class="num">30</div><div class="lbl">Soal per simulasi acak</div></div>
+          <div class="info-cell"><div class="num">30</div><div class="lbl">Soal per ujian</div></div>
           <div class="info-cell"><div class="num">75</div><div class="lbl">Menit simulasi</div></div>
           <div class="info-cell"><div class="num">4</div><div class="lbl">Bab pembahasan materi</div></div>
         </div>
@@ -1057,7 +1064,7 @@
           <article class="feature-card indigo">
             <p class="feature-tag">2 &middot; Uji dirimu</p>
             <h3>Latihan Soal &mdash; Simulasi Ujian</h3>
-            <p>Kerjakan seperti ujian sungguhan: ada batas waktu dan jawaban tidak bisa diubah setelah selesai.</p>
+            <p>Kerjakan seperti ujian sungguhan: ada batas waktu di Mode Simulasi dan jawaban tidak bisa diubah setelah selesai.</p>
             <ul class="feature-list">
               <li><strong>Bank 30 soal</strong> &mdash; 1 soal untuk tiap baris kisi-kisi</li>
               <li><strong>Mode Simulasi:</strong> 30 soal, timer 75 menit (sesuai ujian) &middot; <strong>Mode Bebas:</strong> 30 soal, tanpa batas waktu</li>
@@ -3043,7 +3050,7 @@
         var st = res.blockStat[b];
         var pts = st.total ? Math.round((st.points !== undefined ? st.points : st.correct) / st.total * 100) : 0, max = 100;
         bs += '<div class="block-score"><div class="row"><span class="name">' + BLOCKS[b] + '</span>' +
-          '<span class="val">' + st.correct + '/' + st.total + ' benar · ' + pts + '/' + max + ' poin</span></div>' +
+          '<span class="val">' + st.correct + '/' + st.total + ' benar' + (st.partial ? ' + ' + st.partial + ' sebagian' : '') + ' · ' + pts + '/' + max + ' poin</span></div>' +
           '<div class="track"><div class="fill" style="width:' + (max ? pts / max * 100 : 0) + '%"></div></div></div>';
       });
       $("block-scores").innerHTML = bs;
