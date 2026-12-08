@@ -193,6 +193,15 @@
         border-radius: 0px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-soft); font-weight: 700; font-size: 14.5px;
       }
       .flag-btn.active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+      .reveal-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .reveal-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+      .reveal-hint { font-size: 13px; color: var(--ink-faint); margin: 8px 0 0; }
+      .reveal-box { border-top: 2px solid var(--ink); margin-top: 16px; padding-top: 14px; }
+      .reveal-box .reveal-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 15px; }
+      .option.opt-right { border-color: var(--green); background: var(--green-soft); }
+      .option.opt-wrong { border-color: var(--red); background: var(--red-soft); }
+      .bs-btn.bs-right { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+      .bs-btn.bs-wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
 
       .nav-panel { background: var(--surface); border: none; border-top: 1px solid var(--line); border-radius: 0; padding: 16px 0; margin-top: 14px; }
       .nav-panel h3 { font-family: "Space Grotesk", sans-serif; margin: 0 0 4px; font-size: 15px; font-weight: 700; }
@@ -2428,6 +2437,7 @@
     var current = 0;
     var answers = {};   /* pg: index, mcma: array index, bs: array bool, isian: string */
     var flagged = {};   /* nomor soal (index) -> true */
+    var revealed = {};  /* nomor soal (index) -> pembahasan dibuka (Mode Bebas saja) */
     var FONT_SIZES = ["small", "medium", "large"];
     var FONT_SIZE_MARKS = { small: "Aa-", medium: "Aa", large: "Aa+" };
     var fontSize = "medium";
@@ -2528,6 +2538,7 @@
       current = 0;
       answers = {};
       flagged = {};
+      revealed = {};
       remaining = TOTAL_TIME;
       examRunning = true;
       startStamp = Date.now();
@@ -2565,6 +2576,9 @@
 
     function renderQuestion() {
       var q = QUESTIONS[current];
+      var freeMode = SESSION_MODE === "all";
+      var answeredNow = isAnswered(current);
+      var isRevealed = freeMode && answeredNow && !!revealed[current];
       var html = "";
       html += '<div class="qmeta"><span class="qnum">Soal ' + (current + 1) + '</span>' +
         '<span class="chip type">' + (q.type === "pg" ? "Pilihan Ganda" : q.type === "mcma" ? "Pilihan Ganda Kompleks" : q.type === "bs" ? "Benar-Salah" : "Isian Singkat") + '</span>' +
@@ -2576,7 +2590,9 @@
         html += '<div class="options" role="radiogroup" aria-label="Pilihan jawaban">';
         for (var i = 0; i < q.options.length; i++) {
           var sel = answers[current] === i;
-          html += '<label class="option' + (sel ? " selected" : "") + '">' +
+          var mark = "";
+          if (isRevealed) mark = i === q.answer ? " opt-right" : (sel ? " opt-wrong" : "");
+          html += '<label class="option' + (sel ? " selected" : "") + mark + '">' +
             '<input type="radio" name="qopt" value="' + i + '"' + (sel ? " checked" : "") + '>' +
             '<span class="opt-letter">' + LETTERS[i] + '.</span>' +
             '<span class="opt-text">' + q.options[i] + '</span></label>';
@@ -2588,7 +2604,9 @@
         html += '<div class="options">';
         for (var j = 0; j < q.options.length; j++) {
           var on = chosen.indexOf(j) !== -1;
-          html += '<label class="option' + (on ? " selected" : "") + '">' +
+          var mark = "";
+          if (isRevealed) mark = q.answer.indexOf(j) !== -1 ? " opt-right" : (on ? " opt-wrong" : "");
+          html += '<label class="option' + (on ? " selected" : "") + mark + '">' +
             '<input type="checkbox" name="qopt" value="' + j + '"' + (on ? " checked" : "") + '>' +
             '<span class="opt-letter">' + LETTERS[j] + '.</span>' +
             '<span class="opt-text">' + q.options[j] + '</span></label>';
@@ -2599,10 +2617,15 @@
         while (bsAns.length < q.options.length) bsAns.push(null);
         html += '<p class="mcma-note">Nilai setiap pernyataan: pilih Benar atau Salah. Soal benar bila semua penilaianmu tepat.</p>';
         for (var s = 0; s < q.options.length; s++) {
+          var markB = "", markS = "";
+          if (isRevealed) {
+            if (q.answer[s] === true) { markB = " bs-right"; if (bsAns[s] === false) markS = " bs-wrong"; }
+            else { markS = " bs-right"; if (bsAns[s] === true) markB = " bs-wrong"; }
+          }
           html += '<div class="bs-row"><div class="bs-stmt">' + (s + 1) + '. ' + q.options[s] + '</div>' +
             '<div class="bs-btns">' +
-            '<button type="button" class="bs-btn' + (bsAns[s] === true ? " on-benar" : "") + '" data-bs="' + s + '" data-val="true">Benar</button>' +
-            '<button type="button" class="bs-btn' + (bsAns[s] === false ? " on-salah" : "") + '" data-bs="' + s + '" data-val="false">Salah</button>' +
+            '<button type="button" class="bs-btn' + (bsAns[s] === true ? " on-benar" : "") + markB + '" data-bs="' + s + '" data-val="true">Benar</button>' +
+            '<button type="button" class="bs-btn' + (bsAns[s] === false ? " on-salah" : "") + markS + '" data-bs="' + s + '" data-val="false">Salah</button>' +
             '</div></div>';
         }
       } else {
@@ -2612,7 +2635,20 @@
 
       html += '<div class="qactions"><button type="button" class="flag-btn' + (flagged[current] ? " active" : "") + '" id="btn-flag">' +
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="' + (flagged[current] ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h13l-2.5 4L17 12H4"/></svg>' +
-        (flagged[current] ? "Ditandai ragu-ragu" : "Tandai ragu-ragu") + '</button></div>';
+        (flagged[current] ? "Ditandai ragu-ragu" : "Tandai ragu-ragu") + '</button>' +
+        (freeMode ? '<button type="button" class="flag-btn reveal-btn' + (isRevealed ? " active" : "") + '" id="btn-reveal"' + (answeredNow ? "" : " disabled") + '>' +
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>' +
+        (isRevealed ? "Sembunyikan Pembahasan" : "Lihat Pembahasan") + '</button>' : "") +
+        '</div>';
+      if (freeMode && !answeredNow) html += '<p class="reveal-hint">Jawab soal ini dulu, lalu ketuk Lihat Pembahasan untuk melihat jawaban dan penjelasannya.</p>';
+      if (isRevealed) {
+        var okNow = isCorrect(current);
+        html += '<div class="reveal-box"><div class="reveal-head"><strong>Jawabanmu</strong>' +
+          (okNow ? '<span class="badge ok">Benar</span>' : '<span class="badge bad">Salah</span>') + '</div>' +
+          '<p class="answer-line' + (okNow ? "" : " wrong") + '"><span class="k">Jawabanmu:</span> ' + escapeHtml(answerText(current, "user")) + '</p>' +
+          '<p class="answer-line right"><span class="k">Kunci jawaban:</span> ' + escapeHtml(answerText(current, "key")) + '</p>' +
+          '<div class="explain"><span class="et">Pembahasan</span>' + q.explain + '</div></div>';
+      }
 
       $("qcard").innerHTML = html;
       $("qcard").classList.remove("fs-small", "fs-medium", "fs-large");
@@ -2628,6 +2664,7 @@
           var arr = (answers[current] || []).slice();
           while (arr.length < QUESTIONS[current].options.length) arr.push(null);
           arr[parseInt(this.getAttribute("data-bs"), 10)] = this.getAttribute("data-val") === "true";
+          if (revealed[current]) delete revealed[current];
           answers[current] = arr;
           renderQuestion();
           updateChrome();
@@ -2637,12 +2674,20 @@
       if (isian) {
         isian.addEventListener("input", function () {
           answers[current] = this.value;
+          if (revealed[current]) { delete revealed[current]; var rb2 = document.querySelector(".reveal-box"); if (rb2) rb2.remove(); }
           updateChrome();
         });
       }
       $("btn-flag").addEventListener("click", function () {
         flagged[current] = !flagged[current];
         if (!flagged[current]) delete flagged[current];
+        renderQuestion();
+        updateChrome();
+      });
+      var rb = $("btn-reveal");
+      if (rb) rb.addEventListener("click", function () {
+        if (!isAnswered(current)) return;
+        if (revealed[current]) delete revealed[current]; else revealed[current] = true;
         renderQuestion();
         updateChrome();
       });
@@ -2669,6 +2714,7 @@
       var q = QUESTIONS[current];
       var v = parseInt(e.target.value, 10);
       if (q.type === "pg") {
+        if (revealed[current]) delete revealed[current];
         answers[current] = v;
       } else if (q.type === "mcma") {
         var arr = answers[current] ? answers[current].slice() : [];
@@ -2683,6 +2729,7 @@
         } else {
           arr = arr.filter(function (x) { return x !== v; });
         }
+        if (revealed[current]) delete revealed[current];
         arr.sort();
         answers[current] = arr;
       }
@@ -2796,7 +2843,7 @@
       try {
         localStorage.setItem(SESSION_KEY, JSON.stringify({
           v: 1, subject: SUBJECT, mode: SESSION_MODE, questions: QUESTIONS,
-          current: current, answers: answers, flagged: flagged,
+          current: current, answers: answers, flagged: flagged, revealed: revealed,
           startStamp: startStamp, totalTime: TOTAL_TIME
         }));
       } catch (e) {}
@@ -2812,6 +2859,7 @@
       current = s.current || 0;
       answers = s.answers || {};
       flagged = s.flagged || {};
+      revealed = s.revealed || {};
       startStamp = s.startStamp;
       remaining = TOTAL_TIME === null ? null : Math.max(0, TOTAL_TIME - Math.floor((Date.now() - startStamp) / 1000));
     }
@@ -3159,6 +3207,7 @@
       QUESTIONS = a.questions;
       answers = a.answers || {};
       flagged = {};
+      revealed = {};
       current = 0;
       elapsedUsed = a.elapsed || 0;
       var res = computeResult();
