@@ -50,7 +50,7 @@
       }
       button, input { font: inherit; }
       button { cursor: pointer; }
-      .wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 76px; }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; }
       .hidden { display: none !important; }
 
       /* ---------- Start screen ---------- */
@@ -373,7 +373,7 @@
 
       /* ---------- Mobile (<=560px): layar kecil jadi prioritas ---------- */
       @media (max-width: 560px) {
-        .wrap { padding: 16px 14px calc(76px + env(safe-area-inset-bottom)); }
+        .wrap { padding: 16px 14px calc(32px + env(safe-area-inset-bottom)); }
         .start-hero { padding: 8px 0 4px; }
         .start-hero h1 { font-size: clamp(28px, 9vw, 34px); }
         .start-hero p.lead { font-size: 15.5px; }
@@ -532,9 +532,10 @@
       html[data-theme="dark"] svg [fill="#0D9488"] { fill: #2DD4BF; }
       html[data-theme="dark"] svg [fill="#0F5C56"] { fill: #5EEAD4; }
       html[data-theme="dark"] svg [stroke="#CBD5E1"] { stroke: #334155; }
-      /* Tombol tema: melayang kanan-bawah, terlihat di semua layar. */
+      /* Tombol tema: diam di kanan atas beranda saja. */
+      .hub-topbar { display: flex; justify-content: flex-end; }
       .theme-btn {
-        position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 45;
+        position: relative;
         width: 46px; height: 46px; padding: 0; border: 1.5px solid var(--line); border-radius: 0;
         background: var(--surface); color: var(--ink);
         display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none;
@@ -563,15 +564,17 @@
     </script>
   </head>
   <body>
-    <button class="theme-btn" id="btn-theme" type="button" aria-label="Beralih ke tema gelap" title="Beralih ke tema gelap">
-      <span class="theme-icon theme-icon-sun" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></span>
-      <span class="theme-icon theme-icon-moon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
-    </button>
     <div class="wrap">
 
 
       <!-- ================= HUB ================= -->
       <section id="screen-hub">
+        <div class="hub-topbar">
+          <button class="theme-btn" id="btn-theme" type="button" aria-label="Beralih ke tema gelap" title="Beralih ke tema gelap">
+            <span class="theme-icon theme-icon-sun" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></span>
+            <span class="theme-icon theme-icon-moon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          </button>
+        </div>
         <div class="start-hero">
           <p class="subject">PSAJ 2026/2027 &middot; SMK Negeri 2 Pekalongan</p>
           <h1>Simulasi PSAJ</h1>
