@@ -52,9 +52,9 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 
 ## Bahasa Inggris (buka Rabu, 9 Desember 2026 pukul 06.00 WIB)
 
-- **Sementara — bukan kisi-kisi resmi.** Disusun dari daftar 11 materi yang diujikan (passive voice, adjective clause, direct/indirect speech, cause & effect + contrary clauses, conditional, application letter, job vacancy & job interview, opinion, offering, analytical exposition, degrees of comparison); akan disesuaikan begitu kisi-kisi resmi keluar. Catatan yang sama tampil di halaman mapel dan di halaman Pembahasan Materi.
-- 30 soal di bank: 22 pilihan ganda (5 opsi A–E), 5 pilihan ganda kompleks / MCMA (pilih 3 jawaban benar), 3 Benar-Salah (nilai 3 pernyataan); nilai sebagian berlaku untuk MCMA dan Benar-Salah
-- Dua mode latihan: Simulasi (30 soal, timer 75 menit sesuai durasi ujian) dan Latihan Semua Soal (30 soal, tanpa batas waktu); skor maksimal 100 (skor persen) di kedua mode; porsi tetap per blok: Tata Bahasa 20, Teks dan Fungsi Bahasa 10
+- **Sementara — bukan kisi-kisi resmi.** Disusun dari daftar 11 materi yang diujikan (passive voice, adjective clause, direct/indirect speech, cause & effect + contrary clauses, conditional, application letter, job vacancy & job interview, opinion, offering, analytical exposition, degrees of comparison); akan disesuaikan begitu kisi-kisi resmi keluar. Catatan yang sama tampil di halaman mapel dan di halaman Pembahasan Materi. Jumlah soal tiap materi pada ujian sesungguhnya tidak diumumkan — bank latihan sengaja dibuat lebih banyak (60 soal) supaya semua bentuk soal dan semua materi terlatih.
+- 60 soal di bank: 41 pilihan ganda (5 opsi A–E), 10 pilihan ganda kompleks / MCMA (pilih 3 jawaban benar), 9 Benar-Salah (nilai 3 pernyataan); nilai sebagian berlaku untuk MCMA dan Benar-Salah
+- Dua mode latihan: Simulasi (60 soal, timer 75 menit sesuai durasi ujian) dan Latihan Semua Soal (60 soal, tanpa batas waktu); skor maksimal 100 (skor persen) di kedua mode; porsi tetap per blok: Tata Bahasa 40, Teks dan Fungsi Bahasa 20
 - Timer, navigasi nomor soal, tanda ragu-ragu
 - Skor total (maks 100), skor per blok, dan pembahasan tiap soal
 - Pembahasan Materi: panduan poin penting lengkap (Bab 1 Passive Voice, Bab 2 Adjective Clause & Reported Speech, Bab 3 Cause & Effect, Contrary Clauses, Conditional & Degrees, Bab 4 Surat, Lowongan, Opini, Offering & Eksposisi) plus tautan belajar (video YouTube dan artikel) di setiap bab
