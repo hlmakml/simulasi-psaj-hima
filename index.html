@@ -50,7 +50,7 @@
       }
       button, input { font: inherit; }
       button { cursor: pointer; }
-      .wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 76px; }
       .hidden { display: none !important; }
 
       /* ---------- Start screen ---------- */
@@ -373,7 +373,7 @@
 
       /* ---------- Mobile (<=560px): layar kecil jadi prioritas ---------- */
       @media (max-width: 560px) {
-        .wrap { padding: 16px 14px calc(32px + env(safe-area-inset-bottom)); }
+        .wrap { padding: 16px 14px calc(76px + env(safe-area-inset-bottom)); }
         .start-hero { padding: 8px 0 4px; }
         .start-hero h1 { font-size: clamp(28px, 9vw, 34px); }
         .start-hero p.lead { font-size: 15.5px; }
@@ -527,6 +527,10 @@
       html[data-theme="dark"] svg [fill="#1E293B"] { fill: #E2E8F0; }
       html[data-theme="dark"] svg [fill="#334155"] { fill: #94A3B8; }
       html[data-theme="dark"] svg [fill="#475569"] { fill: #94A3B8; }
+      html[data-theme="dark"] svg [fill="#4338CA"] { fill: #818CF8; }
+      html[data-theme="dark"] svg [fill="#3730A3"] { fill: #A5B4FC; }
+      html[data-theme="dark"] svg [fill="#0D9488"] { fill: #2DD4BF; }
+      html[data-theme="dark"] svg [fill="#0F5C56"] { fill: #5EEAD4; }
       html[data-theme="dark"] svg [stroke="#CBD5E1"] { stroke: #334155; }
       /* Tombol tema: melayang kanan-bawah, terlihat di semua layar. */
       .theme-btn {
@@ -2455,7 +2459,7 @@
     <div class="full-col">
       <figure>
         <div class="fig-title">NKRI dan Bhinneka Tunggal Ika menguasai 60% soal PSAJ Pendidikan Pancasila</div>
-        <svg viewBox="0 0 720 265" width="100%" role="img" aria-label="Proporsi soal per bab PSAJ Pendidikan Pancasila Kelas XII">
+        <svg viewBox="0 0 760 265" width="100%" role="img" aria-label="Proporsi soal per bab PSAJ Pendidikan Pancasila Kelas XII">
           <line x1="250" y1="12" x2="250" y2="215" stroke="#CBD5E1" stroke-width="1"/>
           <line x1="350" y1="12" x2="350" y2="215" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 4"/>
           <line x1="450" y1="12" x2="450" y2="215" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 4"/>
@@ -2808,7 +2812,7 @@
     <div class="full-col">
       <figure>
         <div class="fig-title">Keempat elemen sama besar: masing-masing 8 soal PSAJ Bahasa Jawa</div>
-        <svg viewBox="0 0 720 265" width="100%" role="img" aria-label="Proporsi soal per elemen PSAJ Bahasa Jawa Kelas XII">
+        <svg viewBox="0 0 760 265" width="100%" role="img" aria-label="Proporsi soal per elemen PSAJ Bahasa Jawa Kelas XII">
           <line x1="250" y1="12" x2="250" y2="215" stroke="#CBD5E1" stroke-width="1"/>
           <line x1="350" y1="12" x2="350" y2="215" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 4"/>
           <line x1="450" y1="12" x2="450" y2="215" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 4"/>
@@ -5834,7 +5838,7 @@
     $("btn-materi-card").addEventListener("click", function () { showScreen("materi"); });
     $("btn-all-card").addEventListener("click", function () { openStartConfirm("pp", "all"); });
     $("btn-start-card").addEventListener("click", function () { openStartConfirm("pp", "exam"); });
-    $("btn-materi-2").addEventListener("click", function () { showScreen(SUBJECT === "jawa" ? "materi-jawa" : SUBJECT === "indo" ? "materi-indo" : "materi"); });
+    $("btn-materi-2").addEventListener("click", function () { showScreen(SUBJECT === "jawa" ? "materi-jawa" : SUBJECT === "indo" ? "materi-indo" : SUBJECT === "inggris" ? "materi-inggris" : SUBJECT === "pai" ? "materi-pai" : SUBJECT === "mtk" ? "materi-mtk" : "materi"); });
     $("btn-materi-back").addEventListener("click", function () { showScreen("start"); });
     $("btn-materi-back-2").addEventListener("click", function () { showScreen("start"); });
     $("btn-materi-start").addEventListener("click", function () { openStartConfirm("pp", "exam"); });

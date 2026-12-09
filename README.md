@@ -82,6 +82,13 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 Putih bersih, indigo (#4338CA) + teal (#0D9488), font Space Grotesk / Inter /
 JetBrains Mono, sudut tajam, mobile-first.
 
+Tema terang/gelap: tombol ikon di kanan-bawah layar (matahari = tema terang,
+bulan sabit = tema gelap), terlihat di semua layar. Peralihan warna 0,35 detik
+yang halus (termasuk putar/pudar ikon); pilihan tersimpan di `psaj-theme`
+(localStorage) dan diterapkan sebelum layar pertama digambar. Tema gelap
+memakai navy (#0F172A) dengan teks terang; grafik SVG panduan dan chip paket
+ikut disesuaikan. Gerakan dimatikan bila `prefers-reduced-motion` aktif.
+
 ## Menjalankan lokal
 
 Buka `index.html` di browser, atau jalankan server statis apa pun dari folder ini.
