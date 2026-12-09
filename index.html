@@ -494,9 +494,75 @@
       .bs-btn.bs-right::after { content: " \2713"; }
       .bs-btn.bs-wrong::after { content: " \2717"; }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+      /* ---------- Tema terang / gelap ---------- */
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0F172A;
+        --surface: #1E293B;
+        --surface-2: #2B3A52;
+        --ink: #F1F5F9;
+        --ink-soft: #CBD5E1;
+        --ink-faint: #94A3B8;
+        --line: #334155;
+        --primary: #6366F1;
+        --primary-dark: #A5B4FC;
+        --primary-soft: #1E1B4B;
+        --teal: #2DD4BF;
+        --teal-dark: #5EEAD4;
+        --teal-soft: #134E4A;
+        --amber: #FBBF24;
+        --amber-soft: #451A03;
+        --red: #F87171;
+        --red-soft: #450A0A;
+        --green: #34D399;
+        --green-soft: #064E3B;
+      }
+      /* Warna keras di luar token: chip paket, hover nav materi, pita gelap panduan. */
+      html[data-theme="dark"] .chip.paket { background: #134E4A; color: #5EEAD4; }
+      html[data-theme="dark"] .materi-nav a:hover { background: #312E81; }
+      html[data-theme="dark"] .materi-guide .band-dark { background: #020617; }
+      /* Grafik SVG panduan: teks gelap & garis terang dibalik supaya terbaca di tema gelap. */
+      html[data-theme="dark"] svg [fill="#0F172A"] { fill: #F1F5F9; }
+      html[data-theme="dark"] svg [fill="#1E293B"] { fill: #E2E8F0; }
+      html[data-theme="dark"] svg [fill="#334155"] { fill: #94A3B8; }
+      html[data-theme="dark"] svg [fill="#475569"] { fill: #94A3B8; }
+      html[data-theme="dark"] svg [stroke="#CBD5E1"] { stroke: #334155; }
+      /* Tombol tema: melayang kanan-bawah, terlihat di semua layar. */
+      .theme-btn {
+        position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 45;
+        width: 46px; height: 46px; padding: 0; border: 1.5px solid var(--line); border-radius: 0;
+        background: var(--surface); color: var(--ink);
+        display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none;
+        transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.18s ease;
+      }
+      .theme-btn:hover { border-color: var(--primary); }
+      .theme-btn:active { transform: scale(0.94); }
+      .theme-btn .theme-icon {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      .theme-icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+      .theme-icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
+      html[data-theme="dark"] .theme-icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+      html[data-theme="dark"] .theme-icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+      /* Peralihan tema yang halus: selama 400 ms setelah tombol ditekan,
+         warna latar, garis, dan teks di seluruh halaman bertransisi.
+         Tombol tema dikecualikan — ia beranimasi lewat transisinya sendiri. */
+      html.theme-fade *:not(.theme-btn):not(.theme-btn *) { transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease !important; }
+      @media (prefers-reduced-motion: reduce) { html.theme-fade * { transition: none !important; } }
     </style>
+    <script>
+      /* Terapkan tema tersimpan sebelum layar pertama digambar, supaya tidak
+         berkedip dari terang ke gelap. Tanpa simpanan: tema terang. */
+      try { var _t = localStorage.getItem("psaj-theme"); if (_t === "dark" || _t === "light") document.documentElement.setAttribute("data-theme", _t); } catch (e) {}
+    </script>
   </head>
   <body>
+    <button class="theme-btn" id="btn-theme" type="button" aria-label="Beralih ke tema gelap" title="Beralih ke tema gelap">
+      <span class="theme-icon theme-icon-sun" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></span>
+      <span class="theme-icon theme-icon-moon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+    </button>
     <div class="wrap">
 
 
@@ -4822,6 +4888,32 @@
     var FONT_SIZE_MARKS = { small: "Aa-", medium: "Aa", large: "Aa+" };
     var fontSize = "medium";
     try { var savedFs = localStorage.getItem("psaj-font-size"); if (FONT_SIZES.indexOf(savedFs) !== -1) fontSize = savedFs; } catch (e) {}
+
+    /* ================= Tema terang / gelap ================= */
+    var THEME_KEY = "psaj-theme";
+    var theme = "light";
+    try { var savedTheme = localStorage.getItem(THEME_KEY); if (savedTheme === "dark" || savedTheme === "light") theme = savedTheme; } catch (e) {}
+    function applyTheme(t, animate) {
+      theme = t;
+      document.documentElement.setAttribute("data-theme", t);
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", t === "dark" ? "dark" : "light");
+      var tb = $("btn-theme");
+      if (tb) {
+        var label = t === "light" ? "Beralih ke tema gelap" : "Beralih ke tema terang";
+        tb.setAttribute("aria-label", label);
+        tb.setAttribute("title", label);
+      }
+      try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+      if (animate) {
+        var reduceMotion = false;
+        try { reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+        if (!reduceMotion) {
+          document.documentElement.classList.add("theme-fade");
+          setTimeout(function () { document.documentElement.classList.remove("theme-fade"); }, 400);
+        }
+      }
+    }
     var remaining = TOTAL_TIME;
     var timerId = null;
     var examRunning = false;
@@ -5893,6 +5985,8 @@
       if (e.target === this) hideModal(this);
     });
     renderAllHistories();
+    applyTheme(theme, false);
+    $("btn-theme").addEventListener("click", function () { applyTheme(theme === "dark" ? "light" : "dark", true); });
     try { history.replaceState({ screen: "hub" }, ""); } catch (e) {}
     maybeResume();
     </script>
