@@ -151,6 +151,9 @@
       .qcard.fs-large .qstem { font-size: 19.5px; }
       .qcard.fs-large .option, .qcard.fs-large .bs-stmt { font-size: 18px; }
       .chip.type { background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line); }
+      .chip.paket { background: #E6F7F4; color: #0F766E; }
+      .mode-label { font-size: 13px; font-weight: 600; color: var(--ink-soft); margin: 0 0 6px; }
+      .mode-opt:disabled { opacity: .45; cursor: not-allowed; }
       .qstem { font-size: 16.5px; margin-bottom: 18px; overflow-x: auto; }
       .qstem p { margin: 0 0 10px; }
       .qstem p:last-child { margin-bottom: 0; }
@@ -606,7 +609,9 @@
             <h3>Matematika</h3>
             <p>Senin, 14 Desember 2026 &middot; 07.45&ndash;09.30</p>
             <ul class="feature-list">
-              <li>Pembahasan Materi dan Latihan Soal belum tersedia</li>
+              <li><strong>90 soal</strong> &middot; 3 paket &middot; Pembahasan <strong>4 bab</strong></li>
+              <li>Mode Simulasi 105 menit / Mode Bebas tanpa batas waktu</li>
+              <li>Skor maksimal 100</li>
             </ul>
             <button class="btn btn-ghost" id="btn-hub-mtk" type="button" data-subject="mtk" disabled>Coming Soon</button>
           </article>
@@ -839,6 +844,62 @@
             </ul>
             <button class="btn btn-primary" id="btn-pai-start-card" type="button">Mode Simulasi 30 Soal (Acak)</button>
             <button class="btn btn-ghost" id="btn-pai-all-card" type="button" style="margin-top:10px">Mode Bebas 30 Soal</button>
+          </article>
+        </div>
+        <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
+      </section>
+
+      <section id="screen-mtk" class="hidden">
+        <div class="materi-top" style="margin-bottom:8px">
+          <button class="btn btn-ghost" id="btn-mtk-hub" type="button">&larr; Semua Mapel</button>
+        </div>
+        <div class="start-hero">
+          <p class="subject">Matematika</p>
+          <h1>Belajar materinya, latih soalnya.</h1>
+        </div>
+        <div class="info-grid">
+          <div class="info-cell"><div class="num">90</div><div class="lbl">Soal latihan di bank</div></div>
+          <div class="info-cell"><div class="num">30</div><div class="lbl">Soal per ujian</div></div>
+          <div class="info-cell"><div class="num">105</div><div class="lbl">Menit simulasi</div></div>
+          <div class="info-cell"><div class="num">4</div><div class="lbl">Bab pembahasan materi</div></div>
+        </div>
+
+        <div class="panel">
+          <h2>Materi yang diujikan</h2>
+          <div class="block-row"><span class="bname">Geometri</span><span class="bdetail">No. 1&ndash;4, 30 &middot; maks 100</span></div>
+          <div class="block-row"><span class="bname">Bilangan</span><span class="bdetail">No. 5&ndash;10, 26&ndash;27 &middot; maks 100</span></div>
+          <div class="block-row"><span class="bname">Aljabar dan Fungsi</span><span class="bdetail">No. 11&ndash;20 &middot; maks 100</span></div>
+          <div class="block-row"><span class="bname">Analisis Data dan Peluang</span><span class="bdetail">No. 21&ndash;25, 28&ndash;29 &middot; maks 100</span></div>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <h2>Riwayat Mengerjakan</h2>
+          <div id="history-list-mtk"></div>
+        </div>
+        <div class="feature-grid" style="margin-top:18px">
+          <article class="feature-card indigo">
+            <p class="feature-tag">1 &middot; Pelajari dulu</p>
+            <h3>Pembahasan Materi</h3>
+            <p>Poin wajib hafal, contoh, dan trik cepat untuk semua 30 soal &mdash; bukan sekadar kunci jawaban.</p>
+            <ul class="feature-list">
+              <li><strong>Bab 1</strong> &mdash; Geometri (No. 1&ndash;4, 30)</li>
+              <li><strong>Bab 2</strong> &mdash; Bilangan (No. 5&ndash;10, 26&ndash;27)</li>
+              <li><strong>Bab 3</strong> &mdash; Aljabar dan Fungsi (No. 11&ndash;20)</li>
+              <li><strong>Bab 4</strong> &mdash; Analisis Data dan Peluang (No. 21&ndash;25, 28&ndash;29)</li>
+            </ul>
+            <button class="btn btn-ghost" id="btn-materi-mtk-card" type="button">Buka Pembahasan Materi</button>
+          </article>
+          <article class="feature-card indigo">
+            <p class="feature-tag">2 &middot; Uji dirimu</p>
+            <h3>Latihan Soal &mdash; Simulasi Ujian</h3>
+            <p>Kerjakan seperti ujian sungguhan: ada batas waktu di Mode Simulasi dan jawaban tidak bisa diubah setelah selesai.</p>
+            <ul class="feature-list">
+              <li><strong>Bank 90 soal</strong> &mdash; 3 paket &times; 30 soal (21 PG, 4 MCMA pilih 3, 5 BS per paket)</li>
+              <li><strong>Paket 1</strong> sesuai kisi-kisi &middot; <strong>Paket 2</strong> lebih sulit &middot; <strong>Paket 3</strong> tersulit</li>
+              <li><strong>Mode Simulasi:</strong> 30 soal per paket, timer 105 menit (sesuai ujian)</li>
+              <li><strong>Mode Bebas:</strong> pilih 1 paket atau semua paket (90 soal) sekaligus, tanpa batas waktu &mdash; bisa acak atau urut</li>
+            </ul>
+            <button class="btn btn-primary" id="btn-mtk-start-card" type="button">Mode Simulasi 30 Soal (Acak)</button>
+            <button class="btn btn-ghost" id="btn-mtk-all-card" type="button" style="margin-top:10px">Mode Bebas 30 Soal</button>
           </article>
         </div>
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
@@ -1766,6 +1827,286 @@
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
       </section>
 
+      <!-- ================= PEMBAHASAN MATERI MATEMATIKA ================= -->
+      <section id="screen-materi-mtk" class="hidden">
+        <div class="materi-top">
+          <button class="btn btn-ghost" id="btn-materi-mtk-back" type="button">&larr; Kembali ke Beranda</button>
+          <button class="btn btn-primary" id="btn-materi-mtk-start" type="button" style="width:auto;flex:2">Mulai Ujian</button>
+        </div>
+        <nav class="materi-nav" aria-label="Daftar bab pembahasan materi Matematika">
+          <a href="#materi-mtk-bab1">Bab 1 &middot; Geometri</a>
+          <a href="#materi-mtk-bab2">Bab 2 &middot; Bilangan</a>
+          <a href="#materi-mtk-bab3">Bab 3 &middot; Aljabar dan Fungsi</a>
+          <a href="#materi-mtk-bab4">Bab 4 &middot; Analisis Data dan Peluang</a>
+        </nav>
+        <div class="materi-guide">
+<header class="grid">
+    <div class="hero-left">
+      <h1>Panduan Poin Penting PSAJ Matematika Kelas XII</h1>
+      <p class="deck">Ringkasan cepat seluruh 30 soal PSAJ Matematika: <strong>Geometri</strong> (5 soal), <strong>Bilangan</strong> (8 soal), <strong>Aljabar dan Fungsi</strong> (10 soal), dan <strong>Analisis Data dan Peluang</strong> (7 soal), lengkap dengan poin wajib hafal dan contohnya. Disusun berdasarkan Kisi-Kisi PSAJ Matematika SMK Negeri 2 Pekalongan Tahun Ajaran 2026/2027 (Casbari). Tiga paket soal memakai indikator yang sama: <strong>Paket 1</strong> sesuai kisi-kisi, <strong>Paket 2</strong> lebih sulit, <strong>Paket 3</strong> tersulit.</p>
+    </div>
+    <div class="hero-right">
+      <div class="emphasis-num">30</div>
+      <p class="emphasis-sub"><strong>21 PG</strong> &middot; <strong>4 MCMA</strong> &middot; <strong>5 Benar-Salah</strong><br><strong>4 Bab</strong> &middot; Skor maksimal <strong>100</strong><br><strong>3 paket</strong> &times; 30 soal</p>
+    </div>
+  </header>
+
+  <!-- BAB 1: GEOMETRI -->
+  <section class="sec-s grid" id="materi-mtk-bab1">
+    <div class="full-col">
+      <h2>Bab 1: Geometri (No. 1&ndash;4, 30)</h2>
+      <p class="measure">Lima soal tentang trigonometri segitiga siku-siku, busur dan juring lingkaran, serta luas segitiga. Hafalkan <strong>identitas sin&sup2; + cos&sup2; = 1</strong>, <strong>rumus busur dan juring</strong>, dan <strong>luas segitiga dengan sinus</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 1</td>
+              <td>Nilai tan dari cos yang diketahui</td>
+              <td><span class="formula">sin&sup2; &beta; + cos&sup2; &beta; = 1</span>; tan &beta; = sin &beta; / cos &beta;</td>
+              <td>Tripel Pythagoras yang sering muncul: 3&ndash;4&ndash;5, 5&ndash;12&ndash;13, 8&ndash;15&ndash;17. cos 3/5 &rarr; sin 4/5 &rarr; tan 4/3.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 2</td>
+              <td>Soal cerita segitiga siku-siku (elevasi/depresi)</td>
+              <td><span class="formula">tan &alpha; = sisi depan / sisi samping</span>; sudut depresi = sudut elevasi dari titik yang diamati</td>
+              <td>Jangan lupa menambah tinggi mata pengamat. tan 45&deg; = 1; tan 30&deg; = 1/&radic;3; tan 60&deg; = &radic;3.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 3</td>
+              <td>Panjang busur lingkaran</td>
+              <td><span class="formula">Busur = (&alpha;/360&deg;) &times; keliling = (&alpha;/360&deg;) &times; 2&pi;r</span></td>
+              <td>90&deg; = 1/4 lingkaran, 120&deg; = 1/3, 135&deg; = 3/8. Hitung pecahannya dulu, baru kalikan keliling.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 4</td>
+              <td>Unsur lingkaran dari luas juring</td>
+              <td><span class="formula">Juring = (&alpha;/360&deg;) &times; &pi;r&sup2;</span>; dari luas juring cari r, lalu diameter, keliling, dan busur</td>
+              <td>Langkah balik: luas juring &rarr; r&sup2; &rarr; r &rarr; unsur lain. Periksa: luas lingkaran selalu 4 &times; luas juring 90&deg;.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 30</td>
+              <td>Luas segitiga sembarang</td>
+              <td><span class="formula">L = 1/2 &times; a &times; b &times; sin &alpha;</span>; sin 150&deg; = sin 30&deg; = 1/2; sin 120&deg; = sin 60&deg; = &radic;3/2</td>
+              <td>Untuk sudut tumpul, pakai sin sudut pelurusnya. Tanpa sin &alpha; hasilnya adalah luas jajar genjang, bukan segitiga.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 2: BILANGAN -->
+  <section class="sec-s grid" id="materi-mtk-bab2">
+    <div class="full-col">
+      <h2>Bab 2: Bilangan (No. 5&ndash;10, 26&ndash;27)</h2>
+      <p class="measure">Delapan soal tentang pangkat dan akar, barisan dan deret, serta bunga majemuk dan anuitas. Hafalkan <strong>sifat pangkat</strong>, <strong>rumus barisan dan deret</strong>, dan <strong>ciri anuitas: angsuran tetap</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 5</td>
+              <td>Menyederhanakan bilangan berpangkat</td>
+              <td><span class="formula">a^m &times; a^n = a^(m+n)</span>; (a^m)^n = a^(mn); a&#8304; = 1; a^( &minus;n) = 1/a^n</td>
+              <td>Pangkat dikali &rarr; pangkat dijumlah; pangkat dipangkatkan &rarr; pangkat dikalikan. Pangkat negatif membalik, bukan membuat negatif.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 6</td>
+              <td>Menyederhanakan bentuk akar</td>
+              <td><span class="formula">&radic;a &times; &radic;b = &radic;(ab)</span>; &radic;(a&sup2;b) = a&radic;b; a&radic;b &plusmn; c&radic;b = (a &plusmn; c)&radic;b</td>
+              <td>Ubah dulu ke bentuk paling sederhana (misal &radic;50 = 5&radic;2), baru bandingkan. (&radic;a + &radic;b)(&radic;a &minus; &radic;b) = a &minus; b.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 7</td>
+              <td>Rumus suku ke-n barisan aritmetika</td>
+              <td><span class="formula">U<sub>n</sub> = a + (n &minus; 1)b</span>; b = (U<sub>k</sub> &minus; U<sub>j</sub>)/(k &minus; j)</td>
+              <td>Kalau diketahui dua suku, cari b dulu dari selisihnya dibagi selisih nomor sukunya, baru cari a.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 8</td>
+              <td>Jumlah deret geometri</td>
+              <td><span class="formula">S<sub>n</sub> = a(r&#8319; &minus; 1)/(r &minus; 1)</span>; suku terakhir U<sub>n</sub> = a &times; r^(n&minus;1)</td>
+              <td>Dari suku terakhir, cari dulu n (berapa kali r dikalikan), baru hitung jumlahnya. Tulis sukunya satu per satu untuk memeriksa.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 9</td>
+              <td>Bunga majemuk</td>
+              <td><span class="formula">M<sub>n</sub> = M&#8320;(1 + i)&#8319;</span>; bunga tiap periode dihitung dari modal yang sudah bertambah</td>
+              <td>Bunga tahun ke-n = M<sub>n</sub> &minus; M<sub>n&minus;1</sub>. Perhatikan periode: 5% per semester selama 1 tahun berarti n = 2.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 10</td>
+              <td>Angsuran anuitas</td>
+              <td><span class="formula">Angsuran (anuitas) tetap setiap periode</span>; angsuran = bunga + angsuran pokok; sisa pinjaman berkurang sebesar angsuran pokok</td>
+              <td>Yang berubah hanya komposisi: bunga mengecil, pokok membesar. Sisa pinjaman = pinjaman awal &minus; total pokok yang sudah dibayar.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 26</td>
+              <td>Masalah kontekstual barisan aritmetika</td>
+              <td>Kenali a (nilai pertama) dan b (penambahan tetap) dari cerita, lalu pakai U<sub>n</sub> atau S<sub>n</sub></td>
+              <td>&ldquo;Setiap bulan bertambah Rp10.000&rdquo; = beda. &ldquo;Tinggi tumpukan 12 kursi&rdquo; = suku ke-12, bukan jumlah 12 suku.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 27</td>
+              <td>Barisan aritmetika (suku dan jumlah)</td>
+              <td><span class="formula">S<sub>n</sub> = n/2 &times; (2a + (n &minus; 1)b)</span>; S<sub>n</sub> = n/2 &times; (a + U<sub>n</sub>)</td>
+              <td>Dari dua jumlah (S&#8323; dan S&#8325;) bisa dicari a dan b dengan sistem persamaan. Periksa dengan menulis sukunya.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 3: ALJABAR DAN FUNGSI -->
+  <section class="sec-s grid" id="materi-mtk-bab3">
+    <div class="full-col">
+      <h2>Bab 3: Aljabar dan Fungsi (No. 11&ndash;20)</h2>
+      <p class="measure">Sepuluh soal tentang persamaan eksponensial, SPtLDV, persamaan kuadrat, matriks, komposisi fungsi, dan transformasi. Hafalkan <strong>hubungan akar-akar persamaan kuadrat</strong>, <strong>bentuk titik puncak</strong>, dan <strong>aturan rotasi 90&deg;</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 11</td>
+              <td>Persamaan eksponensial berbasis sama</td>
+              <td><span class="formula">a^f(x) = a^g(x) &rArr; f(x) = g(x)</span> (a &gt; 0, a &ne; 1)</td>
+              <td>Samakan dulu bilangan pokoknya (misal 81 = 3&#8308;). Kalau ada penjumlahan suku, faktorkan 2^x atau 3^x-nya.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 12</td>
+              <td>Daerah penyelesaian SPtLDV</td>
+              <td>Garis ax + by = c memotong sumbu X di (c/a, 0) dan sumbu Y di (0, c/b); uji titik (0,0) untuk menentukan sisi daerah</td>
+              <td>Untuk soal &ldquo;titik (2,3) terletak pada daerah&rdquo;, substitusikan titiknya ke tiap pertidaksamaan — hanya satu sistem yang semua syaratnya terpenuhi.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 13</td>
+              <td>Jumlah dan hasil kali akar persamaan kuadrat</td>
+              <td><span class="formula">x&#8321; + x&#8322; = &minus;b/a</span>; x&#8321;&middot;x&#8322; = c/a; x&#8321;&sup2; + x&#8322;&sup2; = (x&#8321; + x&#8322;)&sup2; &minus; 2x&#8321;x&#8322;; 1/x&#8321; + 1/x&#8322; = (x&#8321; + x&#8322;)/x&#8321;x&#8322;</td>
+              <td>Jangan faktorkan dulu — pakai hubungan akar-akar langsung. Perhatikan tanda minus pada &minus;b/a.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 14</td>
+              <td>Fungsi kuadrat dari titik puncak</td>
+              <td><span class="formula">y = a(x &minus; x<sub>p</sub>)&sup2; + y<sub>p</sub></span>; substitusikan titik lain untuk mencari a</td>
+              <td>Titik puncak (h, k) langsung dibaca dari bentuk ini. Titik terendah berarti a &gt; 0 (parabola membuka ke atas).</td>
+            </tr>
+            <tr>
+              <td class="num">No. 15</td>
+              <td>Operasi matriks</td>
+              <td>Tambah/kurang: seletak. Kali: <span class="formula">baris &times; kolom</span> — (AB)<sub>ij</sub> = baris ke-i A dikali kolom ke-j B</td>
+              <td>Perkalian matriks bukan perkalian seletak dan tidak komutatif (AB &ne; BA pada umumnya). Periksa ordo hasil: m&times;n dikali n&times;p = m&times;p.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 16</td>
+              <td>Determinan matriks ordo 3&times;3</td>
+              <td>Sarrus: jumlah diagonal turun &minus; jumlah diagonal naik; atau ekspansi kofaktor dengan tanda + &minus; + pada baris pertama</td>
+              <td>Perhatikan tanda minus pada kofaktor kolom kedua. Hitung dua cara (Sarrus dan kofaktor) untuk memeriksa.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 17</td>
+              <td>Komposisi fungsi</td>
+              <td><span class="formula">(f&omicron;g)(x) = f(g(x))</span> — kerjakan dari kanan; untuk tiga fungsi: h dulu, lalu g, lalu f</td>
+              <td>Tulis hasil tiap tahap (h(3) = ..., g(...) = ...) supaya tidak tertukar urutannya.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 18</td>
+              <td>Komposisi fungsi kuadrat dan linear</td>
+              <td>Substitusikan fungsi dalam ke fungsi luar; sederhanakan dulu (f&omicron;g)(x) bila perlu</td>
+              <td>(f&omicron;g) &ne; (g&omicron;f). Kalau (f&omicron;g)(x) menyederhanakan menjadi bentuk sederhana (misal 4x&sup2;), pakai itu untuk nilai x lain.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 19</td>
+              <td>Bayangan refleksi fungsi eksponensial</td>
+              <td>Refleksi sumbu X: <span class="formula">y &rarr; &minus;y</span> (g(x) = &minus;f(x)); refleksi sumbu Y: <span class="formula">x &rarr; &minus;x</span> (g(x) = f(&minus;x))</td>
+              <td>Refleksi sumbu X memberi minus pada seluruh fungsi, termasuk konstantanya: &minus;(2^x + 1) = &minus;2^x &minus; 1.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 20</td>
+              <td>Bayangan rotasi titik</td>
+              <td>90&deg; berlawanan jarum jam: <span class="formula">(x, y) &rarr; (&minus;y, x)</span>; 90&deg; searah jarum jam: <span class="formula">(x, y) &rarr; (y, &minus;x)</span></td>
+              <td>Pusat bukan (0,0)? Geser dulu ke pusat (kurangi a, b), putar, lalu geser kembali (tambah a, b).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 4: ANALISIS DATA DAN PELUANG -->
+  <section class="sec-s grid" id="materi-mtk-bab4">
+    <div class="full-col">
+      <h2>Bab 4: Analisis Data dan Peluang (No. 21&ndash;25, 28&ndash;29)</h2>
+      <p class="measure">Tujuh soal tentang statistika data kelompok, kaidah pencacahan, dan peluang. Hafalkan <strong>rumus median data kelompok</strong>, <strong>rata-rata gabungan berbobot</strong>, dan <strong>ruang sampel koin dan dadu</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 21</td>
+              <td>Frekuensi kumulatif dan median data kelompok</td>
+              <td><span class="formula">Me = T<sub>b</sub> + ((n/2 &minus; F)/f) &times; p</span>; T<sub>b</sub> = tepi bawah kelas median, F = frekuensi kumulatif sebelum kelas median</td>
+              <td>Letak median = data ke-n/2. Kelas median adalah kelas pertama yang frekuensi kumulatifnya mencapai atau melewati n/2.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 22</td>
+              <td>Rata-rata gabungan</td>
+              <td><span class="formula">x&#772; = (n&#8321;x&#8321; + n&#8322;x&#8322; + ...) / (n&#8321; + n&#8322; + ...)</span> — dibobot jumlah data</td>
+              <td>Menambah anggota baru: gabungkan total nilai lama dan baru, bagi total jumlah. Jangan merata-rata rata-ratanya begitu saja.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 23</td>
+              <td>Mean, median, modus data kelompok</td>
+              <td>Mean pakai titik tengah kelas; modus di kelas frekuensi tertinggi: <span class="formula">Mo = T<sub>b</sub> + (d&#8321;/(d&#8321; + d&#8322;)) &times; p</span></td>
+              <td>Modus bukan tepi atas kelas median/modusnya. Periksa: mean, median, dan modus biasanya berdekatan pada data yang simetris.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 24</td>
+              <td>Banyak bilangan tanpa pengulangan</td>
+              <td>Aturan perkalian: kalikan banyak pilihan tiap posisi; angka 0 tidak boleh di depan bilangan</td>
+              <td>Syarat genap &rarr; digit terakhir dulu (2, 4, 6, 8, 0), baru digit lainnya. Angka 0 di depan membuat bilangan kehilangan satu digit.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 25</td>
+              <td>Peluang kejadian saling bebas</td>
+              <td>Kejadian bebas: <span class="formula">P(A &cap; B) = P(A) &times; P(B)</span>; tanpa pengembalian: <span class="formula">C(n, k) = n!/(k!(n &minus; k)!)</span></td>
+              <td>Pengambilan sekaligus tanpa pengembalian pakai kombinasi, bukan perkalian peluang sederhana (penyebutnya berubah).</td>
+            </tr>
+            <tr>
+              <td class="num">No. 28</td>
+              <td>Interpretasi diagram batang</td>
+              <td>Baca tinggi batang tiap kategori; bandingkan: tertinggi, terendah, selisih, kenaikan, rata-rata</td>
+              <td>&ldquo;Tertinggi kedua&rdquo; bukan &ldquo;tertinggi&rdquo;; &ldquo;kenaikan terbesar&rdquo; dihitung dari selisih dengan hari sebelumnya, bukan dari nilai tertingginya.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 29</td>
+              <td>Peluang pelemparan uang logam/dadu</td>
+              <td>Ruang sampel 3 koin = 2&sup3; = 8; 2 dadu = 36; <span class="formula">P(paling sedikit satu) = 1 &minus; P(tidak ada)</span></td>
+              <td>Hitung pasangan dadu yang memenuhi (jumlah 7 ada 6 pasangan, jumlah 8 ada 5). &ldquo;Paling sedikit&rdquo; paling cepat lewat komplemen.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+        </div>
+        <p class="quote-note">Disusun berdasarkan Kisi-Kisi PSAJ Matematika Kelas 12 Tahun Ajaran 2026/2027, SMK Negeri 2 Pekalongan (Casbari) — 30 soal per paket: 21 PG, 4 MCMA, 5 Benar-Salah; 3 paket: sesuai kisi-kisi, lebih sulit, tersulit.</p>
+        <div class="materi-top">
+          <button class="btn btn-ghost" id="btn-materi-mtk-back-2" type="button">&larr; Kembali ke Beranda</button>
+          <button class="btn btn-primary" id="btn-materi-mtk-start-2" type="button" style="width:auto;flex:2">Mulai Ujian</button>
+        </div>
+        <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
+      </section>
+
       <!-- ================= BELUM TERSEDIA ================= -->
       <section id="screen-empty" class="hidden">
         <div class="materi-top" style="margin-bottom:8px">
@@ -2640,6 +2981,34 @@
     <div class="modal-overlay hidden" id="modal-start-overlay">
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-start-title">
         <h2 id="modal-start-title">Pilih mode</h2>
+        <div id="ms-paket-wrap" class="hidden">
+          <p class="mode-label">Pilih paket</p>
+          <div class="mode-pick" role="radiogroup" aria-label="Pilih paket">
+            <button class="mode-opt" id="ms-paket-1" type="button">
+              <strong>Paket 1</strong><span>Sesuai Kisi-Kisi</span>
+            </button>
+            <button class="mode-opt" id="ms-paket-2" type="button">
+              <strong>Paket 2</strong><span>Lebih Sulit</span>
+            </button>
+            <button class="mode-opt" id="ms-paket-3" type="button">
+              <strong>Paket 3</strong><span>Tersulit</span>
+            </button>
+            <button class="mode-opt" id="ms-paket-all" type="button">
+              <strong>Semua Paket</strong><span>90 soal sekaligus &middot; Mode Bebas saja</span>
+            </button>
+          </div>
+        </div>
+        <div id="ms-acak-wrap" class="hidden">
+          <p class="mode-label">Acak urutan soal</p>
+          <div class="mode-pick" role="radiogroup" aria-label="Acak urutan soal">
+            <button class="mode-opt" id="ms-acak-no" type="button">
+              <strong>Tidak, urut</strong><span>Paket 1 &rarr; 2 &rarr; 3</span>
+            </button>
+            <button class="mode-opt" id="ms-acak-yes" type="button">
+              <strong>Ya, acak</strong><span>Urutan soal diacak</span>
+            </button>
+          </div>
+        </div>
         <div class="mode-pick" role="radiogroup" aria-label="Pilih mode">
           <button class="mode-opt" id="ms-mode-exam" type="button">
             <strong>Mode Simulasi</strong><span id="ms-mode-exam-sub">Timer 75 menit</span>
@@ -3502,12 +3871,516 @@
         ], answer: [0, 1, 2],
         explain: "Mempelajari peran organisasi Islam menumbuhkan keteladanan perjuangan ulama, pemahaman atas kontribusi mereka bagi kemerdekaan dan bangsa, serta ukhuwah dalam berorganisasi. Fanatisme golongan dan sikap menganggap organisasi tidak relevan justru bertentangan dengan hikmah tersebut." }
     ];
+    var MTK_BLOCKS = { geometri: "Geometri", bilangan: "Bilangan", aljabar: "Aljabar dan Fungsi", analisis: "Analisis Data dan Peluang" };
+    /* Paket 1: sesuai kisi-kisi (level kognitif L1/L2/L3 sesuai kisi-kisi). */
+            var MTK_P1 = [
+      { paket: 1, block: "geometri", type: "pg", indicator: "Nilai tan dari cos yang diketahui",
+        stem: "<p>Diketahui cos &beta; = 3/5 dengan &beta; sudut lancip. Nilai tan &beta; adalah ....</p>",
+        options: ["4/3", "3/4", "5/3", "5/4", "3/5"], answer: 0,
+        explain: "Dari sin&sup2; &beta; + cos&sup2; &beta; = 1 diperoleh sin &beta; = &radic;(1 &minus; 9/25) = 4/5. Maka tan &beta; = sin &beta; / cos &beta; = (4/5) / (3/5) = 4/3. Pilihan 3/4 adalah kebalikan (cos/sin), sedangkan 5/3 dan 5/4 bukan perbandingan yang diminta." },
+      { paket: 1, block: "geometri", type: "pg", indicator: "Soal cerita segitiga siku-siku (elevasi/depresi)",
+        stem: "<p>Seorang siswa berdiri 12 m dari kaki sebuah gedung dan melihat puncak gedung dengan sudut elevasi 45&deg;. Jika tinggi mata siswa 1,6 m, tinggi gedung tersebut adalah ....</p>",
+        options: ["10,4 m", "12,6 m", "13,6 m", "12 m", "14,6 m"], answer: 2,
+        explain: "Tinggi gedung di atas mata = 12 &times; tan 45&deg; = 12 &times; 1 = 12 m. Ditambah tinggi mata 1,6 m menjadi 13,6 m. Lupa menambahkan tinggi mata menghasilkan 12 m; mengurangi menghasilkan 10,4 m." },
+      { paket: 1, block: "geometri", type: "pg", indicator: "Panjang busur lingkaran",
+        stem: "<p>Sebuah lingkaran memiliki keliling 88 cm. Panjang busur yang menghadap sudut pusat 90&deg; adalah ....</p>",
+        options: ["22 cm", "11 cm", "44 cm", "33 cm", "66 cm"], answer: 0,
+        explain: "Panjang busur = (&alpha;/360&deg;) &times; keliling = (90/360) &times; 88 = 1/4 &times; 88 = 22 cm. Sudut 90&deg; adalah seperempat lingkaran penuh, jadi busurnya seperempat keliling." },
+      { paket: 1, block: "geometri", type: "mcma", indicator: "Unsur lingkaran dari luas juring",
+        stem: "<p>Diketahui luas juring sebuah lingkaran 154 cm&sup2; dengan sudut pusat 90&deg;. Manakah pernyataan yang benar? <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Panjang busur yang menghadap sudut pusat tersebut adalah 44 cm",
+          "Diameter lingkaran adalah 28 cm",
+          "Keliling lingkaran adalah 88 cm",
+          "Luas lingkaran adalah 308 cm&sup2;",
+          "Jari-jari lingkaran adalah 14 cm"
+        ], answer: [1, 2, 4],
+        explain: "Luas juring = (90/360) &times; &pi;r&sup2; = 154, sehingga (1/4)(22/7)r&sup2; = 154 dan r&sup2; = 196, jadi r = 14 cm, diameter 28 cm, dan keliling 2&pi;r = 88 cm. Panjang busur 90&deg; = 1/4 &times; 88 = 22 cm (bukan 44 cm), dan luas lingkaran &pi;r&sup2; = 616 cm&sup2; (bukan 308 cm&sup2;)." },
+      { paket: 1, block: "bilangan", type: "bs", indicator: "Menyederhanakan bilangan berpangkat",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang bilangan berpangkat.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "5&#8304; = 0.",
+          "Nilai dari 2&sup3; &times; 2&sup4; adalah 2&#8319;.",
+          "(3&sup2;)&sup3; = 3&#8309;."
+        ], answer: [false, true, false],
+        explain: "2&sup3; &times; 2&sup4; = 2&#8319; (pangkat dijumlah bila bilangan pokok sama). (3&sup2;)&sup3; = 3&#8310; (pangkat dikalikan), bukan 3&#8309;. Setiap bilangan bukan nol berpangkat 0 bernilai 1, jadi 5&#8304; = 1, bukan 0." },
+      { paket: 1, block: "bilangan", type: "mcma", indicator: "Menyederhanakan bentuk akar",
+        stem: "<p>Manakah bentuk berikut yang nilainya sama dengan &radic;50? <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "5&radic;2",
+          "10&radic;5",
+          "25&radic;2",
+          "&radic;25 &times; &radic;2",
+          "&radic;72 &minus; &radic;2"
+        ], answer: [0, 3, 4],
+        explain: "&radic;50 = &radic;(25 &times; 2) = 5&radic;2. &radic;25 &times; &radic;2 = 5&radic;2. &radic;72 = 6&radic;2, sehingga &radic;72 &minus; &radic;2 = 5&radic;2. 25&radic;2 = &radic;1250 dan 10&radic;5 = &radic;500, keduanya bukan &radic;50." },
+      { paket: 1, block: "bilangan", type: "pg", indicator: "Rumus suku ke-n barisan aritmetika",
+        stem: "<p>Diketahui barisan aritmetika 3, 7, 11, 15, .... Rumus suku ke-n barisan tersebut adalah ....</p>",
+        options: ["4n &minus; 3", "3n + 4", "3n &minus; 1", "4n + 1", "4n &minus; 1"], answer: 4,
+        explain: "Suku pertama a = 3 dan beda b = 4, sehingga U<sub>n</sub> = a + (n &minus; 1)b = 3 + (n &minus; 1)4 = 4n &minus; 1. Uji: n = 1 memberi 3 dan n = 2 memberi 7, sesuai barisan." },
+      { paket: 1, block: "bilangan", type: "pg", indicator: "Jumlah deret geometri",
+        stem: "<p>Suatu deret geometri memiliki suku pertama 2 dan rasio 3. Jika suku terakhirnya 162, jumlah seluruh suku deret tersebut adalah ....</p>",
+        options: ["242", "240", "244", "162", "486"], answer: 0,
+        explain: "Suku-sukunya: 2, 6, 18, 54, 162 (2 &times; 3&#8308; = 162, jadi ada 5 suku). Jumlahnya = 2 + 6 + 18 + 54 + 162 = 242. Dengan rumus: S&#8325; = 2(3&#8309; &minus; 1)/(3 &minus; 1) = 242." },
+      { paket: 1, block: "bilangan", type: "mcma", indicator: "Bunga majemuk",
+        stem: "<p>Modal Rp1.000.000,00 dibungakan dengan bunga majemuk 10% per tahun selama 2 tahun. Manakah pernyataan yang benar? <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Modal akhir setelah 2 tahun adalah Rp1.210.000,00",
+          "Bunga yang diperoleh setiap tahun sama besar",
+          "Bunga yang diperoleh pada tahun kedua adalah Rp110.000,00",
+          "Total bunga selama 2 tahun adalah Rp210.000,00",
+          "Modal akhir setelah 2 tahun adalah Rp1.200.000,00"
+        ], answer: [0, 2, 3],
+        explain: "Modal akhir = 1.000.000 &times; (1,1)&sup2; = Rp1.210.000,00. Bunga tahun pertama 10% &times; 1.000.000 = Rp100.000,00, bunga tahun kedua 10% &times; 1.100.000 = Rp110.000,00, total Rp210.000,00. Pada bunga majemuk, bunga tahun berikutnya lebih besar karena dihitung dari modal yang sudah bertambah; Rp1.200.000,00 adalah hasil bunga tunggal." },
+      { paket: 1, block: "bilangan", type: "pg", indicator: "Angsuran anuitas",
+        stem: "<p>Pinjaman Rp10.000.000,00 diangsur dengan sistem anuitas Rp1.100.000,00 per bulan dan bunga 2% per bulan. Pada periode pertama, bunga Rp200.000,00 dan angsuran pokok Rp900.000,00. Besar angsuran pada periode kedua adalah ....</p>",
+        options: ["Rp1.100.000,00", "Rp200.000,00", "Rp1.000.000,00", "Rp900.000,00", "Rp1.300.000,00"], answer: 0,
+        explain: "Ciri anuitas: besar angsuran (cicilan) tetap setiap periode, yaitu Rp1.100.000,00. Yang berubah hanya komposisinya — bunga mengecil dan angsuran pokok membesar seiring berkurangnya sisa pinjaman. Rp900.000,00 adalah angsuran pokok periode pertama, bukan besar angsurannya." },
+      { paket: 1, block: "aljabar", type: "pg", indicator: "Persamaan eksponensial berbasis sama",
+        stem: "<p>Nilai x yang memenuhi 2^(3x&minus;1) = 2^(x+5) adalah ....</p>",
+        options: ["&minus;3", "4", "2", "3", "6"], answer: 3,
+        explain: "Karena bilangan pokok sama (2), pangkatnya harus sama: 3x &minus; 1 = x + 5, sehingga 2x = 6 dan x = 3. Uji: 2&#8312; = 256 dan 2&#8312; = 256." },
+      { paket: 1, block: "aljabar", type: "pg", indicator: "Daerah penyelesaian SPtLDV",
+        stem: "<p>Daerah penyelesaian dari sistem pertidaksamaan x + y &le; 6, x &ge; 0, y &ge; 0 adalah daerah yang dibatasi oleh ....</p>",
+        options: ["Daerah tak terbatas di kuadran I", "Segitiga dengan titik sudut (0,0), (3,0), dan (0,3)", "Persegi dengan titik sudut (0,0), (6,0), (6,6), dan (0,6)", "Segitiga dengan titik sudut (0,0), (6,0), dan (0,6)", "Garis x + y = 6 saja"], answer: 3,
+        explain: "Garis x + y = 6 memotong sumbu X di (6,0) dan sumbu Y di (0,6). Bersama x &ge; 0 dan y &ge; 0, daerahnya adalah segitiga dengan titik sudut (0,0), (6,0), dan (0,6). Titik (0,0) memenuhi 0 + 0 &le; 6, jadi daerahnya memuat titik asal." },
+      { paket: 1, block: "aljabar", type: "pg", indicator: "Jumlah dan hasil kali akar persamaan kuadrat",
+        stem: "<p>Persamaan kuadrat x&sup2; &minus; 5x + 6 = 0 memiliki akar-akar p dan q. Nilai p + q dan p&middot;q berturut-turut adalah ....</p>",
+        options: ["&minus;5 dan &minus;6", "6 dan 5", "5 dan 6", "5 dan &minus;6", "&minus;5 dan 6"], answer: 2,
+        explain: "Untuk ax&sup2; + bx + c = 0 berlaku p + q = &minus;b/a dan p&middot;q = c/a. Di sini p + q = 5 dan p&middot;q = 6. Uji: akar-akarnya 2 dan 3, jumlahnya 5 dan hasil kalinya 6." },
+      { paket: 1, block: "aljabar", type: "pg", indicator: "Fungsi kuadrat dari titik puncak",
+        stem: "<p>Grafik fungsi kuadrat memiliki titik terendah (2, &minus;1) dan melalui titik (0, 3). Fungsi kuadrat tersebut adalah ....</p>",
+        options: ["y = x&sup2; + 4x + 3", "y = x&sup2; &minus; 4x &minus; 3", "y = 2x&sup2; &minus; 4x + 3", "y = x&sup2; &minus; 2x + 3", "y = x&sup2; &minus; 4x + 3"], answer: 4,
+        explain: "Bentuk titik puncak: y = a(x &minus; 2)&sup2; &minus; 1. Melalui (0,3): 3 = a(0 &minus; 2)&sup2; &minus; 1, sehingga 4a = 4 dan a = 1. Jadi y = (x &minus; 2)&sup2; &minus; 1 = x&sup2; &minus; 4x + 3. Uji: titik terendah (2, &minus;1) dan (0,3) keduanya memenuhi." },
+      { paket: 1, block: "aljabar", type: "bs", indicator: "Operasi matriks",
+        stem: "<p>Diketahui matriks A = [[1, 2], [3, 4]] dan B = [[5, 6], [7, 8]]. Perhatikan pernyataan-pernyataan berikut.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "A &times; B = [[5, 12], [21, 32]].",
+          "A + B = [[6, 8], [10, 12]].",
+          "A &minus; B = [[&minus;4, &minus;4], [&minus;4, &minus;4]]."
+        ], answer: [false, true, true],
+        explain: "A + B = [[1+5, 2+6], [3+7, 4+8]] = [[6, 8], [10, 12]] dan A &minus; B = [[&minus;4, &minus;4], [&minus;4, &minus;4]] — keduanya benar. Perkalian matriks bukan perkalian seletak: A &times; B = [[1&times;5+2&times;7, 1&times;6+2&times;8], [3&times;5+4&times;7, 3&times;6+4&times;8]] = [[19, 22], [43, 50]], bukan [[5, 12], [21, 32]]." },
+      { paket: 1, block: "aljabar", type: "pg", indicator: "Determinan matriks ordo 3x3",
+        stem: "<p>Determinan matriks [[1, 2, 3], [0, 1, 4], [5, 6, 0]] adalah ....</p>",
+        options: ["&minus;1", "&minus;24", "24", "1", "0"], answer: 3,
+        explain: "Dengan ekspansi kofaktor baris pertama: 1&times;(1&times;0 &minus; 4&times;6) &minus; 2&times;(0&times;0 &minus; 4&times;5) + 3&times;(0&times;6 &minus; 1&times;5) = (&minus;24) &minus; 2(&minus;20) + 3(&minus;5) = &minus;24 + 40 &minus; 15 = 1." },
+      { paket: 1, block: "aljabar", type: "pg", indicator: "Komposisi fungsi",
+        stem: "<p>Diketahui f(x) = 2x + 1 dan g(x) = x &minus; 3. Nilai (f&omicron;g)(2) adalah ....</p>",
+        options: ["3", "1", "&minus;1", "&minus;3", "5"], answer: 2,
+        explain: "(f&omicron;g)(2) = f(g(2)). g(2) = 2 &minus; 3 = &minus;1, lalu f(&minus;1) = 2(&minus;1) + 1 = &minus;1. Perhatikan urutan: g dikerjakan dulu, baru f." },
+      { paket: 1, block: "aljabar", type: "pg", indicator: "Komposisi fungsi kuadrat dan linear",
+        stem: "<p>Diketahui f(x) = x&sup2; + 2x + 1 dan g(x) = 2x &minus; 1. Nilai (f&omicron;g)(2) adalah ....</p>",
+        options: ["16", "20", "12", "8", "4"], answer: 0,
+        explain: "g(2) = 2&times;2 &minus; 1 = 3, lalu f(3) = 3&sup2; + 2&times;3 + 1 = 9 + 6 + 1 = 16. Cara cepat: (f&omicron;g)(x) = (2x &minus; 1)&sup2; + 2(2x &minus; 1) + 1 = 4x&sup2;, sehingga (f&omicron;g)(2) = 16." },
+      { paket: 1, block: "aljabar", type: "pg", indicator: "Bayangan refleksi fungsi eksponensial",
+        stem: "<p>Bayangan fungsi f(x) = 2^x jika direfleksikan terhadap sumbu X adalah ....</p>",
+        options: ["g(x) = &minus;2^x", "g(x) = &minus;2^( &minus;x)", "g(x) = (1/2)^x", "g(x) = 2^x + 1", "g(x) = 2^( &minus;x)"], answer: 0,
+        explain: "Refleksi terhadap sumbu X mengubah y menjadi &minus;y, jadi g(x) = &minus;f(x) = &minus;2^x. Refleksi terhadap sumbu Y mengubah x menjadi &minus;x dan menghasilkan 2^( &minus;x) — itu pengecoh yang sering tertukar." },
+      { paket: 1, block: "aljabar", type: "pg", indicator: "Bayangan rotasi titik",
+        stem: "<p>Titik A(3, &minus;4) dirotasi 90&deg; berlawanan arah jarum jam dengan pusat (0,0). Bayangan titik A adalah ....</p>",
+        options: ["(4, 3)", "(&minus;4, &minus;3)", "(4, &minus;3)", "(3, 4)", "(&minus;3, 4)"], answer: 0,
+        explain: "Rotasi 90&deg; berlawanan arah jarum jam: (x, y) &rarr; (&minus;y, x). Maka (3, &minus;4) &rarr; (4, 3). Searah jarum jam rumusnya (x, y) &rarr; (y, &minus;x) dan menghasilkan ( &minus;4, &minus;3) — jangan tertukar arahnya." },
+      { paket: 1, block: "analisis", type: "bs", indicator: "Frekuensi kumulatif dan median data kelompok",
+        stem: "<p>Perhatikan tabel distribusi frekuensi berikut.</p><p>Nilai 40&ndash;49: frekuensi 4; 50&ndash;59: 6; 60&ndash;69: 10; 70&ndash;79: 8; 80&ndash;89: 2.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "Kelas median adalah 60&ndash;69.",
+          "Median data tersebut adalah 69,5.",
+          "Frekuensi kumulatif kelas 60&ndash;69 adalah 20."
+        ], answer: [true, false, true],
+        explain: "Frekuensi kumulatif kelas 60&ndash;69 = 4 + 6 + 10 = 20. Total data 30, letak median ke-15 jatuh di kelas 60&ndash;69 (kumulatif 10 sebelum kelas ini, 20 sesudahnya). Mediannya = 59,5 + ((15 &minus; 10)/10) &times; 10 = 64,5, bukan 69,5." },
+      { paket: 1, block: "analisis", type: "pg", indicator: "Rata-rata gabungan",
+        stem: "<p>Rata-rata nilai 20 siswa kelas A adalah 75, sedangkan rata-rata 30 siswa kelas B adalah 80. Rata-rata gabungan kedua kelas adalah ....</p>",
+        options: ["78", "77,5", "79", "80", "77"], answer: 0,
+        explain: "Rata-rata gabungan = (20 &times; 75 + 30 &times; 80) / (20 + 30) = (1500 + 2400) / 50 = 78. Bukan rata-rata dari 75 dan 80 (77,5) karena jumlah siswanya berbeda — harus dibobot." },
+      { paket: 1, block: "analisis", type: "bs", indicator: "Mean, median, modus data kelompok",
+        stem: "<p>Perhatikan tabel distribusi frekuensi berikut.</p><p>Nilai 21&ndash;25: frekuensi 3; 26&ndash;30: 7; 31&ndash;35: 12; 36&ndash;40: 6; 41&ndash;45: 2.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "Mean data tersebut adalah 32,5.",
+          "Kelas median adalah 31&ndash;35.",
+          "Modus data tersebut adalah 35,5."
+        ], answer: [true, true, false],
+        explain: "Mean = (3&times;23 + 7&times;28 + 12&times;33 + 6&times;38 + 2&times;43) / 30 = 975/30 = 32,5. Total 30, letak median ke-15 jatuh di kelas 31&ndash;35 (kumulatif 10 sebelumnya). Modus ada di kelas 31&ndash;35 (frekuensi tertinggi 12) dengan nilai sekitar 32,77 — bukan 35,5 (itu tepi atas kelas)." },
+      { paket: 1, block: "analisis", type: "pg", indicator: "Banyak bilangan tanpa pengulangan",
+        stem: "<p>Dari angka 1, 2, 3, 4, 5, banyak bilangan 3 angka yang dapat disusun tanpa pengulangan adalah ....</p>",
+        options: ["120", "25", "125", "15", "60"], answer: 4,
+        explain: "Angka pertama 5 pilihan, angka kedua 4 pilihan (satu angka sudah dipakai), angka ketiga 3 pilihan: 5 &times; 4 &times; 3 = 60. 125 adalah 5&sup3; (boleh berulang) dan 120 adalah 5 &times; 4 &times; 3 &times; 2 (untuk 4 angka)." },
+      { paket: 1, block: "analisis", type: "pg", indicator: "Peluang kejadian saling bebas",
+        stem: "<p>Sebuah dadu dan sebuah koin dilempar bersamaan. Peluang muncul mata dadu 5 dan sisi gambar pada koin adalah ....</p>",
+        options: ["1/2", "1/12", "1/3", "2/3", "1/6"], answer: 1,
+        explain: "Kedua kejadian saling bebas, jadi peluangnya dikalikan: P(dadu 5) = 1/6 dan P(gambar) = 1/2, sehingga 1/6 &times; 1/2 = 1/12. Menjumlahkan (1/6 + 1/2 = 2/3) hanya benar untuk kejadian saling lepas, bukan saling bebas." },
+      { paket: 1, block: "bilangan", type: "pg", indicator: "Masalah kontekstual barisan aritmetika",
+        stem: "<p>Seorang penabung menabung Rp50.000,00 pada bulan pertama, lalu setiap bulan berikutnya menabung Rp10.000,00 lebih banyak dari bulan sebelumnya. Jumlah tabungan selama 6 bulan pertama adalah ....</p>",
+        options: ["Rp500.000,00", "Rp400.000,00", "Rp450.000,00", "Rp600.000,00", "Rp300.000,00"], answer: 2,
+        explain: "Tabungan tiap bulan: 50, 60, 70, 80, 90, 100 (ribu rupiah) — barisan aritmetika a = 50, b = 10, n = 6. S&#8326; = 6/2 &times; (2&times;50 + 5&times;10) = 3 &times; 150 = 450 ribu rupiah." },
+      { paket: 1, block: "bilangan", type: "mcma", indicator: "Barisan aritmetika (suku dan jumlah)",
+        stem: "<p>Seorang karyawan menerima gaji bulan pertama Rp3.000.000,00 dan setiap bulan naik Rp200.000,00. Manakah pernyataan yang benar? <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Total gaji 6 bulan pertama adalah Rp21.000.000,00",
+          "Total gaji 6 bulan pertama adalah Rp18.000.000,00",
+          "Gaji bulan ke-6 adalah Rp4.200.000,00",
+          "Gaji bulan ke-12 adalah Rp5.200.000,00",
+          "Gaji bulan ke-6 adalah Rp4.000.000,00"
+        ], answer: [0, 3, 4],
+        explain: "a = 3.000.000 dan b = 200.000. U&#8326; = 3.000.000 + 5 &times; 200.000 = Rp4.000.000,00; U&#8321;&#8322; = 3.000.000 + 11 &times; 200.000 = Rp5.200.000,00; S&#8326; = 6/2 &times; (2 &times; 3.000.000 + 5 &times; 200.000) = 3 &times; 7.000.000 = Rp21.000.000,00. Rp18.000.000,00 adalah 6 &times; gaji bulan pertama (tanpa kenaikan)." },
+      { paket: 1, block: "analisis", type: "pg", indicator: "Interpretasi diagram batang",
+        stem: "<p>Diagram batang menunjukkan penjualan buku di sebuah toko selama 5 hari: Senin 20, Selasa 35, Rabu 25, Kamis 40, Jumat 30. Hari dengan penjualan tertinggi kedua adalah ....</p>",
+        options: ["Selasa", "Rabu", "Jumat", "Kamis", "Senin"], answer: 0,
+        explain: "Urutkan penjualannya: Kamis 40 (tertinggi), Selasa 35 (tertinggi kedua), Jumat 30, Rabu 25, Senin 20. Kamis adalah yang tertinggi, bukan tertinggi kedua — baca soalnya dengan teliti." },
+      { paket: 1, block: "analisis", type: "bs", indicator: "Peluang pelemparan uang logam/dadu",
+        stem: "<p>Tiga uang logam dilempar bersamaan. Perhatikan pernyataan-pernyataan berikut.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "Peluang muncul ketiganya gambar adalah 1/8.",
+          "Peluang muncul tepat dua gambar adalah 3/8.",
+          "Peluang muncul paling sedikit satu angka adalah 1/8."
+        ], answer: [true, true, false],
+        explain: "Ruang sampel 2&sup3; = 8 hasil yang sama kemungkinannya. Ketiganya gambar hanya 1 hasil (GGG): 1/8. Tepat dua gambar ada 3 hasil (GGA, GAG, AGG): 3/8. Paling sedikit satu angka adalah lawan dari ketiganya gambar: 1 &minus; 1/8 = 7/8, bukan 1/8." },
+      { paket: 1, block: "geometri", type: "pg", indicator: "Luas segitiga sembarang",
+        stem: "<p>Dua sisi sebuah segitiga panjangnya 8 cm dan 10 cm mengapit sudut 30&deg;. Luas segitiga tersebut adalah ....</p>",
+        options: ["80 cm&sup2;", "20 cm&sup2;", "10 cm&sup2;", "30 cm&sup2;", "40 cm&sup2;"], answer: 1,
+        explain: "Luas = 1/2 &times; a &times; b &times; sin &alpha; = 1/2 &times; 8 &times; 10 &times; sin 30&deg; = 40 &times; 1/2 = 20 cm&sup2;. Tanpa sin &alpha; hasilnya 40 cm&sup2; — itu luas jajar genjang, bukan segitiga." }
+    ];
+    /* Paket 2: indikator sama, tingkat kesulitan ditambah (dua langkah, angka kurang bulat, gabungan konsep). */
+            var MTK_P2 = [
+      { paket: 2, block: "geometri", type: "pg", indicator: "Nilai tan dari cos yang diketahui",
+        stem: "<p>Diketahui cos &beta; = 5/13 dengan &beta; sudut lancip. Nilai tan &beta; adalah ....</p>",
+        options: ["13/12", "5/12", "13/5", "5/13", "12/5"], answer: 4,
+        explain: "Dari sin&sup2; &beta; + cos&sup2; &beta; = 1 diperoleh sin &beta; = &radic;(1 &minus; 25/169) = 12/13 (tripel 5&ndash;12&ndash;13). Maka tan &beta; = sin &beta; / cos &beta; = (12/13) / (5/13) = 12/5." },
+      { paket: 2, block: "geometri", type: "pg", indicator: "Soal cerita segitiga siku-siku (elevasi/depresi)",
+        stem: "<p>Seorang pengamat berdiri 30 m dari kaki sebuah menara dan melihat puncak menara dengan sudut elevasi 60&deg;. Jika tinggi mata pengamat 1,5 m, tinggi menara tersebut adalah ....</p>",
+        options: ["(30 + 1,5) m", "(30&radic;3 + 1,5) m", "30&radic;3 m", "(10&radic;3 + 1,5) m", "(60 + 1,5) m"], answer: 1,
+        explain: "Tinggi menara di atas mata = 30 &times; tan 60&deg; = 30&radic;3 m. Ditambah tinggi mata 1,5 m menjadi (30&radic;3 + 1,5) m. Ingat tan 60&deg; = &radic;3, bukan 1/&radic;3." },
+      { paket: 2, block: "geometri", type: "pg", indicator: "Panjang busur lingkaran",
+        stem: "<p>Sebuah lingkaran memiliki keliling 132 cm. Panjang busur yang menghadap sudut pusat 120&deg; adalah ....</p>",
+        options: ["44 cm", "33 cm", "66 cm", "22 cm", "88 cm"], answer: 0,
+        explain: "Panjang busur = (120/360) &times; 132 = 1/3 &times; 132 = 44 cm. Sudut 120&deg; adalah sepertiga lingkaran penuh." },
+      { paket: 2, block: "geometri", type: "mcma", indicator: "Unsur lingkaran dari luas juring",
+        stem: "<p>Diketahui luas juring sebuah lingkaran 616 cm&sup2; dengan sudut pusat 90&deg;. Manakah pernyataan yang benar? <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Diameter lingkaran adalah 56 cm",
+          "Luas lingkaran adalah 1.232 cm&sup2;",
+          "Keliling lingkaran adalah 176 cm",
+          "Jari-jari lingkaran adalah 28 cm",
+          "Panjang busur yang menghadap sudut pusat tersebut adalah 88 cm"
+        ], answer: [0, 2, 3],
+        explain: "Luas juring = (90/360) &times; &pi;r&sup2; = 616, sehingga (1/4)(22/7)r&sup2; = 616 dan r&sup2; = 784, jadi r = 28 cm, diameter 56 cm, dan keliling 2&pi;r = 176 cm. Panjang busur 90&deg; = 1/4 &times; 176 = 44 cm (bukan 88 cm), dan luas lingkaran &pi;r&sup2; = 2.464 cm&sup2; (bukan 1.232 cm&sup2;)." },
+      { paket: 2, block: "bilangan", type: "bs", indicator: "Menyederhanakan bilangan berpangkat",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang bilangan berpangkat.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "(2&sup3;)&sup2; &times; 2&#8315;&sup1; = 2&#8309;.",
+          "3&#8315;&sup2; = &minus;9.",
+          "&radic;16 &times; 4&#8304; = 4."
+        ], answer: [true, false, true],
+        explain: "(2&sup3;)&sup2; = 2&#8310;, lalu 2&#8310; &times; 2&#8315;&sup1; = 2&#8309; (pangkat dijumlah: 6 &minus; 1 = 5). 3&#8315;&sup2; = 1/3&sup2; = 1/9, bukan &minus;9 (pangkat negatif membalik, bukan membuat negatif). &radic;16 = 4 dan 4&#8304; = 1, sehingga hasilnya 4 &times; 1 = 4." },
+      { paket: 2, block: "bilangan", type: "mcma", indicator: "Menyederhanakan bentuk akar",
+        stem: "<p>Manakah bentuk berikut yang nilainya sama dengan 3&radic;5? <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "15&radic;5",
+          "&radic;15 &times; &radic;3",
+          "&radic;45",
+          "&radic;125",
+          "&radic;80 &minus; &radic;5"
+        ], answer: [1, 2, 4],
+        explain: "3&radic;5 = &radic;(9 &times; 5) = &radic;45. &radic;15 &times; &radic;3 = &radic;45. &radic;80 = 4&radic;5, sehingga &radic;80 &minus; &radic;5 = 3&radic;5. &radic;125 = 5&radic;5 dan 15&radic;5 keduanya bukan 3&radic;5." },
+      { paket: 2, block: "bilangan", type: "pg", indicator: "Rumus suku ke-n barisan aritmetika",
+        stem: "<p>Suku ke-3 barisan aritmetika adalah 11 dan suku ke-7 adalah 27. Suku ke-15 barisan tersebut adalah ....</p>",
+        options: ["59", "55", "63", "51", "67"], answer: 0,
+        explain: "Beda b = (27 &minus; 11)/(7 &minus; 3) = 16/4 = 4. Suku pertama a = 11 &minus; 2 &times; 4 = 3. Maka U&#8321;&#8325; = 3 + 14 &times; 4 = 59." },
+      { paket: 2, block: "bilangan", type: "pg", indicator: "Jumlah deret geometri",
+        stem: "<p>Suku pertama deret geometri adalah 3 dan rasionya 2. Jika jumlah n suku pertama deret tersebut 189, banyak suku deret tersebut adalah ....</p>",
+        options: ["6", "5", "8", "4", "7"], answer: 0,
+        explain: "S<sub>n</sub> = a(r&#8319; &minus; 1)/(r &minus; 1), jadi 3(2&#8319; &minus; 1) = 189, sehingga 2&#8319; &minus; 1 = 63 dan 2&#8319; = 64, jadi n = 6. Uji: 3 + 6 + 12 + 24 + 48 + 96 = 189." },
+      { paket: 2, block: "bilangan", type: "mcma", indicator: "Bunga majemuk",
+        stem: "<p>Modal Rp2.000.000,00 dibungakan dengan bunga majemuk 5% per semester selama 1 tahun (2 semester). Manakah pernyataan yang benar? <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Total bunga selama 1 tahun adalah Rp205.000,00",
+          "Modal akhir adalah Rp2.200.000,00",
+          "Modal akhir setelah 1 tahun adalah Rp2.205.000,00",
+          "Bunga setiap semester sama besar",
+          "Bunga semester kedua adalah Rp105.000,00"
+        ], answer: [0, 2, 4],
+        explain: "Modal akhir = 2.000.000 &times; (1,05)&sup2; = Rp2.205.000,00. Bunga semester pertama 5% &times; 2.000.000 = Rp100.000,00, bunga semester kedua 5% &times; 2.100.000 = Rp105.000,00, total Rp205.000,00. Bunga majemuk bertambah tiap periode; Rp2.200.000,00 adalah hasil bunga tunggal (2 &times; 5% &times; 2.000.000)." },
+      { paket: 2, block: "bilangan", type: "pg", indicator: "Angsuran anuitas",
+        stem: "<p>Pinjaman Rp20.000.000,00 diangsur dengan sistem anuitas Rp2.100.000,00 per bulan dan bunga 1% per bulan. Jika pada periode pertama bunga Rp200.000,00, besar angsuran pokok periode pertama dan besar angsuran periode kedua berturut-turut adalah ....</p>",
+        options: ["Rp1.900.000,00 dan Rp2.100.000,00", "Rp200.000,00 dan Rp2.100.000,00", "Rp1.900.000,00 dan Rp1.900.000,00", "Rp2.100.000,00 dan Rp1.900.000,00", "Rp2.000.000,00 dan Rp2.100.000,00"], answer: 0,
+        explain: "Angsuran pokok periode pertama = angsuran &minus; bunga = 2.100.000 &minus; 200.000 = Rp1.900.000,00. Pada anuitas, besar angsuran tetap setiap periode, jadi angsuran periode kedua tetap Rp2.100.000,00 (yang berubah hanya komposisi bunga dan pokoknya)." },
+      { paket: 2, block: "aljabar", type: "pg", indicator: "Persamaan eksponensial berbasis sama",
+        stem: "<p>Nilai x yang memenuhi 3^(2x+1) = 81 adalah ....</p>",
+        options: ["5/2", "3/2", "1", "3", "2"], answer: 1,
+        explain: "Ubah 81 menjadi 3&#8308;, sehingga 2x + 1 = 4 dan x = 3/2. Uji: 3^(2 &times; 3/2 + 1) = 3&#8308; = 81." },
+      { paket: 2, block: "aljabar", type: "pg", indicator: "Daerah penyelesaian SPtLDV",
+        stem: "<p>Daerah penyelesaian sistem pertidaksamaan 2x + y &le; 8, x &ge; 0, y &ge; 0 dibatasi titik-titik ....</p>",
+        options: ["Persegi dengan titik sudut (0,0), (4,0), (4,8), dan (0,8)", "Segitiga dengan titik sudut (0,0), (4,0), dan (0,8)", "Segitiga dengan titik sudut (0,0), (8,0), dan (0,4)", "Segitiga dengan titik sudut (0,0), (2,0), dan (0,4)", "Daerah tak terbatas"], answer: 1,
+        explain: "Garis 2x + y = 8 memotong sumbu X di (4,0) dan sumbu Y di (0,8). Bersama x &ge; 0 dan y &ge; 0, daerahnya adalah segitiga dengan titik sudut (0,0), (4,0), dan (0,8)." },
+      { paket: 2, block: "aljabar", type: "pg", indicator: "Jumlah dan hasil kali akar persamaan kuadrat",
+        stem: "<p>Persamaan x&sup2; + 7x + 12 = 0 memiliki akar-akar &alpha; dan &beta;. Nilai &alpha;&sup2; + &beta;&sup2; adalah ....</p>",
+        options: ["1", "49", "37", "25", "73"], answer: 3,
+        explain: "&alpha; + &beta; = &minus;7 dan &alpha;&beta; = 12, sehingga &alpha;&sup2; + &beta;&sup2; = (&alpha; + &beta;)&sup2; &minus; 2&alpha;&beta; = 49 &minus; 24 = 25. Uji: akar-akarnya &minus;3 dan &minus;4, dan (&minus;3)&sup2; + (&minus;4)&sup2; = 9 + 16 = 25." },
+      { paket: 2, block: "aljabar", type: "pg", indicator: "Fungsi kuadrat dari titik puncak",
+        stem: "<p>Grafik fungsi kuadrat memiliki titik puncak (3, &minus;4) dan melalui titik (0, 5). Fungsi kuadrat tersebut adalah ....</p>",
+        options: ["y = x&sup2; &minus; 6x &minus; 4", "y = x&sup2; &minus; 3x + 5", "y = x&sup2; &minus; 6x + 5", "y = 2x&sup2; &minus; 6x + 5", "y = x&sup2; + 6x + 5"], answer: 2,
+        explain: "Bentuk titik puncak: y = a(x &minus; 3)&sup2; &minus; 4. Melalui (0,5): 5 = a(0 &minus; 3)&sup2; &minus; 4, sehingga 9a = 9 dan a = 1. Jadi y = (x &minus; 3)&sup2; &minus; 4 = x&sup2; &minus; 6x + 5." },
+      { paket: 2, block: "aljabar", type: "bs", indicator: "Operasi matriks",
+        stem: "<p>Diketahui matriks A = [[2, 1], [0, 3]] dan B = [[1, 4], [2, 1]]. Perhatikan pernyataan-pernyataan berikut.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "A + B = [[3, 5], [2, 4]].",
+          "A &times; B = [[2, 4], [0, 3]].",
+          "A &minus; B = [[1, &minus;3], [&minus;2, 2]]."
+        ], answer: [true, false, true],
+        explain: "A + B = [[2+1, 1+4], [0+2, 3+1]] = [[3, 5], [2, 4]] dan A &minus; B = [[1, &minus;3], [&minus;2, 2]] — keduanya benar. Perkalian matriks: A &times; B = [[2&times;1+1&times;2, 2&times;4+1&times;1], [0&times;1+3&times;2, 0&times;4+3&times;1]] = [[4, 9], [6, 3]], bukan [[2, 4], [0, 3]] (itu perkalian seletak)." },
+      { paket: 2, block: "aljabar", type: "pg", indicator: "Determinan matriks ordo 3x3",
+        stem: "<p>Determinan matriks [[2, 1, 0], [3, 0, 1], [1, 2, 3]] adalah ....</p>",
+        options: ["&minus;12", "&minus;4", "0", "12", "4"], answer: 0,
+        explain: "Dengan ekspansi kofaktor baris pertama: 2&times;(0&times;3 &minus; 1&times;2) &minus; 1&times;(3&times;3 &minus; 1&times;1) + 0 = 2(&minus;2) &minus; 1(8) = &minus;4 &minus; 8 = &minus;12. Perhatikan tanda minus pada kofaktor kolom kedua." },
+      { paket: 2, block: "aljabar", type: "pg", indicator: "Komposisi fungsi",
+        stem: "<p>Diketahui f(x) = x + 2, g(x) = 2x, dan h(x) = x &minus; 1. Nilai (f&omicron;g&omicron;h)(3) adalah ....</p>",
+        options: ["6", "8", "10", "5", "4"], answer: 0,
+        explain: "Komposisi dikerjakan dari kanan: h(3) = 2, g(2) = 4, f(4) = 6. Jadi (f&omicron;g&omicron;h)(3) = 6." },
+      { paket: 2, block: "aljabar", type: "pg", indicator: "Komposisi fungsi kuadrat dan linear",
+        stem: "<p>Diketahui f(x) = 2x&sup2; &minus; 3x + 1 dan g(x) = x + 2. Nilai (f&omicron;g)(1) adalah ....</p>",
+        options: ["2", "14", "0", "10", "6"], answer: 3,
+        explain: "g(1) = 3, lalu f(3) = 2&times;9 &minus; 3&times;3 + 1 = 18 &minus; 9 + 1 = 10. Jangan tertukar dengan (g&omicron;f)(1) = g(0) = 2." },
+      { paket: 2, block: "aljabar", type: "pg", indicator: "Bayangan refleksi fungsi eksponensial",
+        stem: "<p>Bayangan fungsi f(x) = 3^x jika direfleksikan terhadap sumbu Y adalah ....</p>",
+        options: ["g(x) = &minus;3^( &minus;x)", "g(x) = 3^( &minus;x)", "g(x) = 3^x + 1", "g(x) = &minus;3^x", "g(x) = 3^(x&minus;1)"], answer: 1,
+        explain: "Refleksi terhadap sumbu Y mengubah x menjadi &minus;x, jadi g(x) = f(&minus;x) = 3^( &minus;x) = (1/3)^x. Refleksi terhadap sumbu X mengubah y menjadi &minus;y dan menghasilkan &minus;3^x — itu pengecohnya." },
+      { paket: 2, block: "aljabar", type: "pg", indicator: "Bayangan rotasi titik",
+        stem: "<p>Titik A(5, 1) dirotasi 90&deg; berlawanan arah jarum jam dengan pusat P(1, 1). Bayangan titik A adalah ....</p>",
+        options: ["(1, &minus;3)", "(5, 1)", "(1, 1)", "(&minus;3, 1)", "(1, 5)"], answer: 4,
+        explain: "Geser dulu ke pusat: A &minus; P = (4, 0). Rotasi 90&deg; berlawanan arah jarum jam (x, y) &rarr; (&minus;y, x) menghasilkan (0, 4). Geser kembali: (0, 4) + (1, 1) = (1, 5). Memutar searah jarum jam menghasilkan (1, &minus;3) — jangan tertukar arahnya." },
+      { paket: 2, block: "analisis", type: "bs", indicator: "Frekuensi kumulatif dan median data kelompok",
+        stem: "<p>Perhatikan tabel distribusi frekuensi berikut.</p><p>Nilai 30&ndash;39: frekuensi 5; 40&ndash;49: 9; 50&ndash;59: 12; 60&ndash;69: 8; 70&ndash;79: 6.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "Frekuensi kumulatif kelas 50&ndash;59 adalah 26.",
+          "Kelas median adalah 50&ndash;59.",
+          "Median data tersebut adalah 59,5."
+        ], answer: [true, true, false],
+        explain: "Frekuensi kumulatif kelas 50&ndash;59 = 5 + 9 + 12 = 26. Total data 40, letak median ke-20 jatuh di kelas 50&ndash;59. Mediannya = 49,5 + ((20 &minus; 14)/12) &times; 10 = 49,5 + 5 = 54,5, bukan 59,5 (itu tepi atas kelas)." },
+      { paket: 2, block: "analisis", type: "pg", indicator: "Rata-rata gabungan",
+        stem: "<p>Rata-rata nilai tiga kelompok: kelompok A (10 siswa, rata-rata 70), kelompok B (20 siswa, rata-rata 80), dan kelompok C (10 siswa, rata-rata 90). Rata-rata gabungan ketiganya adalah ....</p>",
+        options: ["82", "78", "75", "80", "85"], answer: 3,
+        explain: "Rata-rata gabungan = (10 &times; 70 + 20 &times; 80 + 10 &times; 90) / 40 = (700 + 1600 + 900) / 40 = 3200/40 = 80. Rata-rata biasa dari 70, 80, dan 90 juga 80 di sini, tetapi itu kebetulan — cara yang benar tetap membobot dengan jumlah siswa." },
+      { paket: 2, block: "analisis", type: "bs", indicator: "Mean, median, modus data kelompok",
+        stem: "<p>Perhatikan tabel distribusi frekuensi berikut.</p><p>Nilai 10&ndash;19: frekuensi 4; 20&ndash;29: 8; 30&ndash;39: 14; 40&ndash;49: 9; 50&ndash;59: 5.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "Kelas median adalah 30&ndash;39.",
+          "Modus data tersebut adalah 39,5.",
+          "Mean data tersebut adalah 35,25."
+        ], answer: [true, false, true],
+        explain: "Mean = (4&times;14,5 + 8&times;24,5 + 14&times;34,5 + 9&times;44,5 + 5&times;54,5) / 40 = 1410/40 = 35,25. Total 40, letak median ke-20 jatuh di kelas 30&ndash;39 (kumulatif 12 sebelumnya). Modus ada di kelas 30&ndash;39 (frekuensi tertinggi 14) dengan nilai sekitar 34,95 — bukan 39,5." },
+      { paket: 2, block: "analisis", type: "pg", indicator: "Banyak bilangan tanpa pengulangan",
+        stem: "<p>Dari angka 1, 2, 3, 4, 5, 6, banyak bilangan genap 3 angka tanpa pengulangan adalah ....</p>",
+        options: ["36", "30", "120", "60", "90"], answer: 3,
+        explain: "Angka terakhir harus genap: 3 pilihan (2, 4, 6). Dua angka depannya dipilih dari 5 angka tersisa: 5 &times; 4 = 20 cara. Total 3 &times; 20 = 60. Tanpa syarat genap, banyaknya 6 &times; 5 &times; 4 = 120." },
+      { paket: 2, block: "analisis", type: "pg", indicator: "Peluang kejadian saling bebas",
+        stem: "<p>Dua dadu dilempar bersamaan. Peluang muncul jumlah mata dadu 7 adalah ....</p>",
+        options: ["5/36", "1/4", "1/12", "1/6", "7/36"], answer: 3,
+        explain: "Pasangan yang jumlahnya 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) — ada 6 dari 36 hasil yang sama kemungkinannya, jadi 6/36 = 1/6." },
+      { paket: 2, block: "bilangan", type: "pg", indicator: "Masalah kontekstual barisan aritmetika",
+        stem: "<p>Sebuah perusahaan memproduksi 200 unit pada bulan pertama dan setiap bulan produksinya bertambah 25 unit. Total produksi selama 8 bulan pertama adalah ....</p>",
+        options: ["2.300", "2.000", "2.200", "2.400", "2.500"], answer: 0,
+        explain: "Produksi tiap bulan: 200, 225, 250, 275, 300, 325, 350, 375 — barisan aritmetika a = 200, b = 25, n = 8. S&#8328; = 8/2 &times; (2&times;200 + 7&times;25) = 4 &times; 575 = 2.300 unit." },
+      { paket: 2, block: "bilangan", type: "mcma", indicator: "Barisan aritmetika (suku dan jumlah)",
+        stem: "<p>Suatu barisan aritmetika memiliki suku ke-2 = 9 dan suku ke-5 = 21. Manakah pernyataan yang benar? <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Suku ke-10 adalah 45",
+          "Jumlah 5 suku pertama adalah 65",
+          "Beda barisan tersebut adalah 3",
+          "Suku pertama barisan tersebut adalah 5",
+          "Suku ke-10 adalah 41"
+        ], answer: [1, 3, 4],
+        explain: "Beda b = (21 &minus; 9)/(5 &minus; 2) = 12/3 = 4, suku pertama a = 9 &minus; 4 = 5. U&#8321;&#8320; = 5 + 9 &times; 4 = 41 dan S&#8325; = 5/2 &times; (2&times;5 + 4&times;4) = 5/2 &times; 26 = 65." },
+      { paket: 2, block: "analisis", type: "pg", indicator: "Interpretasi diagram batang",
+        stem: "<p>Diagram batang menunjukkan hasil panen (ton) 5 desa: A 12, B 18, C 15, D 20, E 10. Rata-rata hasil panen kelima desa adalah ....</p>",
+        options: ["13 ton", "18 ton", "16 ton", "15 ton", "14 ton"], answer: 3,
+        explain: "Rata-rata = (12 + 18 + 15 + 20 + 10) / 5 = 75/5 = 15 ton. Desa D (20 ton) adalah yang tertinggi, tetapi soalnya menanyakan rata-rata, bukan nilai tertinggi." },
+      { paket: 2, block: "analisis", type: "bs", indicator: "Peluang pelemparan uang logam/dadu",
+        stem: "<p>Tiga uang logam dilempar bersamaan. Perhatikan pernyataan-pernyataan berikut.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "Peluang muncul tepat satu gambar adalah 3/8.",
+          "Peluang muncul ketiganya angka adalah 1/8.",
+          "Peluang muncul paling sedikit dua gambar adalah 3/8."
+        ], answer: [true, true, false],
+        explain: "Ruang sampel 2&sup3; = 8 hasil. Tepat satu gambar ada 3 hasil (GAA, AGA, AAG): 3/8. Ketiganya angka hanya 1 hasil (AAA): 1/8. Paling sedikit dua gambar = tepat dua (3 hasil) + ketiganya gambar (1 hasil) = 4/8 = 1/2, bukan 3/8." },
+      { paket: 2, block: "geometri", type: "pg", indicator: "Luas segitiga sembarang",
+        stem: "<p>Dua sisi sebuah segitiga panjangnya 12 cm dan 15 cm mengapit sudut 150&deg;. Luas segitiga tersebut adalah ....</p>",
+        options: ["22,5 cm&sup2;", "60 cm&sup2;", "90 cm&sup2;", "180 cm&sup2;", "45 cm&sup2;"], answer: 4,
+        explain: "Luas = 1/2 &times; 12 &times; 15 &times; sin 150&deg;. Karena sin 150&deg; = sin 60&deg; = 1/2, luasnya = 90 &times; 1/2 = 45 cm&sup2;. Sudut tumpul tetap memakai sin sudut pelurusnya." }
+    ];
+    /* Paket 3: tersulit (multi-langkah, gabungan dua konsep, soal HOTS). */
+            var MTK_P3 = [
+      { paket: 3, block: "geometri", type: "pg", indicator: "Nilai tan dari cos yang diketahui",
+        stem: "<p>Diketahui sin &beta; = 8/17 dengan &beta; sudut lancip. Nilai tan &beta; adalah ....</p>",
+        options: ["15/8", "8/15", "17/15", "17/8", "8/17"], answer: 1,
+        explain: "Dari sin&sup2; &beta; + cos&sup2; &beta; = 1 diperoleh cos &beta; = &radic;(1 &minus; 64/289) = 15/17 (tripel 8&ndash;15&ndash;17). Maka tan &beta; = sin &beta; / cos &beta; = (8/17) / (15/17) = 8/15." },
+      { paket: 3, block: "geometri", type: "pg", indicator: "Soal cerita segitiga siku-siku (elevasi/depresi)",
+        stem: "<p>Dari puncak menara setinggi 40 m, sudut depresi ke sebuah kapal adalah 30&deg;. Jarak kapal dari kaki menara adalah ....</p>",
+        options: ["20&radic;3 m", "40&radic;3 m", "40 m", "40/&radic;3 m", "80 m"], answer: 1,
+        explain: "Sudut depresi 30&deg; sama dengan sudut elevasi dari kapal ke puncak menara. tan 30&deg; = 40/jarak, sehingga jarak = 40/tan 30&deg; = 40/(1/&radic;3) = 40&radic;3 m." },
+      { paket: 3, block: "geometri", type: "pg", indicator: "Panjang busur lingkaran",
+        stem: "<p>Keliling sebuah lingkaran adalah 88 cm. Panjang busur yang menghadap sudut pusat 135&deg; adalah ....</p>",
+        options: ["33 cm", "22 cm", "44 cm", "11 cm", "66 cm"], answer: 0,
+        explain: "Panjang busur = (135/360) &times; 88 = 3/8 &times; 88 = 33 cm. 135&deg; = 3/8 lingkaran penuh." },
+      { paket: 3, block: "geometri", type: "mcma", indicator: "Unsur lingkaran dari luas juring",
+        stem: "<p>Diketahui luas juring sebuah lingkaran 77 cm&sup2; dengan sudut pusat 45&deg;. Manakah pernyataan yang benar? <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Diameter lingkaran adalah 14 cm",
+          "Keliling lingkaran adalah 88 cm",
+          "Panjang busur tersebut adalah 11 cm",
+          "Luas lingkaran adalah 308 cm&sup2;",
+          "Jari-jari lingkaran adalah 14 cm"
+        ], answer: [1, 2, 4],
+        explain: "Luas juring = (45/360) &times; &pi;r&sup2; = 77, sehingga (1/8)(22/7)r&sup2; = 77 dan r&sup2; = 196, jadi r = 14 cm dan keliling 2&pi;r = 88 cm. Panjang busur 45&deg; = 1/8 &times; 88 = 11 cm. Diameter adalah 2r = 28 cm (bukan 14 cm), dan luas lingkaran &pi;r&sup2; = 616 cm&sup2; (bukan 308 cm&sup2;)." },
+      { paket: 3, block: "bilangan", type: "bs", indicator: "Menyederhanakan bilangan berpangkat",
+        stem: "<p>Perhatikan pernyataan-pernyataan berikut tentang bilangan berpangkat dan bentuk akar.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "2^x = 32 maka x = 5.",
+          "(a^m)^n = a^(m+n).",
+          "Bentuk sederhana dari (&radic;3 + &radic;2)(&radic;3 &minus; &radic;2) adalah 1."
+        ], answer: [true, false, true],
+        explain: "2^x = 32 = 2&#8309;, jadi x = 5. (a^m)^n = a^(m&times;n), bukan a^(m+n) — pangkat dikalikan, bukan dijumlah. (&radic;3 + &radic;2)(&radic;3 &minus; &radic;2) = 3 &minus; 2 = 1 (selisih dua kuadrat)." },
+      { paket: 3, block: "bilangan", type: "mcma", indicator: "Menyederhanakan bentuk akar",
+        stem: "<p>Manakah bentuk berikut yang nilainya sama dengan 2&radic;3? <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "6&radic;3",
+          "&radic;9 &times; &radic;3",
+          "&radic;12",
+          "&radic;6 &times; &radic;2",
+          "&radic;27 &minus; &radic;3"
+        ], answer: [2, 3, 4],
+        explain: "2&radic;3 = &radic;(4 &times; 3) = &radic;12. &radic;6 &times; &radic;2 = &radic;12. &radic;27 = 3&radic;3, sehingga &radic;27 &minus; &radic;3 = 2&radic;3. 6&radic;3 = &radic;108 dan &radic;9 &times; &radic;3 = 3&radic;3, keduanya bukan 2&radic;3." },
+      { paket: 3, block: "bilangan", type: "pg", indicator: "Rumus suku ke-n barisan aritmetika",
+        stem: "<p>Jumlah 3 suku pertama barisan aritmetika adalah 27 dan jumlah 5 suku pertama adalah 75. Suku ke-10 barisan tersebut adalah ....</p>",
+        options: ["69", "57", "51", "63", "45"], answer: 1,
+        explain: "S&#8323; = 3(a + b) = 27, jadi a + b = 9. S&#8325; = 5(a + 2b) = 75, jadi a + 2b = 15. Kurangkan: b = 6 dan a = 3. Maka U&#8321;&#8320; = 3 + 9 &times; 6 = 57." },
+      { paket: 3, block: "bilangan", type: "pg", indicator: "Jumlah deret geometri",
+        stem: "<p>Jumlah 3 suku pertama deret geometri adalah 21 dan suku pertamanya 3. Rasio deret tersebut adalah ....</p>",
+        options: ["2", "3", "&minus;3", "6", "1"], answer: 0,
+        explain: "S&#8323; = 3(1 + r + r&sup2;) = 21, jadi 1 + r + r&sup2; = 7, atau r&sup2; + r &minus; 6 = 0. Faktorkan: (r + 3)(r &minus; 2) = 0, sehingga r = 2 (rasio positif) atau r = &minus;3. Uji: 3 + 6 + 12 = 21." },
+      { paket: 3, block: "bilangan", type: "mcma", indicator: "Bunga majemuk",
+        stem: "<p>Modal Rp5.000.000,00 dibungakan dengan bunga majemuk 10% per tahun. Manakah pernyataan yang benar? <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Bunga yang diperoleh setiap tahun tetap Rp500.000,00",
+          "Modal akhir setelah 2 tahun adalah Rp6.000.000,00",
+          "Modal akhir setelah 3 tahun adalah Rp6.655.000,00",
+          "Modal akhir setelah 2 tahun adalah Rp6.050.000,00",
+          "Bunga yang diperoleh pada tahun ketiga adalah Rp605.000,00"
+        ], answer: [2, 3, 4],
+        explain: "Modal akhir tahun ke-2 = 5.000.000 &times; (1,1)&sup2; = Rp6.050.000,00 dan tahun ke-3 = 5.000.000 &times; (1,1)&sup3; = Rp6.655.000,00. Bunga tahun ketiga = 6.655.000 &minus; 6.050.000 = Rp605.000,00. Bunga majemuk bertambah tiap tahun (tahun pertama Rp500.000,00, tahun kedua Rp550.000,00); Rp6.000.000,00 adalah hasil bunga tunggal 2 tahun." },
+      { paket: 3, block: "bilangan", type: "pg", indicator: "Angsuran anuitas",
+        stem: "<p>Pinjaman Rp30.000.000,00 diangsur dengan sistem anuitas Rp3.200.000,00 per bulan dan bunga 2% per bulan. Pada periode pertama, bunga Rp600.000,00. Sisa pinjaman setelah angsuran pertama adalah ....</p>",
+        options: ["Rp27.400.000,00", "Rp26.800.000,00", "Rp27.600.000,00", "Rp29.400.000,00", "Rp30.000.000,00"], answer: 0,
+        explain: "Angsuran pokok periode pertama = angsuran &minus; bunga = 3.200.000 &minus; 600.000 = Rp2.600.000,00. Sisa pinjaman = 30.000.000 &minus; 2.600.000 = Rp27.400.000,00. Yang mengurangi pinjaman hanyalah bagian pokok, bukan seluruh angsuran." },
+      { paket: 3, block: "aljabar", type: "pg", indicator: "Persamaan eksponensial berbasis sama",
+        stem: "<p>Nilai x yang memenuhi 2^(x+1) + 2^x = 24 adalah ....</p>",
+        options: ["3", "2", "4", "5", "1"], answer: 0,
+        explain: "Faktorkan 2^x: 2^x(2 + 1) = 24, sehingga 3 &times; 2^x = 24 dan 2^x = 8, jadi x = 3. Uji: 2&#8308; + 2&sup3; = 16 + 8 = 24." },
+      { paket: 3, block: "aljabar", type: "pg", indicator: "Daerah penyelesaian SPtLDV",
+        stem: "<p>Titik (2, 3) terletak pada daerah penyelesaian sistem pertidaksamaan ....</p>",
+        options: ["x + y &ge; 6 dan 2x &minus; y &le; 0", "x + y &le; 5 dan x &minus; y &ge; 0", "2x + y &le; 8 dan x + 2y &ge; 8", "x &minus; y &le; 0 dan x + y &ge; 6", "2x &minus; y &ge; 2 dan x + y &le; 4"], answer: 2,
+        explain: "Uji titik (2, 3) pada tiap sistem: hanya 2x + y &le; 8 (4 + 3 = 7 &le; 8) dan x + 2y &ge; 8 (2 + 6 = 8 &ge; 8) yang keduanya dipenuhi. Sistem lain gagal pada salah satu pertidaksamaannya: misalnya x + y &le; 5 terpenuhi tetapi x &minus; y &ge; 0 tidak (2 &minus; 3 = &minus;1)." },
+      { paket: 3, block: "aljabar", type: "pg", indicator: "Jumlah dan hasil kali akar persamaan kuadrat",
+        stem: "<p>Jika &alpha; dan &beta; akar-akar x&sup2; &minus; 6x + 8 = 0, nilai 1/&alpha; + 1/&beta; adalah ....</p>",
+        options: ["1/2", "2/3", "4/3", "3/2", "3/4"], answer: 4,
+        explain: "1/&alpha; + 1/&beta; = (&alpha; + &beta;)/&alpha;&beta;. Dari persamaan: &alpha; + &beta; = 6 dan &alpha;&beta; = 8, sehingga hasilnya 6/8 = 3/4. Uji: akar-akarnya 2 dan 4, dan 1/2 + 1/4 = 3/4." },
+      { paket: 3, block: "aljabar", type: "pg", indicator: "Fungsi kuadrat dari titik puncak",
+        stem: "<p>Grafik fungsi kuadrat memiliki titik puncak (2, &minus;3) dan melalui titik (0, 5). Fungsi kuadrat tersebut adalah ....</p>",
+        options: ["y = 2x&sup2; &minus; 4x + 5", "y = 2x&sup2; &minus; 8x &minus; 3", "y = x&sup2; &minus; 8x + 5", "y = x&sup2; &minus; 4x + 5", "y = 2x&sup2; &minus; 8x + 5"], answer: 4,
+        explain: "Bentuk titik puncak: y = a(x &minus; 2)&sup2; &minus; 3. Melalui (0,5): 5 = a(0 &minus; 2)&sup2; &minus; 3, sehingga 4a = 8 dan a = 2. Jadi y = 2(x &minus; 2)&sup2; &minus; 3 = 2x&sup2; &minus; 8x + 5. Uji: titik puncak (2, 8 &minus; 16 + 5 = &minus;3) dan (0,5) keduanya memenuhi." },
+      { paket: 3, block: "aljabar", type: "bs", indicator: "Operasi matriks",
+        stem: "<p>Diketahui matriks A = [[1, 3], [2, 4]] dan B = [[0, 2], [1, 1]]. Perhatikan pernyataan-pernyataan berikut.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "A + B = [[1, 5], [3, 5]].",
+          "A &times; B = [[3, 5], [4, 8]].",
+          "A &minus; B = [[1, 1], [3, 3]]."
+        ], answer: [true, true, false],
+        explain: "A + B = [[1+0, 3+2], [2+1, 4+1]] = [[1, 5], [3, 5]] dan A &times; B = [[1&times;0+3&times;1, 1&times;2+3&times;1], [2&times;0+4&times;1, 2&times;2+4&times;1]] = [[3, 5], [4, 8]] — keduanya benar. A &minus; B = [[1, 1], [1, 3]], bukan [[1, 1], [3, 3]] (baris kedua: 2 &minus; 1 = 1, bukan 3)." },
+      { paket: 3, block: "aljabar", type: "pg", indicator: "Determinan matriks ordo 3x3",
+        stem: "<p>Determinan matriks [[1, 0, 2], [2, 1, 0], [0, 3, 1]] adalah ....</p>",
+        options: ["1", "&minus;13", "0", "13", "7"], answer: 3,
+        explain: "Dengan ekspansi kofaktor baris pertama: 1&times;(1&times;1 &minus; 0&times;3) &minus; 0 + 2&times;(2&times;3 &minus; 1&times;0) = 1 + 2&times;6 = 13. Periksa dengan Sarrus: diagonal turun 1 + 0 + 12 = 13, diagonal naik 0 + 0 + 0 = 0, selisihnya 13." },
+      { paket: 3, block: "aljabar", type: "pg", indicator: "Komposisi fungsi",
+        stem: "<p>Diketahui f(x) = x&sup2;, g(x) = x &minus; 2, dan h(x) = 2x. Nilai (f&omicron;g&omicron;h)(2) adalah ....</p>",
+        options: ["4", "2", "0", "8", "16"], answer: 0,
+        explain: "Komposisi dikerjakan dari kanan: h(2) = 4, g(4) = 2, f(2) = 4. Jadi (f&omicron;g&omicron;h)(2) = 4." },
+      { paket: 3, block: "aljabar", type: "pg", indicator: "Komposisi fungsi kuadrat dan linear",
+        stem: "<p>Diketahui f(x) = 3x&sup2; + 2x &minus; 1 dan g(x) = x &minus; 1. Nilai (f&omicron;g)(2) adalah ....</p>",
+        options: ["10", "14", "4", "2", "8"], answer: 2,
+        explain: "g(2) = 1, lalu f(1) = 3 + 2 &minus; 1 = 4. Jangan tertukar dengan (g&omicron;f)(2) = g(11) = 10." },
+      { paket: 3, block: "aljabar", type: "pg", indicator: "Bayangan refleksi fungsi eksponensial",
+        stem: "<p>Bayangan fungsi f(x) = 2^x + 1 jika direfleksikan terhadap sumbu X adalah ....</p>",
+        options: ["g(x) = 2^x &minus; 1", "g(x) = 2^( &minus;x) + 1", "g(x) = &minus;2^x + 1", "g(x) = &minus;2^x &minus; 1", "g(x) = &minus;2^( &minus;x) &minus; 1"], answer: 3,
+        explain: "Refleksi terhadap sumbu X mengubah y menjadi &minus;y: g(x) = &minus;f(x) = &minus;(2^x + 1) = &minus;2^x &minus; 1. Tanda minus berlaku untuk seluruh fungsi, termasuk konstantanya — bukan hanya suku 2^x." },
+      { paket: 3, block: "aljabar", type: "pg", indicator: "Bayangan rotasi titik",
+        stem: "<p>Titik A(&minus;2, 5) dirotasi 90&deg; searah jarum jam dengan pusat P(1, 2). Bayangan titik A adalah ....</p>",
+        options: ["(4, 5)", "(4, &minus;1)", "(&minus;2, &minus;1)", "(1, 5)", "(&minus;2, 5)"], answer: 0,
+        explain: "Geser dulu ke pusat: A &minus; P = (&minus;3, 3). Rotasi 90&deg; searah jarum jam (x, y) &rarr; (y, &minus;x) menghasilkan (3, 3). Geser kembali: (3, 3) + (1, 2) = (4, 5). Memutar berlawanan arah menghasilkan (&minus;2, &minus;1) — itu pengecohnya." },
+      { paket: 3, block: "analisis", type: "bs", indicator: "Frekuensi kumulatif dan median data kelompok",
+        stem: "<p>Perhatikan tabel distribusi frekuensi berikut.</p><p>Nilai 20&ndash;29: frekuensi 6; 30&ndash;39: 10; 40&ndash;49: 14; 50&ndash;59: 7; 60&ndash;69: 3.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "Median data tersebut adalah 44,5.",
+          "Frekuensi kumulatif kelas 40&ndash;49 adalah 30.",
+          "Kelas median adalah 40&ndash;49."
+        ], answer: [false, true, true],
+        explain: "Frekuensi kumulatif kelas 40&ndash;49 = 6 + 10 + 14 = 30. Total data 40, letak median ke-20 jatuh di kelas 40&ndash;49. Mediannya = 39,5 + ((20 &minus; 16)/14) &times; 10 = 39,5 + 40/14 &asymp; 42,36, bukan 44,5." },
+      { paket: 3, block: "analisis", type: "pg", indicator: "Rata-rata gabungan",
+        stem: "<p>Rata-rata nilai 40 siswa adalah 72. Setelah ditambah 10 siswa baru dengan rata-rata 82, rata-rata gabungan menjadi ....</p>",
+        options: ["76", "77", "75", "74", "73"], answer: 3,
+        explain: "Rata-rata gabungan = (40 &times; 72 + 10 &times; 82) / 50 = (2880 + 820) / 50 = 3700/50 = 74. Rata-rata lama 72 dan rata-rata baru 82 tidak bisa dirata-rata begitu saja karena jumlah siswanya berbeda." },
+      { paket: 3, block: "analisis", type: "bs", indicator: "Mean, median, modus data kelompok",
+        stem: "<p>Perhatikan tabel distribusi frekuensi berikut.</p><p>Nilai 5&ndash;9: frekuensi 2; 10&ndash;14: 5; 15&ndash;19: 9; 20&ndash;24: 7; 25&ndash;29: 2.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "Mean data tersebut adalah 17,4.",
+          "Kelas median adalah 15&ndash;19.",
+          "Modus data tersebut adalah 19,5."
+        ], answer: [true, true, false],
+        explain: "Mean = (2&times;7 + 5&times;12 + 9&times;17 + 7&times;22 + 2&times;27) / 25 = 435/25 = 17,4. Total 25, letak median ke-12,5 jatuh di kelas 15&ndash;19 (kumulatif 7 sebelumnya). Modus ada di kelas 15&ndash;19 (frekuensi tertinggi 9) dengan nilai sekitar 17,83 — bukan 19,5 (itu tepi atas kelas)." },
+      { paket: 3, block: "analisis", type: "pg", indicator: "Banyak bilangan tanpa pengulangan",
+        stem: "<p>Dari angka 0, 1, 2, 3, 4, 5, banyak bilangan 3 angka yang dapat disusun tanpa pengulangan adalah ....</p>",
+        options: ["125", "90", "100", "120", "60"], answer: 2,
+        explain: "Angka pertama tidak boleh 0: 5 pilihan. Angka kedua 5 pilihan (termasuk 0, satu angka sudah dipakai), angka ketiga 4 pilihan: 5 &times; 5 &times; 4 = 100. Tanpa memperhatikan angka 0 di depan, hasilnya 6 &times; 5 &times; 4 = 120 — itu termasuk bilangan seperti 012 yang bukan bilangan 3 angka." },
+      { paket: 3, block: "analisis", type: "pg", indicator: "Peluang kejadian saling bebas",
+        stem: "<p>Sebuah kotak berisi 4 bola merah dan 6 bola putih. Diambil 2 bola sekaligus secara acak. Peluang kedua bola berwarna merah adalah ....</p>",
+        options: ["1/5", "2/15", "2/5", "4/15", "1/15"], answer: 1,
+        explain: "Banyak cara mengambil 2 bola merah = C(4,2) = 6; banyak cara mengambil 2 bola dari 10 = C(10,2) = 45. Peluangnya 6/45 = 2/15. Mengalikan 4/10 &times; 4/10 = 4/25 salah karena pengambilan sekaligus tanpa pengembalian." },
+      { paket: 3, block: "bilangan", type: "pg", indicator: "Masalah kontekstual barisan aritmetika",
+        stem: "<p>Tinggi tumpukan kursi: kursi pertama 50 cm, setiap kursi tambahan menambah 8 cm. Tinggi tumpukan 12 kursi adalah ....</p>",
+        options: ["122 cm", "130 cm", "146 cm", "154 cm", "138 cm"], answer: 4,
+        explain: "Tinggi kursi ke-n: U<sub>n</sub> = 50 + (n &minus; 1) &times; 8. Untuk 12 kursi: U&#8321;&#8322; = 50 + 11 &times; 8 = 138 cm. Kesalahan umum: memakai 12 &times; 8 (146 cm) — kursi pertama tidak menambah 8 cm." },
+      { paket: 3, block: "bilangan", type: "mcma", indicator: "Barisan aritmetika (suku dan jumlah)",
+        stem: "<p>Diketahui barisan aritmetika dengan U&#8323; = 14 dan U&#8328; = 34. Manakah pernyataan yang benar? <span class=\"instruction\">(Pilih 3 jawaban yang benar.)</span></p>",
+        options: [
+          "Beda barisan tersebut adalah 5",
+          "Jumlah 8 suku pertama adalah 160",
+          "Suku ke-12 adalah 50",
+          "Suku pertama barisan tersebut adalah 6",
+          "Suku ke-12 adalah 54"
+        ], answer: [1, 2, 3],
+        explain: "Beda b = (34 &minus; 14)/(8 &minus; 3) = 20/5 = 4, suku pertama a = 14 &minus; 2 &times; 4 = 6. U&#8321;&#8322; = 6 + 11 &times; 4 = 50 dan S&#8328; = 8/2 &times; (2&times;6 + 7&times;4) = 4 &times; 40 = 160." },
+      { paket: 3, block: "analisis", type: "pg", indicator: "Interpretasi diagram batang",
+        stem: "<p>Diagram batang menunjukkan jumlah pengunjung perpustakaan: Senin 45, Selasa 60, Rabu 50, Kamis 75, Jumat 70. Kenaikan terbesar terjadi pada hari ....</p>",
+        options: ["Kamis", "Selasa", "Jumat", "Senin", "Rabu"], answer: 0,
+        explain: "Kenaikan tiap hari: Selasa +15, Rabu &minus;10, Kamis +25, Jumat &minus;5. Kenaikan terbesar terjadi pada Kamis (+25 dari Rabu). Kamis juga hari dengan pengunjung terbanyak, tetapi soalnya menanyakan kenaikan, bukan jumlah tertinggi." },
+      { paket: 3, block: "analisis", type: "bs", indicator: "Peluang pelemparan uang logam/dadu",
+        stem: "<p>Dua dadu dilempar bersamaan. Perhatikan pernyataan-pernyataan berikut.</p><p class=\"instruction\">Nilai setiap pernyataan dengan memilih Benar atau Salah.</p>",
+        options: [
+          "Peluang muncul jumlah mata dadu 8 adalah 5/36.",
+          "Peluang muncul kedua mata dadu sama adalah 1/6.",
+          "Peluang muncul jumlah mata dadu lebih dari 10 adalah 1/6."
+        ], answer: [true, true, false],
+        explain: "Jumlah 8 ada 5 pasangan (2,6), (3,5), (4,4), (5,3), (6,2): 5/36. Kedua dadu sama ada 6 pasangan: 6/36 = 1/6. Jumlah lebih dari 10 ada 3 pasangan (5,6), (6,5), (6,6): 3/36 = 1/12, bukan 1/6." },
+      { paket: 3, block: "geometri", type: "pg", indicator: "Luas segitiga sembarang",
+        stem: "<p>Dua sisi sebuah segitiga panjangnya 10 cm dan 16 cm mengapit sudut 120&deg;. Luas segitiga tersebut adalah ....</p>",
+        options: ["80&radic;3 cm&sup2;", "20&radic;3 cm&sup2;", "80 cm&sup2;", "40 cm&sup2;", "40&radic;3 cm&sup2;"], answer: 4,
+        explain: "Luas = 1/2 &times; 10 &times; 16 &times; sin 120&deg;. Karena sin 120&deg; = sin 60&deg; = &radic;3/2, luasnya = 80 &times; &radic;3/2 = 40&radic;3 cm&sup2;." }
+    ];
+    var MTK_BANK = MTK_P1.concat(MTK_P2, MTK_P3);
     var SUBJECTS = {
       pp: { bank: QUESTION_BANK, blocks: BLOCKS, order: ["pancasila", "uud", "bhinneka", "nkri"], examMinutes: 75 },
       jawa: { bank: JAWA_BANK, blocks: JAWA_BLOCKS, order: ["berbicara", "menyimak", "menulis", "membaca"], examMinutes: 60 },
       indo: { bank: INDO_BANK, blocks: INDO_BLOCKS, order: ["membaca", "menulis"], examMinutes: 75 },
       inggris: { bank: INGGRIS_BANK, blocks: INGGRIS_BLOCKS, order: ["grammar", "teks"], examMinutes: 75 },
-      pai: { bank: PAIBP_BANK, blocks: PAIBP_BLOCKS, order: ["quran", "akidah", "akhlak", "fikih", "spi"], examMinutes: 75 }
+      pai: { bank: PAIBP_BANK, blocks: PAIBP_BLOCKS, order: ["quran", "akidah", "akhlak", "fikih", "spi"], examMinutes: 75 },
+      mtk: { bank: MTK_BANK, blocks: MTK_BLOCKS, order: ["geometri", "bilangan", "aljabar", "analisis"], examMinutes: 105, packages: true }
     };
     var SUBJECT = "pp";
     var BLOCK_ORDER = SUBJECTS.pp.order;
@@ -3534,18 +4407,36 @@
       q.options = newOpts;
       return q;
     }
-    function buildSession(subject, mode) {
+    /* Paket soal yang sedang dikerjakan (Matematika saja): 1, 2, 3, atau
+       "all" (semua paket). SESSION_ACAK: urutan soal Mode Bebas diacak. */
+    var SESSION_PAKET = null;
+    var SESSION_ACAK = false;
+    function buildSession(subject, mode, opts) {
       SUBJECT = subject || SUBJECT;
       SESSION_MODE = mode;
       var BANK = SUBJECTS[SUBJECT].bank;
       BLOCKS = SUBJECTS[SUBJECT].blocks;
       BLOCK_ORDER = SUBJECTS[SUBJECT].order;
+      /* Matematika: saring bank ke paket yang dipilih (atau semua paket);
+         mapel lain memakai seluruh bank. */
+      var pool = BANK;
+      if (SUBJECTS[SUBJECT].packages) {
+        SESSION_PAKET = (opts && opts.paket) || SESSION_PAKET || 1;
+        SESSION_ACAK = !!(opts && opts.acak !== undefined ? opts.acak : SESSION_ACAK);
+        pool = SESSION_PAKET === "all" ? BANK.slice() : BANK.filter(function (q) { return q.paket === SESSION_PAKET; });
+      } else {
+        SESSION_PAKET = null;
+        SESSION_ACAK = false;
+      }
       if (mode === "all") {
-        QUESTIONS = BANK.slice();
+        QUESTIONS = pool.slice();
+        /* Mode Bebas Matematika: urutan soal boleh diacak bila dipilih
+           di dialog (pilihan jawaban tetap urutan bank). */
+        if (SESSION_ACAK) QUESTIONS = shuffleArray(QUESTIONS);
       } else {
         var groups = {};
         var order = [];
-        BANK.forEach(function (q) {
+        pool.forEach(function (q) {
           if (!groups[q.indicator]) { groups[q.indicator] = []; order.push(q.indicator); }
           groups[q.indicator].push(q);
         });
@@ -3610,6 +4501,7 @@
       $("screen-indo").classList.toggle("hidden", name !== "indo");
       $("screen-inggris").classList.toggle("hidden", name !== "inggris");
       $("screen-pai").classList.toggle("hidden", name !== "pai");
+      $("screen-mtk").classList.toggle("hidden", name !== "mtk");
       $("screen-empty").classList.toggle("hidden", name !== "empty");
       $("screen-start").classList.toggle("hidden", name !== "start");
       $("screen-exam").classList.toggle("hidden", name !== "exam");
@@ -3619,6 +4511,7 @@
       $("screen-materi-indo").classList.toggle("hidden", name !== "materi-indo");
       $("screen-materi-inggris").classList.toggle("hidden", name !== "materi-inggris");
       $("screen-materi-pai").classList.toggle("hidden", name !== "materi-pai");
+      $("screen-materi-mtk").classList.toggle("hidden", name !== "materi-mtk");
       window.scrollTo({ top: 0, behavior: "smooth" });
       updateFastScroll();
       var ex = $("modal-exit-overlay");
@@ -3665,8 +4558,8 @@
       $("modal-exit-overlay").classList.remove("hidden");
     }
 
-    function startExam(subject, mode) {
-      buildSession(subject, mode || SESSION_MODE);
+    function startExam(subject, mode, opts) {
+      buildSession(subject, mode || SESSION_MODE, opts);
       current = 0;
       answers = {};
       flagged = {};
@@ -3718,6 +4611,7 @@
       html += '<div class="qmeta"><div class="qmeta-left"><span class="qnum">No. ' + (current + 1) + '</span>' +
         '<span class="chip type" title="' + TYPE_FULL[q.type] + '">' + TYPE_SHORT[q.type] + '</span>' +
         (SESSION_MODE === "all" ? '<span class="chip block">' + BLOCKS[q.block] + '</span>' : "") +
+        (SUBJECT === "mtk" ? '<span class="chip paket">Paket ' + q.paket + '</span>' : "") +
         '</div>' +
         '<button type="button" class="font-btn" id="btn-font-size" data-size="' + fontSize + '" aria-label="Ukuran font soal: ' + FONT_SIZE_MARKS[fontSize] + '"><span class="fa">' + FONT_SIZE_MARKS[fontSize] + '</span></button></div>';
       html += '<div class="qstem">' + q.stem + '</div>';
@@ -3947,18 +4841,45 @@
     }
     function closeConfirm() { hideModal($("modal-overlay")); }
 
-    var pendingStart = null; /* { subject, mode } */
+    var pendingStart = null; /* { subject, mode, paket, acak } */
+    function paketLabel(p) {
+      if (p === "all") return "Semua Paket";
+      return "Paket " + p;
+    }
     function renderStartDialog() {
       var subject = pendingStart.subject, mode = pendingStart.mode;
+      var hasPaket = !!SUBJECTS[subject].packages;
       var bank = SUBJECTS[subject].bank;
       var mins = SUBJECTS[subject].examMinutes;
-      $("modal-start-title").textContent = "Pilih mode";
-      $("ms-questions").textContent = bank.length;
+      var paket = pendingStart.paket;
+      $("modal-start-title").textContent = hasPaket ? "Pilih paket & mode" : "Pilih mode";
+      $("ms-paket-wrap").classList.toggle("hidden", !hasPaket);
+      $("ms-acak-wrap").classList.toggle("hidden", !(hasPaket && mode === "all"));
+      /* "Semua Paket" hanya tersedia di Mode Bebas. */
+      $("ms-mode-exam").disabled = hasPaket && paket === "all";
+      $("ms-questions").textContent = hasPaket ? (paket && paket !== "all" ? 30 : bank.length) : bank.length;
       $("ms-time").textContent = mode === "exam" ? mins + " mnt" : mode === "all" ? "Bebas" : "\u2014";
       $("ms-mode-exam-sub").textContent = "Timer " + mins + " menit";
       $("ms-mode-exam").classList.toggle("selected", mode === "exam");
       $("ms-mode-all").classList.toggle("selected", mode === "all");
-      $("btn-confirm-start").disabled = !mode;
+      [1, 2, 3, "all"].forEach(function (p) {
+        var el = $("ms-paket-" + p);
+        if (el) el.classList.toggle("selected", paket === p);
+      });
+      $("ms-acak-no").classList.toggle("selected", !pendingStart.acak);
+      $("ms-acak-yes").classList.toggle("selected", !!pendingStart.acak);
+      $("btn-confirm-start").disabled = !mode || (hasPaket && !paket);
+    }
+    function setStartPaket(paket) {
+      if (!pendingStart) return;
+      pendingStart.paket = paket;
+      if (paket === "all" && pendingStart.mode === "exam") pendingStart.mode = null;
+      renderStartDialog();
+    }
+    function setStartAcak(acak) {
+      if (!pendingStart) return;
+      pendingStart.acak = acak;
+      renderStartDialog();
     }
     function openStartConfirm(subject, mode) {
       /* Ada sesi tersimpan untuk mapel yang sama (misal user keluar lewat
@@ -3967,8 +4888,9 @@
       var s = loadSavedSession();
       if (s && s.subject === subject) { maybeResume(); return; }
       /* Tidak ada mode bawaan: user wajib memilih Mode Simulasi atau
-         Mode Bebas dulu, baru tombol Ya, Mulai aktif. */
-      pendingStart = { subject: subject, mode: null };
+         Mode Bebas dulu, baru tombol Ya, Mulai aktif. Untuk mapel
+         berpaket, paket soal juga wajib dipilih dulu. */
+      pendingStart = { subject: subject, mode: null, paket: null, acak: false };
       renderStartDialog();
       $("modal-start-overlay").classList.remove("hidden");
     }
@@ -3998,7 +4920,7 @@
       if (!examRunning) return;
       try {
         localStorage.setItem(SESSION_KEY, JSON.stringify({
-          v: 1, subject: SUBJECT, mode: SESSION_MODE, questions: QUESTIONS,
+          v: 1, subject: SUBJECT, mode: SESSION_MODE, paket: SESSION_PAKET, acak: SESSION_ACAK, questions: QUESTIONS,
           current: current, answers: answers, flagged: flagged, revealed: revealed, locked: locked,
           startStamp: startStamp, totalTime: TOTAL_TIME
         }));
@@ -4008,6 +4930,8 @@
     function loadSessionIntoState(s) {
       SUBJECT = s.subject;
       SESSION_MODE = s.mode;
+      SESSION_PAKET = s.paket || null;
+      SESSION_ACAK = !!s.acak;
       BLOCKS = SUBJECTS[SUBJECT].blocks;
       BLOCK_ORDER = SUBJECTS[SUBJECT].order;
       QUESTIONS = s.questions;
@@ -4045,7 +4969,7 @@
       var timed = TOTAL_TIME !== null;
       $("modal-resume-title").textContent = "Lanjutkan ujian?";
       $("modal-resume-desc").textContent = OPEN_SUBJECTS[SUBJECT].name + " \u00b7 " +
-        (timed ? "Mode Simulasi" : "Mode Bebas") + " \u00b7 " + QUESTIONS.length + " soal" +
+        (timed ? "Mode Simulasi" : "Mode Bebas") + (SESSION_PAKET ? " \u00b7 " + paketLabel(SESSION_PAKET) : "") + " \u00b7 " + QUESTIONS.length + " soal" +
         " \u00b7 No. " + (current + 1) + " dari " + QUESTIONS.length + ".";
       $("mr-answered").textContent = answeredCount();
       $("mr-unanswered").textContent = QUESTIONS.length - answeredCount();
@@ -4061,10 +4985,12 @@
       return Object.keys(inds).length;
     }
     function syncStartButtons() {
-      [["pp", "btn-start-card", "btn-all-card"], ["jawa", "btn-jawa-start-card", "btn-jawa-all-card"], ["indo", "btn-indo-start-card", "btn-indo-all-card"], ["inggris", "btn-inggris-start-card", "btn-inggris-all-card"], ["pai", "btn-pai-start-card", "btn-pai-all-card"]].forEach(function (cfg) {
+      [["pp", "btn-start-card", "btn-all-card"], ["jawa", "btn-jawa-start-card", "btn-jawa-all-card"], ["indo", "btn-indo-start-card", "btn-indo-all-card"], ["inggris", "btn-inggris-start-card", "btn-inggris-all-card"], ["pai", "btn-pai-start-card", "btn-pai-all-card"], ["mtk", "btn-mtk-start-card", "btn-mtk-all-card"]].forEach(function (cfg) {
         var examBtn = $(cfg[1]), allBtn = $(cfg[2]);
         if (!examBtn || !allBtn) return;
-        if (examCount(cfg[0]) === SUBJECTS[cfg[0]].bank.length) {
+        /* Satu tombol "Latihan Soal" bila soal simulasi = isi bank, atau
+           bila mapel memakai paket soal (pilihan paket/mode ada di dialog). */
+        if (examCount(cfg[0]) === SUBJECTS[cfg[0]].bank.length || SUBJECTS[cfg[0]].packages) {
           allBtn.classList.add("hidden");
           examBtn.textContent = "Latihan Soal";
         }
@@ -4184,7 +5110,7 @@
 
     function renderResult(res, opts) {
       $("timeout-note").classList.toggle("hidden", !opts.auto);
-      $("done-label").textContent = (opts.dateLabel ? "Riwayat \u00b7 " : "") + (SESSION_MODE === "all" ? "Hasil Mode Bebas" : "Hasil Mode Simulasi");
+      $("done-label").textContent = (opts.dateLabel ? "Riwayat \u00b7 " : "") + (SESSION_MODE === "all" ? "Hasil Mode Bebas" : "Hasil Mode Simulasi") + (SESSION_PAKET ? " \u00b7 " + paketLabel(SESSION_PAKET) : "");
       $("score-total").textContent = res.score;
       $("score-max").textContent = 100;
       var mins = Math.floor((opts.elapsed || 0) / 60), secs = (opts.elapsed || 0) % 60;
@@ -4246,7 +5172,7 @@
         var list = loadHistory();
         list.unshift({
           id: "h" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
-          subject: SUBJECT, mode: SESSION_MODE, date: Date.now(), elapsed: elapsedUsed,
+          subject: SUBJECT, mode: SESSION_MODE, paket: SESSION_PAKET || null, date: Date.now(), elapsed: elapsedUsed,
           score: res.score, correct: res.correct, partial: res.partial, wrong: res.wrong, empty: res.empty, total: res.total,
           questions: QUESTIONS, answers: answers
         });
@@ -4292,7 +5218,7 @@
           dispScore = Math.round(pts / a.questions.length * 100);
         }
         html += '<div class="history-row" role="button" tabindex="0" data-history-id="' + a.id + '">' +
-          '<span class="history-line"><b>' + modeLabel + '</b> \u00b7 ' + fmtHistoryDateShort(a.date) + '</span>' +
+          '<span class="history-line"><b>' + modeLabel + '</b>' + (a.paket ? ' \u00b7 ' + paketLabel(a.paket) : '') + ' \u00b7 ' + fmtHistoryDateShort(a.date) + '</span>' +
           '<span class="history-score">' + dispScore + '<small>/100</small></span>' +
           '<span class="history-chev" aria-hidden="true">\u203a</span></div>';
       });
@@ -4308,6 +5234,7 @@
       renderHistory("indo");
       renderHistory("inggris");
       renderHistory("pai");
+      renderHistory("mtk");
     }
 
     /* ================= Fast scroll (layar hasil) ================= */
@@ -4410,6 +5337,7 @@
       if (!a || !SUBJECTS[a.subject] || !Array.isArray(a.questions) || !a.questions.length) return;
       SUBJECT = a.subject;
       SESSION_MODE = a.mode;
+      SESSION_PAKET = a.paket || null;
       BLOCKS = SUBJECTS[a.subject].blocks;
       BLOCK_ORDER = SUBJECTS[a.subject].order;
       QUESTIONS = a.questions;
@@ -4443,7 +5371,13 @@
     $("btn-cancel-finish").addEventListener("click", closeConfirm);
     $("btn-confirm-finish").addEventListener("click", function () { finishExam(false); });
     $("modal-overlay").addEventListener("click", function (e) { if (e.target === this) closeConfirm(); });
-    $("btn-confirm-start").addEventListener("click", function () { if (pendingStart && pendingStart.mode) { var p = pendingStart; closeStartConfirm(); startExam(p.subject, p.mode); } });
+    $("btn-confirm-start").addEventListener("click", function () { if (pendingStart && pendingStart.mode) { var p = pendingStart; closeStartConfirm(); startExam(p.subject, p.mode, { paket: p.paket, acak: p.acak }); } });
+    $("ms-paket-1").addEventListener("click", function () { setStartPaket(1); });
+    $("ms-paket-2").addEventListener("click", function () { setStartPaket(2); });
+    $("ms-paket-3").addEventListener("click", function () { setStartPaket(3); });
+    $("ms-paket-all").addEventListener("click", function () { setStartPaket("all"); });
+    $("ms-acak-no").addEventListener("click", function () { setStartAcak(false); });
+    $("ms-acak-yes").addEventListener("click", function () { setStartAcak(true); });
     $("btn-cancel-start").addEventListener("click", closeStartConfirm);
     $("ms-mode-exam").addEventListener("click", function () { setStartMode("exam"); });
     $("ms-mode-all").addEventListener("click", function () { setStartMode("all"); });
@@ -4499,7 +5433,15 @@
     $("btn-materi-pai-back-2").addEventListener("click", function () { showScreen("pai"); });
     $("btn-materi-pai-start").addEventListener("click", function () { openStartConfirm("pai", "exam"); });
     $("btn-materi-pai-start-2").addEventListener("click", function () { openStartConfirm("pai", "exam"); });
-    ["pp", "jawa", "indo", "inggris", "pai"].forEach(function (s) {
+    $("btn-mtk-hub").addEventListener("click", function () { showScreen("hub"); });
+    $("btn-mtk-start-card").addEventListener("click", function () { openStartConfirm("mtk", "exam"); });
+    $("btn-mtk-all-card").addEventListener("click", function () { openStartConfirm("mtk", "all"); });
+    $("btn-materi-mtk-card").addEventListener("click", function () { showScreen("materi-mtk"); });
+    $("btn-materi-mtk-back").addEventListener("click", function () { showScreen("mtk"); });
+    $("btn-materi-mtk-back-2").addEventListener("click", function () { showScreen("mtk"); });
+    $("btn-materi-mtk-start").addEventListener("click", function () { openStartConfirm("mtk", "exam"); });
+    $("btn-materi-mtk-start-2").addEventListener("click", function () { openStartConfirm("mtk", "exam"); });
+    ["pp", "jawa", "indo", "inggris", "pai", "mtk"].forEach(function (s) {
       var listEl = $("history-list-" + s);
       if (listEl) listEl.addEventListener("click", function (e) {
         var tg = e.target.closest ? e.target.closest("[data-history-toggle]") : null;
@@ -4568,10 +5510,7 @@
         }
       }
     }
-    ["mtk"].forEach(function (key) {
-      var btn = $("btn-hub-" + key);
-      if (btn) btn.addEventListener("click", function () { openEmptySubject(key); });
-    });
+    $("btn-hub-mtk").addEventListener("click", function () { showScreen("mtk"); });
     $("btn-empty-hub").addEventListener("click", function () { showScreen("hub"); });
     syncOpenSchedule();
     setInterval(syncOpenSchedule, 1000);

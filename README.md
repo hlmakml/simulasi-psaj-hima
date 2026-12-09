@@ -15,7 +15,7 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 | Rabu, 9 Desember 2026 | 07.45–09.00 | Bahasa Indonesia | Available |
 | Kamis, 10 Desember 2026 | 07.45–09.00 | Bahasa Inggris | Available |
 | Jumat, 11 Desember 2026 | 07.45–09.00 | PAIBP | Available |
-| Senin, 14 Desember 2026 | 07.45–09.30 | Matematika | Coming Soon |
+| Senin, 14 Desember 2026 | 07.45–09.30 | Matematika | Available |
 
 ## Mode Bebas (semua mapel)
 
@@ -66,6 +66,16 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 - Timer, navigasi nomor soal, tanda ragu-ragu
 - Skor total (maks 100), skor per elemen, dan pembahasan tiap soal
 - Pembahasan Materi: panduan poin penting lengkap (Bab 1 Al-Qur'an dan Hadis, Bab 2 Akidah, Bab 3 Akhlak, Bab 4 Fikih, Bab 5 Sejarah Peradaban Islam), bisa dibuka dari beranda dan dari halaman hasil
+
+## Matematika (buka Kamis, 10 Desember 2026 pukul 06.00 WIB)
+
+- 90 soal di bank: 3 paket × 30 soal, satu soal untuk tiap baris Kisi-Kisi PSAJ Matematika Kelas 12, SMK Negeri 2 Pekalongan, penyusun Casbari. Per paket: 21 pilihan ganda (5 opsi A–E), 4 pilihan ganda kompleks / MCMA (pilih 3 jawaban benar), 5 Benar-Salah (nilai 3 pernyataan); nilai sebagian berlaku untuk MCMA dan Benar-Salah
+- Paket 1 sesuai kisi-kisi (level kognitif L1/L2/L3 sesuai kisi-kisi), Paket 2 lebih sulit (dua langkah, angka kurang bulat, gabungan konsep), Paket 3 tersulit (multi-langkah, gabungan dua konsep, soal HOTS); ketiga paket memakai 30 indikator yang sama
+- Dua mode latihan: Simulasi (30 soal per paket, timer 105 menit sesuai durasi ujian — kisi-kisi menyebut 90 menit, jadwal ujian menyebut 07.45–09.30 = 105 menit; dipakai 105 menit) dan Mode Bebas (pilih 1 paket atau semua paket 90 soal sekaligus, tanpa batas waktu; urutan soal bisa dipilih acak atau tidak). "Semua Paket" hanya tersedia di Mode Bebas. Skor maksimal 100 (skor persen) di kedua mode; porsi tetap per elemen: Geometri 5, Bilangan 8, Aljabar dan Fungsi 10, Analisis Data dan Peluang 7
+- Chip "Paket N" tampil di header soal (Mode Simulasi maupun Mode Bebas) supaya soal dari paket yang sama indikatornya bisa dibedakan; nama paket juga tampil di dialog lanjutkan ujian, layar hasil, dan baris riwayat
+- Timer, navigasi nomor soal, tanda ragu-ragu
+- Skor total (maks 100), skor per elemen, dan pembahasan tiap soal
+- Pembahasan Materi: panduan poin penting lengkap (Bab 1 Geometri, Bab 2 Bilangan, Bab 3 Aljabar dan Fungsi, Bab 4 Analisis Data dan Peluang), bisa dibuka dari beranda dan dari halaman hasil
 
 ## Tema
 
