@@ -6004,5 +6004,12 @@
     try { history.replaceState({ screen: "hub" }, ""); } catch (e) {}
     maybeResume();
     </script>
+    <!-- Vercel Web Analytics: hitung pengunjung (anonim, tanpa cookie).
+         Situs satu halaman, jadi semua kunjungan tercatat sebagai halaman "/".
+         Aktif bila Web Analytics diaktifkan untuk project ini di dashboard Vercel. -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>
