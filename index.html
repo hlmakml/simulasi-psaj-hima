@@ -366,6 +366,32 @@
       .materi-guide .band-dark .formula { color: #A5B4FC; }
       .materi-guide .band-dark .formula-teal { color: #5EEAD4; }
       .materi-guide .quote-note { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-faint); }
+      .materi-guide h3.sub-h { margin-top: 28px; }
+      /* ---------- Kalkulator Waris (Bab 6 PAIBP) ---------- */
+      .waris-calc { border: 1.5px solid var(--line); background: var(--surface); padding: 16px; margin-top: 16px; }
+      .waris-calc .waris-title { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 19px; color: var(--ink); margin: 0 0 4px; }
+      .waris-calc .waris-sub { font-size: 14px; color: var(--ink-soft); margin: 0 0 16px; }
+      .waris-grid { display: grid; gap: 14px; }
+      .waris-field > label { display: block; font-weight: 700; font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+      .waris-field .hint { display: block; font-weight: 400; font-size: 13px; color: var(--ink-faint); margin-top: 4px; line-height: 1.45; }
+      .waris-field input[type="number"] { width: 100%; min-height: 48px; padding: 10px 12px; font-family: "Inter", sans-serif; font-size: 16px; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 0; }
+      .waris-field input[type="number"]:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
+      .waris-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .waris-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+      .waris-opt { display: inline-flex; align-items: center; gap: 7px; border: 1.5px solid var(--line); background: var(--surface); padding: 10px 12px; font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+      .waris-opt input { accent-color: var(--primary); width: 18px; height: 18px; margin: 0; }
+      .waris-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .waris-actions .btn { flex: 1 1 140px; }
+      .waris-result { margin-top: 20px; }
+      .waris-result h4 { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 16px; color: var(--ink); margin: 20px 0 8px; }
+      .waris-result h4:first-child { margin-top: 0; }
+      .waris-steps { margin: 0 0 8px; padding-left: 20px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.65; }
+      .waris-steps > li { margin-bottom: 10px; }
+      .waris-steps ul { margin: 6px 0 0; padding-left: 18px; }
+      .waris-steps ul li { margin-bottom: 4px; }
+      .waris-alert { border: 1.5px solid var(--amber); background: var(--amber-soft); color: var(--ink); padding: 12px 14px; font-size: 14.5px; line-height: 1.55; }
+      .waris-note { font-size: 13px; line-height: 1.55; color: var(--ink-faint); margin-top: 14px; }
+      .waris-check { font-weight: 700; color: var(--ink); }
       @media (max-width: 900px) {
         .materi-guide .hero-left, .materi-guide .hero-right, .materi-guide .col-4, .materi-guide .col-6 { grid-column: 1 / 13; }
         .materi-guide .hero-right { border-left: none; border-top: 2px solid var(--ink); padding-left: 0; padding-top: 16px; }
@@ -678,7 +704,7 @@
             <h3>PAIBP</h3>
             <p>Jumat, 11 Desember 2026 &middot; 07.45&ndash;09.00</p>
             <ul class="feature-list">
-              <li><strong>30 soal</strong> &middot; Pembahasan <strong>5 bab</strong></li>
+              <li><strong>30 soal</strong> &middot; Pembahasan <strong>7 bab</strong></li>
               <li>Mode Simulasi 75 menit / Mode Bebas tanpa batas waktu</li>
               <li>Skor maksimal 100</li>
             </ul>
@@ -883,7 +909,7 @@
           <div class="info-cell"><div class="num">30</div><div class="lbl">Soal latihan di bank</div></div>
           <div class="info-cell"><div class="num">30</div><div class="lbl">Soal per ujian</div></div>
           <div class="info-cell"><div class="num">75</div><div class="lbl">Menit simulasi</div></div>
-          <div class="info-cell"><div class="num">5</div><div class="lbl">Bab pembahasan materi</div></div>
+          <div class="info-cell"><div class="num">7</div><div class="lbl">Bab pembahasan materi</div></div>
         </div>
 
         <div class="panel">
@@ -909,6 +935,8 @@
               <li><strong>Bab 3</strong> &mdash; Akhlak (No. 13&ndash;19)</li>
               <li><strong>Bab 4</strong> &mdash; Fikih (No. 20&ndash;26)</li>
               <li><strong>Bab 5</strong> &mdash; Sejarah Peradaban Islam (No. 27&ndash;30)</li>
+              <li><strong>Bab 6</strong> &mdash; Mawaris, pendalaman waris (No. 24&ndash;26)</li>
+              <li><strong>Bab 7</strong> &mdash; Organisasi Islam di Indonesia (No. 29&ndash;30)</li>
             </ul>
             <button class="btn btn-ghost" id="btn-materi-pai-card" type="button">Buka Pembahasan Materi</button>
           </article>
@@ -924,6 +952,17 @@
             </ul>
             <button class="btn btn-primary" id="btn-pai-start-card" type="button">Mode Simulasi 30 Soal (Acak)</button>
             <button class="btn btn-ghost" id="btn-pai-all-card" type="button" style="margin-top:10px">Mode Bebas 30 Soal</button>
+          </article>
+          <article class="feature-card teal">
+            <p class="feature-tag">3 &middot; Latihan hitung</p>
+            <h3>Kalkulator Waris</h3>
+            <p>Hitung pembagian waris (faraid) untuk berbagai kondisi ahli waris — lengkap dengan penjelasan langkah demi langkah: siapa yang terhijab, asal masalah, 'aul, radd, dan sisa untuk ashabah.</p>
+            <ul class="feature-list">
+              <li><strong>Isi harta bersih</strong> dan ahli waris yang ada</li>
+              <li><strong>Bagian tiap ahli waris</strong> dalam pecahan dan rupiah</li>
+              <li><strong>Penjelasan lengkap</strong> tiap langkah perhitungan</li>
+            </ul>
+            <button class="btn btn-ghost" id="btn-waris-calc-card" type="button">Buka Kalkulator Waris</button>
           </article>
         </div>
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
@@ -1801,16 +1840,18 @@
           <a href="#materi-pai-bab3">Bab 3 &middot; Akhlak</a>
           <a href="#materi-pai-bab4">Bab 4 &middot; Fikih</a>
           <a href="#materi-pai-bab5">Bab 5 &middot; Sejarah Peradaban Islam</a>
+          <a href="#materi-pai-bab6">Bab 6 &middot; Mawaris</a>
+          <a href="#materi-pai-bab7">Bab 7 &middot; Organisasi Islam di Indonesia</a>
         </nav>
         <div class="materi-guide">
 <header class="grid">
     <div class="hero-left">
       <h1>Panduan Poin Penting PSAJ PAIBP Kelas XII</h1>
-      <p class="deck">Ringkasan cepat seluruh 30 soal PSAJ PAIBP: <strong>Al-Qur'an dan Hadis</strong> (6 soal), <strong>Akidah</strong> (6 soal), <strong>Akhlak</strong> (7 soal), <strong>Fikih</strong> (7 soal), dan <strong>Sejarah Peradaban Islam</strong> (4 soal), lengkap dengan poin wajib hafal dan contohnya. Disusun berdasarkan Kisi-Kisi PSAJ PAIBP SMK Negeri 2 Pekalongan Tahun Ajaran 2026/2027 (Mohamad Atfal, S.Ag.).</p>
+      <p class="deck">Ringkasan cepat seluruh 30 soal PSAJ PAIBP: <strong>Al-Qur'an dan Hadis</strong> (6 soal), <strong>Akidah</strong> (6 soal), <strong>Akhlak</strong> (7 soal), <strong>Fikih</strong> (7 soal), dan <strong>Sejarah Peradaban Islam</strong> (4 soal), lengkap dengan poin wajib hafal dan contohnya. Disusun berdasarkan Kisi-Kisi PSAJ PAIBP SMK Negeri 2 Pekalongan Tahun Ajaran 2026/2027 (Mohamad Atfal, S.Ag.). Dua bab pendalaman ditambahkan: <strong>Bab 6 Mawaris</strong> (terkait No. 24&ndash;26, lengkap dengan Kalkulator Waris) dan <strong>Bab 7 Organisasi Islam di Indonesia</strong> (terkait No. 29&ndash;30).</p>
     </div>
     <div class="hero-right">
       <div class="emphasis-num">30</div>
-      <p class="emphasis-sub"><strong>19 PG</strong> &middot; <strong>4 MCMA</strong> &middot; <strong>7 Benar-Salah</strong><br><strong>5 Bab</strong> &middot; Skor maksimal <strong>100</strong></p>
+      <p class="emphasis-sub"><strong>19 PG</strong> &middot; <strong>4 MCMA</strong> &middot; <strong>7 Benar-Salah</strong><br><strong>7 Bab</strong> &middot; Skor maksimal <strong>100</strong></p>
     </div>
   </header>
 
@@ -2076,6 +2117,192 @@
           </tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <!-- BAB 6: MAWARIS -->
+  <section class="sec-s grid" id="materi-pai-bab6">
+    <div class="full-col">
+      <h2>Bab 6: Mawaris &mdash; Hukum Waris Islam (No. 24&ndash;26)</h2>
+      <p class="measure">Bab pendalaman untuk soal waris (No. 24&ndash;26): cara menghitung pembagian harta peninggalan menurut faraid — siapa yang berhak, berapa bagiannya, dan bagaimana menghitung asal masalah, 'aul, serta radd. Pelajari konsepnya di bawah ini, lalu latih dengan <strong>Kalkulator Waris</strong> di akhir bab.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 24</td>
+              <td>Penghitungan radd</td>
+              <td><span class="formula">Radd</span> = sisa dikembalikan ke zawil furud (kecuali suami/istri) secara proporsional dengan bagian masing-masing</td>
+              <td>Ibu 1/6 + 1 anak perempuan 1/2 &rarr; jumlah 2/3, sisa 1/3 dikembalikan &rarr; ibu 1/4, anak perempuan 3/4. Lihat contoh 2 di bawah.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 25</td>
+              <td>Pembagian waris zawil furud dan ashabah</td>
+              <td>Istri = <span class="formula">1/8 bila ada anak</span>; ayah = <span class="formula">1/6 bila ada anak laki-laki</span>; sisa untuk ashabah dengan perbandingan <span class="formula">anak laki-laki : anak perempuan = 2 : 1</span></td>
+              <td>Asal masalah = KPK penyebut bagian zawil furud. Contoh: istri 1/8, ayah 1/6, ibu 1/6 &rarr; KPK 24.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 26</td>
+              <td>Keadilan dalam pembagian waris</td>
+              <td>Keadilan = <span class="formula">mengikuti faraid</span>; musyawarah hanya mengatur cara pelaksanaan, bukan mengubah besar bagian; kekuatan ekonomi tidak menambah hak waris</td>
+              <td>Bagian anak laki-laki dua kali anak perempuan bukan ketidakadilan — itu ketentuan syariat (QS An-Nisa: 11).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">Pengertian dan dasar hukum</h3>
+      <p><strong>Mawaris</strong> (ilmu faraid) adalah ilmu tentang pembagian harta peninggalan orang yang meninggal kepada ahli warisnya menurut ketentuan syariat. Dasarnya adalah Al-Qur'an surah An-Nisa ayat 11, 12, dan 176. Ayat 11 mengatur bagian anak dan orang tua, ayat 12 mengatur bagian suami/istri dan saudara, ayat 176 mengatur waris kalalah (pewaris tanpa anak dan tanpa ayah). Pembuka ayat 11 menegaskan: <span class="formula">يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ</span> — &ldquo;Allah mensyariatkan bagimu tentang (pembagian warisan untuk) anak-anakmu, yaitu bagian seorang anak laki-laki sama dengan bagian dua orang anak perempuan.&rdquo; Di Indonesia, pembagian waris bagi umat Islam juga diatur dalam Kompilasi Hukum Islam (KHI) yang dipakai Pengadilan Agama.</p>
+
+      <h3 class="sub-h">Rukun, syarat, dan penghalang waris</h3>
+      <p><strong>Rukun waris</strong> ada tiga: pewaris (<em>muwarris</em>) yang meninggal dunia, ahli waris (<em>waris</em>) yang berhak menerima, dan harta peninggalan (<em>tirkah</em>). <strong>Syaratnya</strong>: pewaris benar-benar meninggal dunia, ahli waris masih hidup ketika pewaris wafat, dan hubungan kekerabatan atau perkawinannya jelas. Yang dibagi adalah <strong>harta bersih</strong>: harta peninggalan setelah dikurangi biaya pengurusan jenazah, utang pewaris, dan wasiat (wasiat maksimal sepertiga harta). <strong>Penghalang waris</strong> (<em>mawani'</em>): pembunuhan terhadap pewaris — pembunuh tidak mewarisi; perbedaan agama antara pewaris dan ahli waris; dan perbudakan dalam pembahasan fikih klasik.</p>
+
+      <h3 class="sub-h">Ahli waris: zawil furud dan ashabah</h3>
+      <p><strong>Zawil furud</strong> adalah ahli waris yang bagiannya sudah ditentukan Al-Qur'an. <strong>Ashabah</strong> adalah ahli waris yang mendapat sisa setelah bagian zawil furud dibagikan: <em>ashabah binafsih</em> (laki-laki yang mewarisi sisa, misalnya anak laki-laki, ayah, kakek), <em>ashabah bil ghair</em> (perempuan yang menjadi asabah karena bersama laki-laki sederajat — anak perempuan bersama anak laki-laki, saudara perempuan bersama saudara laki-laki — dengan perbandingan 2 : 1), dan <em>ashabah ma'al ghair</em> (saudara perempuan yang menjadi asabah karena bersama anak perempuan).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Ahli Waris</th><th>Bagian</th><th>Syarat</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Suami</td><td><span class="formula">1/2</span> atau <span class="formula">1/4</span></td><td>1/2 bila pewaris tidak meninggalkan anak; 1/4 bila ada anak</td></tr>
+            <tr><td>Istri</td><td><span class="formula">1/4</span> atau <span class="formula">1/8</span></td><td>1/4 bila pewaris tidak meninggalkan anak; 1/8 bila ada anak</td></tr>
+            <tr><td>Ayah</td><td><span class="formula">1/6</span> (atau 1/6 + sisa)</td><td>1/6 bila ada anak laki-laki; 1/6 + sisa bila hanya ada anak perempuan; asabah bila tidak ada anak</td></tr>
+            <tr><td>Ibu</td><td><span class="formula">1/3</span> atau <span class="formula">1/6</span></td><td>1/3 bila tidak ada anak dan tidak ada 2 saudara atau lebih; 1/6 bila ada anak atau ada 2 saudara atau lebih; 1/3 dari sisa pada kasus 'umariyyatayn</td></tr>
+            <tr><td>Anak perempuan</td><td><span class="formula">1/2</span> atau <span class="formula">2/3</span></td><td>1/2 bila seorang diri; 2/3 bila dua orang atau lebih (dibagi rata); menjadi asabah bila bersama anak laki-laki (2 : 1)</td></tr>
+            <tr><td>Saudara perempuan kandung</td><td><span class="formula">1/2</span> atau <span class="formula">2/3</span></td><td>1/2 bila seorang diri; 2/3 bila dua orang atau lebih; menjadi asabah bila bersama saudara laki-laki (2 : 1) atau bersama anak perempuan</td></tr>
+            <tr><td>Kakek (dari ayah)</td><td><span class="formula">1/6</span> atau asabah</td><td>Bila tidak ada ayah: 1/6 bila ada anak; asabah bila tidak ada anak</td></tr>
+            <tr><td>Nenek</td><td><span class="formula">1/6</span></td><td>Bila tidak ada ibu</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Di luar tabel ini masih ada ahli waris lain, misalnya cucu perempuan dari anak laki-laki, saudara seayah, saudara seibu, dan paman — pembagiannya mengikuti ketentuan fikih yang sama, tetapi tidak dihitung dalam kalkulator di bawah ini.</p>
+
+      <h3 class="sub-h">Hijab: siapa yang terhalang</h3>
+      <p><strong>Hijab hirman</strong> (terhalang penuh, tidak mendapat bagian sama sekali): ayah menghijab kakek; ibu menghijab nenek; anak laki-laki menghijab saudara kandung; ayah dan kakek menghijab saudara kandung. <strong>Hijab nuqsan</strong> (bagian berkurang, bukan hilang): adanya anak membuat bagian suami berkurang dari 1/2 menjadi 1/4 dan bagian istri dari 1/4 menjadi 1/8; adanya anak atau dua saudara atau lebih membuat bagian ibu berkurang dari 1/3 menjadi 1/6.</p>
+
+      <h3 class="sub-h">Asal masalah, 'aul, dan radd</h3>
+      <p><strong>Asal masalah</strong> adalah KPK (kelipatan persekutuan terkecil) dari penyebut-penyebut bagian zawil furud. Contoh: bagian-bagiannya 1/4 dan 1/6 &rarr; penyebut 4 dan 6 &rarr; KPK-nya 12 &rarr; asal masalah 12; suami mendapat 3/12 dan ibu 2/12. <strong>'Aul</strong> terjadi bila jumlah seluruh bagian zawil furud lebih dari 1: asal masalah dinaikkan sesuai jumlah pembilangnya. Contoh: suami 1/4, dua anak perempuan 2/3, ibu 1/6, ayah 1/6 &rarr; asal masalah 12, jumlah pembilang 3 + 8 + 2 + 2 = 15 &rarr; 'aul menjadi 15, sehingga tiap bagian dibagi 15. <strong>Radd</strong> terjadi bila jumlah bagian kurang dari 1 dan tidak ada asabah: sisa dikembalikan kepada zawil furud (kecuali suami/istri) secara proporsional. Contoh: ibu 1/6 dan satu anak perempuan 1/2 &rarr; jumlah 2/3, sisa 1/3 dikembalikan dengan perbandingan 1 : 3 &rarr; ibu 1/4 dan anak perempuan 3/4.</p>
+
+      <h3 class="sub-h">Contoh hitung langkah demi langkah</h3>
+      <p><strong>Contoh 1 — Faraid biasa.</strong> Harta Rp120.000.000. Ahli waris: istri, 1 anak laki-laki, 1 anak perempuan, ayah, ibu. Istri mendapat 1/8 karena ada anak = Rp15.000.000. Ayah mendapat 1/6 karena ada anak laki-laki = Rp20.000.000. Ibu mendapat 1/6 karena ada anak = Rp20.000.000. Sisa = 120.000.000 &minus; 15.000.000 &minus; 20.000.000 &minus; 20.000.000 = Rp65.000.000 untuk anak sebagai asabah dengan perbandingan 2 : 1: anak laki-laki Rp43.333.333 dan anak perempuan Rp21.666.667. Jumlah = Rp120.000.000.</p>
+      <p><strong>Contoh 2 — Radd.</strong> Harta Rp60.000.000. Ahli waris: ibu dan 1 anak perempuan. Ibu mendapat 1/6 karena ada anak = Rp10.000.000. Anak perempuan seorang diri mendapat 1/2 = Rp30.000.000. Jumlah baru Rp40.000.000, masih sisa Rp20.000.000 dan tidak ada asabah &rarr; radd: perbandingan ibu : anak = 1/6 : 1/2 = 1 : 3, sehingga ibu mendapat 1/4 = Rp15.000.000 dan anak perempuan 3/4 = Rp45.000.000. Jumlah = Rp60.000.000.</p>
+      <p><strong>Contoh 3 — 'Aul.</strong> Harta Rp120.000.000. Ahli waris: suami, 2 anak perempuan, ibu, ayah. Suami mendapat 1/4 karena ada anak; dua anak perempuan 2/3; ibu 1/6 karena ada anak; ayah 1/6 karena hanya ada anak perempuan. Jumlah = 1/4 + 2/3 + 1/6 + 1/6 = 15/12 &mdash; lebih dari 1 &rarr; 'aul: asal masalah 12 dinaikkan menjadi 15. Suami 3/15 = Rp24.000.000; tiap anak perempuan 4/15 = Rp32.000.000; ibu 2/15 = Rp16.000.000; ayah 2/15 = Rp16.000.000. Jumlah = Rp120.000.000.</p>
+
+      <h3 class="sub-h">Kalkulator Waris</h3>
+      <p>Isi harta bersih dan ahli waris yang ada, lalu tekan Hitung. Kalkulator menampilkan penjelasan lengkap tiap langkah: siapa yang terhijab dan alasannya, aturan bagian masing-masing, asal masalah, 'aul atau radd bila terjadi, sisa untuk ashabah, dan rekap akhir. Perhitungan mengikuti mazhab Syafi'i / Kompilasi Hukum Islam, sesuai pelajaran SMK.</p>
+      <div class="waris-calc" id="waris-calc">
+        <p class="waris-title">Kalkulator Waris (Faraid)</p>
+        <p class="waris-sub">Alat belajar pembagian waris. Pembagian sesungguhnya sebaiknya dikonsultasikan dengan ahli faraid.</p>
+        <div class="waris-grid">
+          <div class="waris-field">
+            <label for="waris-harta">Harta bersih (Rp)</label>
+            <input type="number" id="waris-harta" min="0" step="1" inputmode="numeric" placeholder="Contoh: 120000000">
+            <span class="hint">Harta peninggalan setelah dikurangi biaya pengurusan jenazah, utang, dan wasiat.</span>
+          </div>
+          <div class="waris-field">
+            <label>Pasangan pewaris (pilih satu)</label>
+            <div class="waris-opts">
+              <label class="waris-opt"><input type="radio" name="waris-pasangan" value="tidak" checked> Tidak ada</label>
+              <label class="waris-opt"><input type="radio" name="waris-pasangan" value="suami"> Suami</label>
+              <label class="waris-opt"><input type="radio" name="waris-pasangan" value="istri"> Istri</label>
+            </div>
+          </div>
+          <div class="waris-row">
+            <div class="waris-field">
+              <label for="waris-anak-lk">Anak laki-laki (jumlah)</label>
+              <input type="number" id="waris-anak-lk" min="0" step="1" inputmode="numeric" value="0">
+            </div>
+            <div class="waris-field">
+              <label for="waris-anak-pr">Anak perempuan (jumlah)</label>
+              <input type="number" id="waris-anak-pr" min="0" step="1" inputmode="numeric" value="0">
+            </div>
+          </div>
+          <div class="waris-field">
+            <label>Orang tua pewaris</label>
+            <div class="waris-opts">
+              <label class="waris-opt"><input type="checkbox" id="waris-ayah"> Ayah ada</label>
+              <label class="waris-opt"><input type="checkbox" id="waris-ibu"> Ibu ada</label>
+            </div>
+          </div>
+          <div class="waris-row">
+            <div class="waris-field">
+              <label for="waris-sdr-lk">Saudara kandung laki-laki (jumlah)</label>
+              <input type="number" id="waris-sdr-lk" min="0" step="1" inputmode="numeric" value="0">
+            </div>
+            <div class="waris-field">
+              <label for="waris-sdr-pr">Saudara kandung perempuan (jumlah)</label>
+              <input type="number" id="waris-sdr-pr" min="0" step="1" inputmode="numeric" value="0">
+            </div>
+          </div>
+          <div class="waris-field">
+            <label>Kakek dan nenek pewaris</label>
+            <div class="waris-opts">
+              <label class="waris-opt"><input type="checkbox" id="waris-kakek"> Kakek (dari ayah) ada</label>
+              <label class="waris-opt"><input type="checkbox" id="waris-nenek"> Nenek ada</label>
+            </div>
+            <span class="hint">Kakek terhijab bila ayah ada; nenek terhijab bila ibu ada.</span>
+          </div>
+        </div>
+        <div class="waris-actions">
+          <button class="btn btn-primary" id="waris-hitung" type="button">Hitung</button>
+          <button class="btn btn-ghost" id="waris-reset" type="button">Reset</button>
+        </div>
+        <div id="waris-result" class="waris-result" aria-live="polite"></div>
+        <p class="waris-note">Penyederhanaan yang dipakai kalkulator: bila kakek hadir bersama saudara kandung tanpa anak, kakek dihitung 1/6 dan saudara berbagi sisa sebagai asabah (dalam perincian fikih, hubungan kakek dan saudara dibahas tersendiri). Kalkulator ini hanya menghitung ahli waris di atas; cucu, saudara seayah/seibu, dan paman tidak termasuk. Ini kalkulator belajar — pembagian sesungguhnya sebaiknya dikonsultasikan dengan ahli faraid.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 7: ORGANISASI ISLAM DI INDONESIA -->
+  <section class="sec-s grid" id="materi-pai-bab7">
+    <div class="full-col">
+      <h2>Bab 7: Organisasi Islam di Indonesia (No. 29&ndash;30)</h2>
+      <p class="measure">Bab pendalaman untuk soal organisasi Islam (No. 29&ndash;30): tiga organisasi besar — Muhammadiyah, Nahdlatul Ulama (NU), dan Sarekat Islam — serta peran mereka dalam pendidikan, dakwah, dan pergerakan kebangsaan.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">No. 29</td>
+              <td>Inovasi pendidikan organisasi Islam</td>
+              <td>Muhammadiyah: <span class="formula">sekolah/madrasah modern</span> memadukan agama dan ilmu umum; NU: <span class="formula">pesantren + jaringan Ma'arif</span></td>
+              <td>Keduanya mempelopori pembaharuan pendidikan Islam — bukan menolak pendidikan modern.</td>
+            </tr>
+            <tr>
+              <td class="num">No. 30</td>
+              <td>Hikmah peran organisasi Islam</td>
+              <td>Hikmah: <span class="formula">teladan ulama, ukhuwah berorganisasi, kontribusi bagi kemerdekaan dan bangsa</span></td>
+              <td>Fanatisme golongan bertentangan dengan hikmah berorganisasi; organisasi adalah wadah dakwah dan khidmah, bukan ajang permusuhan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">Muhammadiyah (1912)</h3>
+      <p>Didirikan pada 1912 di Yogyakarta oleh <strong>KH Ahmad Dahlan</strong>. Muhammadiyah adalah gerakan tajdid (pembaharuan) yang mengajak umat kembali kepada Al-Qur'an dan Sunah dengan pemahaman yang rasional dan terbuka pada ilmu modern. Ciri khasnya adalah pendidikan: sekolah dan madrasah yang memadukan pelajaran agama dengan kurikulum umum, serta amal usaha di bidang kesehatan (rumah sakit dan klinik PKU — Penolong Kesengsaraan Oemoem), panti asuhan, dan dakwah. Gagasan Ahmad Dahlan — misalnya bahwa ilmu agama dan ilmu umum sama-sama penting — menjadi fondasi pendidikan Islam modern di Indonesia.</p>
+
+      <h3 class="sub-h">Nahdlatul Ulama / NU (1926)</h3>
+      <p>Didirikan pada 1926 di Jombang oleh <strong>KH Hasyim Asy'ari</strong> bersama para ulama pesantren. NU menjaga tradisi Ahlussunnah wal Jamaah dan peran pesantren sebagai pusat ilmu dan dakwah. Kekuatan NU ada pada jaringan pesantren dan lembaga pendidikan Ma'arif yang tersebar di desa-desa, serta jam'iyah (perkumpulan) ulama dan santri. Dalam perjuangan kemerdekaan, KH Hasyim Asy'ari mengeluarkan fatwa Resolusi Jihad pada 22 Oktober 1945 yang membakar semangat mempertahankan kemerdekaan — tanggal itu kini diperingati sebagai Hari Santri.</p>
+
+      <h3 class="sub-h">Sarekat Islam</h3>
+      <p>Berawal dari Sarekat Dagang Islam (1911) di Surakarta yang didirikan <strong>Haji Samanhudi</strong> untuk membela pedagang pribumi, lalu berkembang menjadi Sarekat Islam (1912) di bawah pimpinan <strong>HOS Tjokroaminoto</strong>. Sarekat Islam adalah organisasi pergerakan massa pertama di Indonesia: ia mengajarkan kesadaran berorganisasi, membela rakyat kecil, dan mendidik kader-kader pergerakan — banyak tokoh pergerakan nasional belajar berorganisasi dari Sarekat Islam.</p>
+
+      <h3 class="sub-h">Peran dalam pergerakan kebangsaan</h3>
+      <p>Organisasi Islam bukan hanya bergerak di bidang agama. Tokoh-tokohnya duduk dalam BPUPKI yang merumuskan dasar negara — misalnya KH Wahid Hasyim (NU) dan Ki Bagus Hadikusumo (Muhammadiyah). Kaum santri dan kader organisasi Islam ikut mempertahankan kemerdekaan, termasuk lewat Resolusi Jihad 1945. Pelajaran dari sejarah ini: perjuangan kebangsaan Indonesia tidak bisa dipisahkan dari kontribusi umat Islam yang terorganisir.</p>
+
+      <h3 class="sub-h">Pendidikan: madrasah, pesantren, dan sekolah</h3>
+      <p>Ketiga organisasi memajukan pendidikan dengan caranya masing-masing. Muhammadiyah membangun sekolah dan madrasah modern yang mengajarkan agama bersama ilmu umum. NU mengembangkan pesantren — tempat santri belajar kitab kuning, akhlak, dan kemandirian — serta jaringan sekolah Ma'arif. Sarekat Islam merintis pendidikan rakyat dan kesadaran politik lewat perkumpulan dan kursus-kursus. Bersama-sama, mereka membuat pendidikan Islam menjangkau rakyat luas, bukan hanya kalangan tertentu.</p>
+
+      <h3 class="sub-h">Dakwah dan kegiatan sosial</h3>
+      <p>Dakwah organisasi Islam berjalan lewat pendidikan, layanan kesehatan, dan kegiatan sosial: pengajian dan majelis taklim, rumah sakit dan klinik, santunan anak yatim dan fakir miskin, serta pemberdayaan ekonomi umat. Dakwah yang dibarengi amal nyata (dakwah bil hal) membuat ajaran Islam dirasakan manfaatnya oleh masyarakat luas, bukan hanya didengar sebagai ceramah.</p>
+
+      <h3 class="sub-h">Hikmah berorganisasi</h3>
+      <p>Berorganisasi melatih ukhuwah (persaudaraan), musyawarah, dan kerja sama dalam kebaikan; dakwah menjadi terorganisir dan berkelanjutan, bukan sekadar usaha perorangan; dan umat memiliki wadah untuk berkontribusi bagi bangsa. Sebaliknya, fanatisme golongan — merasa organisasinya paling benar dan merendahkan yang lain — justru merusak ukhuwah dan bertentangan dengan hikmah berorganisasi itu sendiri.</p>
     </div>
   </section>
         </div>
@@ -5886,6 +6113,300 @@
     $("btn-materi-inggris-back-2").addEventListener("click", function () { showScreen("inggris"); });
     $("btn-materi-inggris-start").addEventListener("click", function () { openStartConfirm("inggris", "exam"); });
     $("btn-materi-inggris-start-2").addEventListener("click", function () { openStartConfirm("inggris", "exam"); });
+    /* ================= Kalkulator Waris (Bab 6 PAIBP) ================= */
+    /* Aritmetika pecahan eksak supaya 1/3 dan 2/3 tidak meleset karena
+       pembulatan desimal. Semua bagian dihitung sebagai pecahan, baru
+       dikali harta dan dibulatkan ke rupiah terdekat di akhir. */
+    function warisGcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+    function warisLcm(a, b) { return a / warisGcd(a, b) * b; }
+    function warisFrac(n, d) {
+      if (d === undefined) d = 1;
+      if (d < 0) { n = -n; d = -d; }
+      var g = warisGcd(n, d);
+      return { n: n / g, d: d / g };
+    }
+    function warisAdd(a, b) { return warisFrac(a.n * b.d + b.n * a.d, a.d * b.d); }
+    function warisMul(a, b) { return warisFrac(a.n * b.n, a.d * b.d); }
+    function warisDiv(a, b) { return warisFrac(a.n * b.d, a.d * b.n); }
+    function warisCmp(a, b) { var l = a.n * b.d - b.n * a.d; return l > 0 ? 1 : (l < 0 ? -1 : 0); }
+    function warisFracStr(f) { return f.d === 1 ? String(f.n) : (f.n + "/" + f.d); }
+    function warisRp(n) { return "Rp" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+    function warisEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+    /* Perhitungan faraid (mazhab Syafi'i / KHI) untuk ahli waris yang
+       didukung kalkulator ini. Input: { harta, spouse: "tidak"|"suami"|"istri",
+       sons, daughters, ayah, ibu, broM, broF, kakek, nenek }.
+       Kembali: { error } atau { harta, heirs, hijab, asal, aul, radd,
+       remainder, undistributed, html }. */
+    function hitungWaris(inp) {
+      var harta = Math.floor(Number(inp.harta) || 0);
+      var sons = Math.max(0, Math.floor(Number(inp.sons) || 0));
+      var daughters = Math.max(0, Math.floor(Number(inp.daughters) || 0));
+      var broM = Math.max(0, Math.floor(Number(inp.broM) || 0));
+      var broF = Math.max(0, Math.floor(Number(inp.broF) || 0));
+      var spouse = inp.spouse === "suami" ? "suami" : (inp.spouse === "istri" ? "istri" : "tidak");
+      var ayah = !!inp.ayah, ibu = !!inp.ibu, kakek = !!inp.kakek, nenek = !!inp.nenek;
+      var hasChild = sons > 0 || daughters > 0;
+      var hasSon = sons > 0;
+      var sibCount = broM + broF;
+      var hasHeir = spouse !== "tidak" || sons > 0 || daughters > 0 || ayah || ibu || broM > 0 || broF > 0 || kakek || nenek;
+      if (!hasHeir) return { error: "Belum ada ahli waris yang dipilih. Pilih pasangan, anak, orang tua, saudara, kakek, atau nenek terlebih dahulu." };
+      if (harta <= 0) return { error: "Masukkan nominal harta bersih (Rp) lebih dari 0 terlebih dahulu." };
+
+      /* --- Hijab --- */
+      var hijab = [];
+      var kakekHijab = ayah;
+      var nenekHijab = ibu;
+      if (ayah && kakek) hijab.push({ label: "Kakek (dari ayah)", reason: "terhijab oleh ayah" });
+      if (ibu && nenek) hijab.push({ label: "Nenek", reason: "terhijab oleh ibu" });
+      /* Penyederhanaan kalkulator: bila kakek hadir bersama saudara tanpa
+         anak, kakek dihitung 1/6 dan saudara berbagi sisa sebagai asabah. */
+      var kakekSibCase = kakek && !kakekHijab && !hasChild && sibCount > 0;
+      var sibHijab = hasSon || ayah || (kakek && !kakekHijab && !kakekSibCase);
+      if (sibHijab && sibCount > 0) {
+        var why = hasSon ? "terhijab oleh anak laki-laki" : (ayah ? "terhijab oleh ayah" : "terhijab oleh kakek");
+        if (broM > 0) hijab.push({ label: broM + " saudara kandung laki-laki", reason: why });
+        if (broF > 0) hijab.push({ label: broF + " saudara kandung perempuan", reason: why });
+      }
+      var umar = spouse !== "tidak" && ayah && ibu && !hasChild && sibCount === 0 && !kakek && !nenek;
+
+      /* --- Bagian pasti (zawil furud) dan ashabah --- */
+      var heirs = [];
+      function addHeir(key, label, count, share, rule, kind) {
+        heirs.push({ key: key, label: label, count: count, share: share, amount: 0, rule: rule, kind: kind || "furud" });
+      }
+      var asabah = null;
+      if (spouse === "suami") {
+        var ss = hasChild ? warisFrac(1, 4) : warisFrac(1, 2);
+        addHeir("suami", "Suami", 1, ss, "Suami mendapat " + warisFracStr(ss) + " karena " + (hasChild ? "pewaris meninggalkan anak." : "pewaris tidak meninggalkan anak."), "furud");
+      } else if (spouse === "istri") {
+        var si = hasChild ? warisFrac(1, 8) : warisFrac(1, 4);
+        addHeir("istri", "Istri", 1, si, "Istri mendapat " + warisFracStr(si) + " karena " + (hasChild ? "pewaris meninggalkan anak." : "pewaris tidak meninggalkan anak."), "furud");
+      }
+      if (ayah) {
+        if (umar) {
+          addHeir("ayah", "Ayah", 1, null, "Kasus 'umariyyatayn: ayah menjadi asabah dan mendapat sisa setelah bagian suami/istri dan ibu.", "umar");
+        } else if (hasSon) {
+          addHeir("ayah", "Ayah", 1, warisFrac(1, 6), "Ayah mendapat 1/6 karena pewaris meninggalkan anak laki-laki.", "furud");
+        } else if (hasChild) {
+          addHeir("ayah", "Ayah", 1, warisFrac(1, 6), "Ayah mendapat 1/6 karena pewaris meninggalkan anak perempuan; ayah juga menjadi asabah sehingga mendapat sisa.", "furud");
+          asabah = { members: [{ key: "ayah", label: "Ayah", count: 1, weight: 1, rule: "Ayah mendapat seluruh sisa sebagai asabah." }], rule: "Ayah menjadi asabah: setelah bagian zawil furud dibagikan, sisa harta menjadi milik ayah." };
+        } else {
+          asabah = { members: [{ key: "ayah", label: "Ayah", count: 1, weight: 1, rule: "Ayah mendapat seluruh sisa sebagai asabah." }], rule: "Ayah menjadi asabah karena pewaris tidak meninggalkan anak: setelah bagian zawil furud dibagikan, sisa harta menjadi milik ayah." };
+        }
+      }
+      if (ibu) {
+        if (umar) {
+          addHeir("ibu", "Ibu", 1, null, "Kasus 'umariyyatayn: ibu mendapat 1/3 dari sisa setelah bagian suami/istri.", "umar");
+        } else if (hasChild || sibCount >= 2) {
+          addHeir("ibu", "Ibu", 1, warisFrac(1, 6), "Ibu mendapat 1/6 karena " + (hasChild ? "pewaris meninggalkan anak." : "ada dua saudara atau lebih."), "furud");
+        } else {
+          addHeir("ibu", "Ibu", 1, warisFrac(1, 3), "Ibu mendapat 1/3 karena pewaris tidak meninggalkan anak dan tidak ada dua saudara atau lebih.", "furud");
+        }
+      }
+      if (daughters > 0) {
+        if (hasSon) {
+          if (!asabah) asabah = { members: [], rule: "Anak laki-laki dan anak perempuan menjadi asabah: sisa harta dibagi dengan perbandingan anak laki-laki : anak perempuan = 2 : 1." };
+          asabah.members.push({ key: "anak-pr", label: "Anak perempuan", count: daughters, weight: 1, rule: "Anak perempuan mendapat 1 bagian dari sisa untuk setiap anak laki-laki yang mendapat 2 bagian (perbandingan 2 : 1)." });
+        } else if (daughters === 1) {
+          addHeir("anak-pr", "Anak perempuan", 1, warisFrac(1, 2), "Anak perempuan seorang diri mendapat 1/2 karena tidak ada anak laki-laki.", "furud");
+        } else {
+          addHeir("anak-pr", "Anak perempuan", daughters, warisFrac(2, 3), "Dua anak perempuan atau lebih mendapat 2/3 bersama karena tidak ada anak laki-laki; dibagi rata.", "furud");
+        }
+      }
+      if (sons > 0) {
+        if (!asabah) asabah = { members: [], rule: "Anak laki-laki menjadi asabah: setelah bagian zawil furud dibagikan, sisa harta menjadi milik anak laki-laki." + (daughters > 0 ? " Karena ada anak perempuan, sisa dibagi dengan perbandingan anak laki-laki : anak perempuan = 2 : 1." : "") };
+        asabah.members.unshift({ key: "anak-lk", label: "Anak laki-laki", count: sons, weight: 2, rule: "Anak laki-laki mendapat 2 bagian dari sisa untuk setiap anak perempuan yang mendapat 1 bagian (perbandingan 2 : 1)." });
+      }
+      if (kakek && !kakekHijab) {
+        if (hasSon) {
+          addHeir("kakek", "Kakek", 1, warisFrac(1, 6), "Kakek mendapat 1/6 karena pewaris meninggalkan anak laki-laki (ayah tidak ada).", "furud");
+        } else if (hasChild) {
+          addHeir("kakek", "Kakek", 1, warisFrac(1, 6), "Kakek mendapat 1/6 karena pewaris meninggalkan anak perempuan; kakek juga menjadi asabah sehingga mendapat sisa.", "furud");
+          asabah = { members: [{ key: "kakek", label: "Kakek", count: 1, weight: 1, rule: "Kakek mendapat seluruh sisa sebagai asabah." }], rule: "Kakek menjadi asabah: setelah bagian zawil furud dibagikan, sisa harta menjadi milik kakek." };
+        } else if (kakekSibCase) {
+          addHeir("kakek", "Kakek", 1, warisFrac(1, 6), "Kakek mendapat 1/6 (penyederhanaan kalkulator untuk kasus kakek bersama saudara tanpa anak).", "furud");
+          asabah = { members: [], rule: "Saudara kandung menjadi asabah: setelah bagian zawil furud dibagikan, sisa harta dibagi dengan perbandingan saudara laki-laki : saudara perempuan = 2 : 1." };
+          if (broM > 0) asabah.members.push({ key: "sdr-lk", label: "Saudara kandung laki-laki", count: broM, weight: 2, rule: "Saudara laki-laki mendapat 2 bagian dari sisa untuk setiap saudara perempuan yang mendapat 1 bagian (perbandingan 2 : 1)." });
+          if (broF > 0) asabah.members.push({ key: "sdr-pr", label: "Saudara kandung perempuan", count: broF, weight: 1, rule: "Saudara perempuan mendapat 1 bagian dari sisa untuk setiap saudara laki-laki yang mendapat 2 bagian (perbandingan 2 : 1)." });
+        } else {
+          asabah = { members: [{ key: "kakek", label: "Kakek", count: 1, weight: 1, rule: "Kakek mendapat seluruh sisa sebagai asabah." }], rule: "Kakek menjadi asabah karena pewaris tidak meninggalkan anak dan ayah: setelah bagian zawil furud dibagikan, sisa harta menjadi milik kakek." };
+        }
+      }
+      if (nenek && !nenekHijab) {
+        addHeir("nenek", "Nenek", 1, warisFrac(1, 6), "Nenek mendapat 1/6 karena ibu tidak ada.", "furud");
+      }
+      if (sibCount > 0 && !sibHijab && !kakekSibCase) {
+        if (broM > 0) {
+          if (!asabah) asabah = { members: [], rule: "Saudara kandung laki-laki menjadi asabah: setelah bagian zawil furud dibagikan, sisa harta menjadi milik saudara laki-laki." + (broF > 0 ? " Karena ada saudara perempuan, sisa dibagi dengan perbandingan saudara laki-laki : saudara perempuan = 2 : 1." : "") };
+          asabah.members.push({ key: "sdr-lk", label: "Saudara kandung laki-laki", count: broM, weight: 2, rule: "Saudara laki-laki mendapat 2 bagian dari sisa untuk setiap saudara perempuan yang mendapat 1 bagian (perbandingan 2 : 1)." });
+        }
+        if (broF > 0) {
+          if (broM > 0) {
+            asabah.members.push({ key: "sdr-pr", label: "Saudara kandung perempuan", count: broF, weight: 1, rule: "Saudara perempuan mendapat 1 bagian dari sisa untuk setiap saudara laki-laki yang mendapat 2 bagian (perbandingan 2 : 1)." });
+          } else if (hasChild) {
+            if (!asabah) asabah = { members: [], rule: "Saudara perempuan menjadi asabah (asabah ma'al ghair) karena bersama anak perempuan: setelah bagian zawil furud dibagikan, sisa harta menjadi milik saudara perempuan." };
+            asabah.members.push({ key: "sdr-pr", label: "Saudara kandung perempuan", count: broF, weight: 1, rule: "Saudara perempuan mendapat seluruh sisa sebagai asabah (asabah ma'al ghair) karena bersama anak perempuan." });
+          } else if (broF === 1) {
+            addHeir("sdr-pr", "Saudara kandung perempuan", 1, warisFrac(1, 2), "Saudara perempuan kandung seorang diri mendapat 1/2 karena tidak ada anak laki-laki, ayah, dan kakek.", "furud");
+          } else {
+            addHeir("sdr-pr", "Saudara kandung perempuan", broF, warisFrac(2, 3), "Dua saudara perempuan kandung atau lebih mendapat 2/3 bersama karena tidak ada anak laki-laki, ayah, dan kakek; dibagi rata.", "furud");
+          }
+        }
+      }
+
+      var res = { harta: harta, heirs: heirs, hijab: hijab, asal: null, aul: null, radd: false, remainder: null, undistributed: null, umar: umar, html: "" };
+      var fixedSum = warisFrac(0, 1);
+      heirs.forEach(function (h) { if (h.share) fixedSum = warisAdd(fixedSum, h.share); });
+      /* Simpan bagian asal sebelum 'aul/radd mengubahnya, untuk penjelasan. */
+      var origShares = heirs.filter(function (h) { return h.share; }).map(function (h) { return { label: h.label, share: h.share }; });
+      var denoms = origShares.map(function (o) { return o.share.d; });
+      var asal = denoms.length ? denoms.reduce(function (a, b) { return warisLcm(a, b); }, 1) : null;
+      res.asal = asal;
+
+      if (umar) {
+        var spShare = spouse === "suami" ? warisFrac(1, 2) : warisFrac(1, 4);
+        var remF = warisFrac(spShare.d - spShare.n, spShare.d);
+        var ibuShare = warisMul(remF, warisFrac(1, 3));
+        var ayahShare = warisMul(remF, warisFrac(2, 3));
+        heirs.forEach(function (h) {
+          if (h.key === "suami" || h.key === "istri") h.share = spShare;
+          if (h.key === "ibu") { h.share = ibuShare; h.kind = "umar"; h.rule = "Kasus 'umariyyatayn (hanya ada suami/istri, ayah, dan ibu): ibu mendapat 1/3 dari sisa setelah bagian suami/istri, yaitu 1/3 &times; " + warisFracStr(remF) + " = " + warisFracStr(ibuShare) + "."; }
+          if (h.key === "ayah") { h.share = ayahShare; h.kind = "asabah"; h.rule = "Ayah menjadi asabah: mendapat sisa setelah bagian suami/istri dan ibu, yaitu " + warisFracStr(ayahShare) + "."; }
+        });
+        res.umarDetail = { spouseShare: spShare, remainder: remF, ibuShare: ibuShare, ayahShare: ayahShare };
+      } else if (warisCmp(fixedSum, warisFrac(1, 1)) > 0) {
+        var numSum = 0;
+        heirs.forEach(function (h) { if (h.share) numSum += h.share.n * (asal / h.share.d); });
+        res.aul = numSum;
+        heirs.forEach(function (h) { if (h.share) { h.share = warisFrac(h.share.n * (asal / h.share.d), numSum); h.kind = "aul"; } });
+        if (asabah) asabah.zero = true;
+      } else if (warisCmp(fixedSum, warisFrac(1, 1)) < 0) {
+        var rem = warisFrac(fixedSum.d - fixedSum.n, fixedSum.d);
+        res.remainder = rem;
+        if (asabah) {
+          var totalWeight = 0;
+          asabah.members.forEach(function (m) { totalWeight += m.weight * m.count; });
+          asabah.members.forEach(function (m) {
+            var frac = warisMul(rem, warisFrac(m.weight * m.count, totalWeight));
+            heirs.push({ key: m.key, label: m.label, count: m.count, share: frac, amount: 0, rule: m.rule, kind: "asabah" });
+          });
+          res.asabah = asabah;
+        } else {
+          var nonSpouse = heirs.filter(function (h) { return h.share && h.key !== "suami" && h.key !== "istri"; });
+          var nsSum = warisFrac(0, 1);
+          nonSpouse.forEach(function (h) { nsSum = warisAdd(nsSum, h.share); });
+          if (nonSpouse.length > 0 && warisCmp(nsSum, warisFrac(0, 1)) > 0) {
+            res.radd = true;
+            res.raddFrom = fixedSum;
+            nonSpouse.forEach(function (h) { h.share = warisDiv(h.share, nsSum); h.kind = "radd"; });
+          } else {
+            res.undistributed = rem;
+          }
+        }
+      } else {
+        if (asabah) asabah.zero = true;
+      }
+
+      /* --- Nominal (rupiah), dibulatkan; selisih pembulatan diletakkan
+         pada bagian terbesar supaya jumlahnya sama persis dengan harta
+         (atau dengan harta dikurangi sisa yang tidak terbagi). --- */
+      var total = 0, maxHeir = null;
+      heirs.forEach(function (h) {
+        h.amount = Math.round(h.share.n / h.share.d * harta);
+        total += h.amount;
+        if (!maxHeir || h.amount > maxHeir.amount) maxHeir = h;
+      });
+      var targetTotal = res.undistributed ? harta - Math.round(res.undistributed.n / res.undistributed.d * harta) : harta;
+      var diff = targetTotal - total;
+      if (diff !== 0 && maxHeir) { maxHeir.amount += diff; total += diff; }
+      res.total = total;
+
+      /* --- Penjelasan langkah demi langkah --- */
+      var steps = [];
+      var heirList = heirs.map(function (h) { return h.label + (h.count > 1 ? " (" + h.count + " orang)" : ""); }).join(", ");
+      var hijabHtml;
+      if (hijab.length) {
+        hijabHtml = "<ul>" + hijab.map(function (x) { return "<li><strong>" + warisEsc(x.label) + "</strong> " + warisEsc(x.reason) + " — tidak mendapat bagian.</li>"; }).join("") + "</ul>";
+      } else {
+        hijabHtml = "<ul><li>Tidak ada ahli waris yang terhijab dalam kasus ini.</li></ul>";
+      }
+      steps.push({ t: "1. Ahli waris yang dihitung dan yang terhijab", b: "<p>Ahli waris yang dihitung: <strong>" + warisEsc(heirList) + "</strong>.</p><p>Yang terhijab:</p>" + hijabHtml });
+      var ruleHtml = "<ul>" + heirs.map(function (h) { return "<li><strong>" + warisEsc(h.label) + (h.count > 1 ? " (" + h.count + " orang)" : "") + ":</strong> " + h.rule + "</li>"; }).join("") + "</ul>";
+      steps.push({ t: "2. Aturan bagian masing-masing ahli waris", b: ruleHtml });
+      if (umar) {
+        steps.push({ t: "3. Asal masalah", b: "<p>Kasus ini adalah <strong>'umariyyatayn</strong> (hanya ada suami/istri, ayah, dan ibu), sehingga ibu tidak memakai 1/3 dari seluruh harta, melainkan <strong>1/3 dari sisa</strong> setelah bagian suami/istri. Karena itu asal masalah tidak dihitung seperti biasa: suami/istri mengambil bagiannya dulu (" + warisFracStr(res.umarDetail.spouseShare) + " dari " + warisRp(harta) + " = " + warisRp(res.umarDetail.spouseShare.n / res.umarDetail.spouseShare.d * harta) + "), sisanya " + warisFracStr(res.umarDetail.remainder) + " = " + warisRp(res.umarDetail.remainder.n / res.umarDetail.remainder.d * harta) + ".</p>" });
+      } else if (asal) {
+        var asalParts = origShares.map(function (o) { return o.label + " " + warisFracStr(o.share) + " = " + (o.share.n * (asal / o.share.d)) + "/" + asal; });
+        steps.push({ t: "3. Asal masalah", b: "<p>Penyebut bagian-bagian zawil furud: " + origShares.map(function (o) { return o.share.d; }).join(", ") + ". KPK-nya adalah <strong>" + asal + "</strong>, jadi asal masalah = " + asal + ". Dalam pecahan berpenyebut " + asal + ": " + warisEsc(asalParts.join("; ")) + ".</p>" });
+      } else {
+        steps.push({ t: "3. Asal masalah", b: "<p>Tidak ada bagian pasti (zawil furud) dalam kasus ini, jadi tidak ada asal masalah: seluruh harta menjadi sisa untuk ashabah.</p>" });
+      }
+      if (res.aul) {
+        steps.push({ t: "4. 'Aul (jumlah bagian melebihi 1)", b: "<p>Jumlah bagian zawil furud = " + warisFracStr(fixedSum) + " — lebih dari 1. Karena itu terjadi <strong>'aul</strong>: asal masalah " + asal + " dinaikkan menjadi <strong>" + res.aul + "</strong> (jumlah seluruh pembilang), dan setiap bagian dibagi dengan " + res.aul + ", bukan " + asal + ". Ashabah (bila ada) tidak mendapat sisa karena harta sudah habis untuk bagian pasti.</p>" });
+      } else if (res.radd) {
+        steps.push({ t: "4. Radd (jumlah bagian kurang dari 1)", b: "<p>Jumlah bagian zawil furud = " + warisFracStr(res.raddFrom) + " — kurang dari 1, dan tidak ada asabah. Karena itu terjadi <strong>radd</strong>: sisa " + warisFracStr(warisFrac(res.raddFrom.d - res.raddFrom.n, res.raddFrom.d)) + " dikembalikan kepada zawil furud (kecuali suami/istri) secara proporsional dengan bagian masing-masing, sehingga jumlah seluruh bagian menjadi 1.</p>" });
+      } else {
+        steps.push({ t: "4. 'Aul dan radd", b: "<p>Jumlah bagian zawil furud = " + warisFracStr(fixedSum) + ". Tidak terjadi 'aul (jumlah tidak melebihi 1) dan tidak terjadi radd (ada asabah yang menerima sisa, atau jumlah sudah pas 1).</p>" });
+      }
+      if (res.remainder && res.asabah) {
+        var splitParts = res.asabah.members.map(function (m) {
+          var f = warisMul(res.remainder, warisFrac(m.weight * m.count, res.asabah.members.reduce(function (a, x) { return a + x.weight * x.count; }, 0)));
+          return m.label + " (" + m.count + " orang, bobot " + m.weight + " tiap orang) = " + warisFracStr(f) + " dari harta = " + warisRp(f.n / f.d * harta);
+        });
+        steps.push({ t: "5. Sisa untuk ashabah", b: "<p>Sisa setelah bagian zawil furud = 1 &minus; " + warisFracStr(fixedSum) + " = <strong>" + warisFracStr(res.remainder) + "</strong> = " + warisRp(res.remainder.n / res.remainder.d * harta) + ". " + warisEsc(res.asabah.rule) + "</p><ul>" + splitParts.map(function (s) { return "<li>" + warisEsc(s) + ".</li>"; }).join("") + "</ul>" });
+      } else if (res.undistributed) {
+        steps.push({ t: "5. Sisa untuk ashabah", b: "<p>Tidak ada asabah dan tidak ada zawil furud lain selain suami/istri, sehingga sisa " + warisFracStr(res.undistributed) + " = " + warisRp(res.undistributed.n / res.undistributed.d * harta) + " <strong>tidak terbagi</strong> dalam kalkulator ini. Konsultasikan ke ahli faraid.</p>" });
+      } else if (res.asabah && res.asabah.zero) {
+        steps.push({ t: "5. Sisa untuk ashabah", b: "<p>Jumlah bagian zawil furud sudah pas 1, jadi ashabah tidak mendapat sisa.</p>" });
+      } else if (umar) {
+        steps.push({ t: "5. Sisa untuk ashabah", b: "<p>Ayah menjadi asabah dan mendapat sisa setelah bagian suami/istri dan ibu: " + warisFracStr(res.umarDetail.ayahShare) + " = " + warisRp(res.umarDetail.ayahShare.n / res.umarDetail.ayahShare.d * harta) + ".</p>" });
+      } else {
+        steps.push({ t: "5. Sisa untuk ashabah", b: "<p>Tidak ada asabah dalam kasus ini.</p>" });
+      }
+      var rows = heirs.map(function (h) {
+        var per = h.count > 1 ? warisRp(h.amount / h.count) : "&mdash;";
+        return "<tr><td>" + warisEsc(h.label) + (h.count > 1 ? " (" + h.count + " orang)" : "") + "</td><td class=\"num\">" + warisFracStr(h.share) + "</td><td class=\"num\">" + warisRp(h.amount) + "</td><td class=\"num\">" + per + "</td></tr>";
+      }).join("");
+      steps.push({ t: "6. Rekap akhir", b: "<div class=\"table-wrap\"><table><thead><tr><th>Ahli Waris</th><th>Bagian</th><th>Nominal</th><th>Per Orang</th></tr></thead><tbody>" + rows + "</tbody></table></div><p class=\"waris-check\">Pemeriksaan: jumlah seluruh bagian = " + warisRp(total) + (res.undistributed ? " + sisa yang tidak terbagi " + warisRp(res.undistributed.n / res.undistributed.d * harta) + " = " + warisRp(harta) + " (harta)." : " — sama dengan harta " + warisRp(harta) + ".") + "</p>" });
+      res.html = "<h4>Hasil perhitungan — harta " + warisRp(harta) + "</h4><ol class=\"waris-steps\">" + steps.map(function (s) { return "<li><strong>" + warisEsc(s.t) + "</strong><br>" + s.b + "</li>"; }).join("") + "</ol>";
+      return res;
+    }
+
+    function renderWaris() {
+      var sp = "tidak";
+      var radios = document.getElementsByName("waris-pasangan");
+      for (var i = 0; i < radios.length; i++) { if (radios[i].checked) sp = radios[i].value; }
+      var res = hitungWaris({
+        harta: $("waris-harta").value,
+        spouse: sp,
+        sons: $("waris-anak-lk").value,
+        daughters: $("waris-anak-pr").value,
+        ayah: $("waris-ayah").checked,
+        ibu: $("waris-ibu").checked,
+        broM: $("waris-sdr-lk").value,
+        broF: $("waris-sdr-pr").value,
+        kakek: $("waris-kakek").checked,
+        nenek: $("waris-nenek").checked
+      });
+      var box = $("waris-result");
+      if (res.error) { box.innerHTML = '<div class="waris-alert">' + warisEsc(res.error) + "</div>"; return; }
+      box.innerHTML = res.html;
+    }
+    function resetWaris() {
+      $("waris-harta").value = "";
+      var radios = document.getElementsByName("waris-pasangan");
+      for (var i = 0; i < radios.length; i++) { radios[i].checked = radios[i].value === "tidak"; }
+      $("waris-anak-lk").value = 0;
+      $("waris-anak-pr").value = 0;
+      $("waris-ayah").checked = false;
+      $("waris-ibu").checked = false;
+      $("waris-sdr-lk").value = 0;
+      $("waris-sdr-pr").value = 0;
+      $("waris-kakek").checked = false;
+      $("waris-nenek").checked = false;
+      $("waris-result").innerHTML = "";
+    }
     $("btn-pai-hub").addEventListener("click", function () { showScreen("hub"); });
     $("btn-pai-start-card").addEventListener("click", function () { openStartConfirm("pai", "exam"); });
     $("btn-pai-all-card").addEventListener("click", function () { openStartConfirm("pai", "all"); });
@@ -5894,6 +6415,12 @@
     $("btn-materi-pai-back-2").addEventListener("click", function () { showScreen("pai"); });
     $("btn-materi-pai-start").addEventListener("click", function () { openStartConfirm("pai", "exam"); });
     $("btn-materi-pai-start-2").addEventListener("click", function () { openStartConfirm("pai", "exam"); });
+    $("btn-waris-calc-card").addEventListener("click", function () {
+      showScreen("materi-pai");
+      setTimeout(function () { var el = $("materi-pai-bab6"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth" }); }, 450);
+    });
+    $("waris-hitung").addEventListener("click", renderWaris);
+    $("waris-reset").addEventListener("click", resetWaris);
     $("btn-mtk-hub").addEventListener("click", function () { showScreen("hub"); });
     $("btn-mtk-start-card").addEventListener("click", function () { openStartConfirm("mtk", "exam"); });
     $("btn-mtk-all-card").addEventListener("click", function () { openStartConfirm("mtk", "all"); });

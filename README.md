@@ -65,7 +65,7 @@ Situs live: https://simulasi-psaj-hima.vercel.app/
 - Dua mode latihan: Simulasi (30 soal, timer 75 menit sesuai durasi ujian) dan Latihan Semua Soal (30 soal, tanpa batas waktu); skor maksimal 100 (skor persen) di kedua mode; porsi tetap per elemen: Al-Qur'an dan Hadis 6, Akidah 6, Akhlak 7, Fikih 7, Sejarah Peradaban Islam 4
 - Timer, navigasi nomor soal, tanda ragu-ragu
 - Skor total (maks 100), skor per elemen, dan pembahasan tiap soal
-- Pembahasan Materi: panduan poin penting lengkap (Bab 1 Al-Qur'an dan Hadis, Bab 2 Akidah, Bab 3 Akhlak, Bab 4 Fikih, Bab 5 Sejarah Peradaban Islam), bisa dibuka dari beranda dan dari halaman hasil
+- Pembahasan Materi: panduan poin penting lengkap (Bab 1 Al-Qur'an dan Hadis, Bab 2 Akidah, Bab 3 Akhlak, Bab 4 Fikih, Bab 5 Sejarah Peradaban Islam) plus dua bab pendalaman (Bab 6 Mawaris — terkait No. 24–26, lengkap dengan Kalkulator Waris interaktif; Bab 7 Organisasi Islam di Indonesia — terkait No. 29–30), bisa dibuka dari beranda dan dari halaman hasil
 
 ## Matematika (buka Kamis, 10 Desember 2026 pukul 06.00 WIB)
 
