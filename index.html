@@ -332,6 +332,7 @@
       .materi-top .btn { flex: 1; min-width: 160px; }
       .materi-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
       .materi-nav a { font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 600; color: var(--primary-dark); background: var(--primary-soft); padding: 6px 12px; text-decoration: none; }
+      .materi-nav-label { align-self: center; font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); padding: 6px 0 6px 4px; }
       .materi-nav a:hover { background: #E0E7FF; }
       .materi-guide .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 20px; }
       .materi-guide .sec-s { margin-top: 48px; }
@@ -935,8 +936,11 @@
               <li><strong>Bab 3</strong> &mdash; Akhlak (No. 13&ndash;19)</li>
               <li><strong>Bab 4</strong> &mdash; Fikih (No. 20&ndash;26)</li>
               <li><strong>Bab 5</strong> &mdash; Sejarah Peradaban Islam (No. 27&ndash;30)</li>
-              <li><strong>Bab 6</strong> &mdash; Mawaris, pendalaman waris (No. 24&ndash;26)</li>
-              <li><strong>Bab 7</strong> &mdash; Organisasi Islam di Indonesia (No. 29&ndash;30)</li>
+            </ul>
+            <p><strong>Materi pendalaman</strong> &mdash; terpisah dari pembahasan kisi-kisi:</p>
+            <ul class="feature-list">
+              <li><strong>Bab 6</strong> &mdash; Mawaris, pendalaman waris</li>
+              <li><strong>Bab 7</strong> &mdash; Organisasi Islam di Indonesia</li>
             </ul>
             <button class="btn btn-ghost" id="btn-materi-pai-card" type="button">Buka Pembahasan Materi</button>
           </article>
@@ -1840,6 +1844,7 @@
           <a href="#materi-pai-bab3">Bab 3 &middot; Akhlak</a>
           <a href="#materi-pai-bab4">Bab 4 &middot; Fikih</a>
           <a href="#materi-pai-bab5">Bab 5 &middot; Sejarah Peradaban Islam</a>
+          <span class="materi-nav-label">Materi Pendalaman:</span>
           <a href="#materi-pai-bab6">Bab 6 &middot; Mawaris</a>
           <a href="#materi-pai-bab7">Bab 7 &middot; Organisasi Islam di Indonesia</a>
         </nav>
@@ -1847,7 +1852,7 @@
 <header class="grid">
     <div class="hero-left">
       <h1>Panduan Poin Penting PSAJ PAIBP Kelas XII</h1>
-      <p class="deck">Ringkasan cepat seluruh 30 soal PSAJ PAIBP: <strong>Al-Qur'an dan Hadis</strong> (6 soal), <strong>Akidah</strong> (6 soal), <strong>Akhlak</strong> (7 soal), <strong>Fikih</strong> (7 soal), dan <strong>Sejarah Peradaban Islam</strong> (4 soal), lengkap dengan poin wajib hafal dan contohnya. Disusun berdasarkan Kisi-Kisi PSAJ PAIBP SMK Negeri 2 Pekalongan Tahun Ajaran 2026/2027 (Mohamad Atfal, S.Ag.). Dua bab pendalaman ditambahkan: <strong>Bab 6 Mawaris</strong> (terkait No. 24&ndash;26, lengkap dengan Kalkulator Waris) dan <strong>Bab 7 Organisasi Islam di Indonesia</strong> (terkait No. 29&ndash;30).</p>
+      <p class="deck">Ringkasan cepat seluruh 30 soal PSAJ PAIBP: <strong>Al-Qur'an dan Hadis</strong> (6 soal), <strong>Akidah</strong> (6 soal), <strong>Akhlak</strong> (7 soal), <strong>Fikih</strong> (7 soal), dan <strong>Sejarah Peradaban Islam</strong> (4 soal), lengkap dengan poin wajib hafal dan contohnya. Disusun berdasarkan Kisi-Kisi PSAJ PAIBP SMK Negeri 2 Pekalongan Tahun Ajaran 2026/2027 (Mohamad Atfal, S.Ag.). Terpisah dari pembahasan kisi-kisi, ada dua bab pendalaman yang berdiri sendiri: <strong>Bab 6 Mawaris</strong> (lengkap dengan Kalkulator Waris) dan <strong>Bab 7 Organisasi Islam di Indonesia</strong>.</p>
     </div>
     <div class="hero-right">
       <div class="emphasis-num">30</div>
@@ -2123,36 +2128,8 @@
   <!-- BAB 6: MAWARIS -->
   <section class="sec-s grid" id="materi-pai-bab6">
     <div class="full-col">
-      <h2>Bab 6: Mawaris &mdash; Hukum Waris Islam (No. 24&ndash;26)</h2>
-      <p class="measure">Bab pendalaman untuk soal waris (No. 24&ndash;26): cara menghitung pembagian harta peninggalan menurut faraid — siapa yang berhak, berapa bagiannya, dan bagaimana menghitung asal masalah, 'aul, serta radd. Pelajari konsepnya di bawah ini, lalu latih dengan <strong>Kalkulator Waris</strong> di akhir bab.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="num">No. 24</td>
-              <td>Penghitungan radd</td>
-              <td><span class="formula">Radd</span> = sisa dikembalikan ke zawil furud (kecuali suami/istri) secara proporsional dengan bagian masing-masing</td>
-              <td>Ibu 1/6 + 1 anak perempuan 1/2 &rarr; jumlah 2/3, sisa 1/3 dikembalikan &rarr; ibu 1/4, anak perempuan 3/4. Lihat contoh 2 di bawah.</td>
-            </tr>
-            <tr>
-              <td class="num">No. 25</td>
-              <td>Pembagian waris zawil furud dan ashabah</td>
-              <td>Istri = <span class="formula">1/8 bila ada anak</span>; ayah = <span class="formula">1/6 bila ada anak laki-laki</span>; sisa untuk ashabah dengan perbandingan <span class="formula">anak laki-laki : anak perempuan = 2 : 1</span></td>
-              <td>Asal masalah = KPK penyebut bagian zawil furud. Contoh: istri 1/8, ayah 1/6, ibu 1/6 &rarr; KPK 24.</td>
-            </tr>
-            <tr>
-              <td class="num">No. 26</td>
-              <td>Keadilan dalam pembagian waris</td>
-              <td>Keadilan = <span class="formula">mengikuti faraid</span>; musyawarah hanya mengatur cara pelaksanaan, bukan mengubah besar bagian; kekuatan ekonomi tidak menambah hak waris</td>
-              <td>Bagian anak laki-laki dua kali anak perempuan bukan ketidakadilan — itu ketentuan syariat (QS An-Nisa: 11).</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
+      <h2>Bab 6: Mawaris &mdash; Hukum Waris Islam (Materi Pendalaman)</h2>
+      <p class="measure">Bab pendalaman yang berdiri sendiri, terpisah dari pembahasan kisi-kisi: cara menghitung pembagian harta peninggalan menurut faraid — siapa yang berhak, berapa bagiannya, dan bagaimana menghitung asal masalah, 'aul, serta radd. Pelajari konsepnya di bawah ini, lalu latih dengan <strong>Kalkulator Waris</strong> di akhir bab.</p>
       <h3 class="sub-h">Pengertian dan dasar hukum</h3>
       <p><strong>Mawaris</strong> (ilmu faraid) adalah ilmu tentang pembagian harta peninggalan orang yang meninggal kepada ahli warisnya menurut ketentuan syariat. Dasarnya adalah Al-Qur'an surah An-Nisa ayat 11, 12, dan 176. Ayat 11 mengatur bagian anak dan orang tua, ayat 12 mengatur bagian suami/istri dan saudara, ayat 176 mengatur waris kalalah (pewaris tanpa anak dan tanpa ayah). Pembuka ayat 11 menegaskan: <span class="formula">يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ</span> — &ldquo;Allah mensyariatkan bagimu tentang (pembagian warisan untuk) anak-anakmu, yaitu bagian seorang anak laki-laki sama dengan bagian dua orang anak perempuan.&rdquo; Di Indonesia, pembagian waris bagi umat Islam juga diatur dalam Kompilasi Hukum Islam (KHI) yang dipakai Pengadilan Agama.</p>
 
@@ -2259,30 +2236,8 @@
   <!-- BAB 7: ORGANISASI ISLAM DI INDONESIA -->
   <section class="sec-s grid" id="materi-pai-bab7">
     <div class="full-col">
-      <h2>Bab 7: Organisasi Islam di Indonesia (No. 29&ndash;30)</h2>
-      <p class="measure">Bab pendalaman untuk soal organisasi Islam (No. 29&ndash;30): tiga organisasi besar — Muhammadiyah, Nahdlatul Ulama (NU), dan Sarekat Islam — serta peran mereka dalam pendidikan, dakwah, dan pergerakan kebangsaan.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>No.</th><th>Indikator Soal</th><th>Poin Wajib Hafal</th><th>Contoh / Trik Cepat</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="num">No. 29</td>
-              <td>Inovasi pendidikan organisasi Islam</td>
-              <td>Muhammadiyah: <span class="formula">sekolah/madrasah modern</span> memadukan agama dan ilmu umum; NU: <span class="formula">pesantren + jaringan Ma'arif</span></td>
-              <td>Keduanya mempelopori pembaharuan pendidikan Islam — bukan menolak pendidikan modern.</td>
-            </tr>
-            <tr>
-              <td class="num">No. 30</td>
-              <td>Hikmah peran organisasi Islam</td>
-              <td>Hikmah: <span class="formula">teladan ulama, ukhuwah berorganisasi, kontribusi bagi kemerdekaan dan bangsa</span></td>
-              <td>Fanatisme golongan bertentangan dengan hikmah berorganisasi; organisasi adalah wadah dakwah dan khidmah, bukan ajang permusuhan.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
+      <h2>Bab 7: Organisasi Islam di Indonesia (Materi Pendalaman)</h2>
+      <p class="measure">Bab pendalaman yang berdiri sendiri, terpisah dari pembahasan kisi-kisi: tiga organisasi besar — Muhammadiyah, Nahdlatul Ulama (NU), dan Sarekat Islam — serta peran mereka dalam pendidikan, dakwah, dan pergerakan kebangsaan.</p>
       <h3 class="sub-h">Muhammadiyah (1912)</h3>
       <p>Didirikan pada 1912 di Yogyakarta oleh <strong>KH Ahmad Dahlan</strong>. Muhammadiyah adalah gerakan tajdid (pembaharuan) yang mengajak umat kembali kepada Al-Qur'an dan Sunah dengan pemahaman yang rasional dan terbuka pada ilmu modern. Ciri khasnya adalah pendidikan: sekolah dan madrasah yang memadukan pelajaran agama dengan kurikulum umum, serta amal usaha di bidang kesehatan (rumah sakit dan klinik PKU — Penolong Kesengsaraan Oemoem), panti asuhan, dan dakwah. Gagasan Ahmad Dahlan — misalnya bahwa ilmu agama dan ilmu umum sama-sama penting — menjadi fondasi pendidikan Islam modern di Indonesia.</p>
 
