@@ -6331,44 +6331,44 @@
       } else {
         hijabHtml = "<ul><li>Tidak ada ahli waris yang terhijab dalam kasus ini.</li></ul>";
       }
-      steps.push({ t: "1. Ahli waris yang dihitung dan yang terhijab", b: "<p>Ahli waris yang dihitung: <strong>" + warisEsc(heirList) + "</strong>.</p><p>Yang terhijab:</p>" + hijabHtml });
+      steps.push({ t: "Ahli waris yang dihitung dan yang terhijab", b: "<p>Ahli waris yang dihitung: <strong>" + warisEsc(heirList) + "</strong>.</p><p>Yang terhijab:</p>" + hijabHtml });
       var ruleHtml = "<ul>" + heirs.map(function (h) { return "<li><strong>" + warisEsc(h.label) + (h.count > 1 ? " (" + h.count + " orang)" : "") + ":</strong> " + h.rule + "</li>"; }).join("") + "</ul>";
-      steps.push({ t: "2. Aturan bagian masing-masing ahli waris", b: ruleHtml });
+      steps.push({ t: "Aturan bagian masing-masing ahli waris", b: ruleHtml });
       if (umar) {
-        steps.push({ t: "3. Asal masalah", b: "<p>Kasus ini adalah <strong>'umariyyatayn</strong> (hanya ada suami/istri, ayah, dan ibu), sehingga ibu tidak memakai 1/3 dari seluruh harta, melainkan <strong>1/3 dari sisa</strong> setelah bagian suami/istri. Karena itu asal masalah tidak dihitung seperti biasa: suami/istri mengambil bagiannya dulu (" + warisFracStr(res.umarDetail.spouseShare) + " dari " + warisRp(harta) + " = " + warisRp(res.umarDetail.spouseShare.n / res.umarDetail.spouseShare.d * harta) + "), sisanya " + warisFracStr(res.umarDetail.remainder) + " = " + warisRp(res.umarDetail.remainder.n / res.umarDetail.remainder.d * harta) + ".</p>" });
+        steps.push({ t: "Asal masalah", b: "<p>Kasus ini adalah <strong>'umariyyatayn</strong> (hanya ada suami/istri, ayah, dan ibu), sehingga ibu tidak memakai 1/3 dari seluruh harta, melainkan <strong>1/3 dari sisa</strong> setelah bagian suami/istri. Karena itu asal masalah tidak dihitung seperti biasa: suami/istri mengambil bagiannya dulu (" + warisFracStr(res.umarDetail.spouseShare) + " dari " + warisRp(harta) + " = " + warisRp(res.umarDetail.spouseShare.n / res.umarDetail.spouseShare.d * harta) + "), sisanya " + warisFracStr(res.umarDetail.remainder) + " = " + warisRp(res.umarDetail.remainder.n / res.umarDetail.remainder.d * harta) + ".</p>" });
       } else if (asal) {
         var asalParts = origShares.map(function (o) { return o.label + " " + warisFracStr(o.share) + " = " + (o.share.n * (asal / o.share.d)) + "/" + asal; });
-        steps.push({ t: "3. Asal masalah", b: "<p>Penyebut bagian-bagian zawil furud: " + origShares.map(function (o) { return o.share.d; }).join(", ") + ". KPK-nya adalah <strong>" + asal + "</strong>, jadi asal masalah = " + asal + ". Dalam pecahan berpenyebut " + asal + ": " + warisEsc(asalParts.join("; ")) + ".</p>" });
+        steps.push({ t: "Asal masalah", b: "<p>Penyebut bagian-bagian zawil furud: " + origShares.map(function (o) { return o.share.d; }).join(", ") + ". KPK-nya adalah <strong>" + asal + "</strong>, jadi asal masalah = " + asal + ". Dalam pecahan berpenyebut " + asal + ": " + warisEsc(asalParts.join("; ")) + ".</p>" });
       } else {
-        steps.push({ t: "3. Asal masalah", b: "<p>Tidak ada bagian pasti (zawil furud) dalam kasus ini, jadi tidak ada asal masalah: seluruh harta menjadi sisa untuk ashabah.</p>" });
+        steps.push({ t: "Asal masalah", b: "<p>Tidak ada bagian pasti (zawil furud) dalam kasus ini, jadi tidak ada asal masalah: seluruh harta menjadi sisa untuk ashabah.</p>" });
       }
       if (res.aul) {
-        steps.push({ t: "4. 'Aul (jumlah bagian melebihi 1)", b: "<p>Jumlah bagian zawil furud = " + warisFracStr(fixedSum) + " — lebih dari 1. Karena itu terjadi <strong>'aul</strong>: asal masalah " + asal + " dinaikkan menjadi <strong>" + res.aul + "</strong> (jumlah seluruh pembilang), dan setiap bagian dibagi dengan " + res.aul + ", bukan " + asal + ". Ashabah (bila ada) tidak mendapat sisa karena harta sudah habis untuk bagian pasti.</p>" });
+        steps.push({ t: "'Aul (jumlah bagian melebihi 1)", b: "<p>Jumlah bagian zawil furud = " + warisFracStr(fixedSum) + " — lebih dari 1. Karena itu terjadi <strong>'aul</strong>: asal masalah " + asal + " dinaikkan menjadi <strong>" + res.aul + "</strong> (jumlah seluruh pembilang), dan setiap bagian dibagi dengan " + res.aul + ", bukan " + asal + ". Ashabah (bila ada) tidak mendapat sisa karena harta sudah habis untuk bagian pasti.</p>" });
       } else if (res.radd) {
-        steps.push({ t: "4. Radd (jumlah bagian kurang dari 1)", b: "<p>Jumlah bagian zawil furud = " + warisFracStr(res.raddFrom) + " — kurang dari 1, dan tidak ada asabah. Karena itu terjadi <strong>radd</strong>: sisa " + warisFracStr(warisFrac(res.raddFrom.d - res.raddFrom.n, res.raddFrom.d)) + " dikembalikan kepada zawil furud (kecuali suami/istri) secara proporsional dengan bagian masing-masing, sehingga jumlah seluruh bagian menjadi 1.</p>" });
+        steps.push({ t: "Radd (jumlah bagian kurang dari 1)", b: "<p>Jumlah bagian zawil furud = " + warisFracStr(res.raddFrom) + " — kurang dari 1, dan tidak ada asabah. Karena itu terjadi <strong>radd</strong>: sisa " + warisFracStr(warisFrac(res.raddFrom.d - res.raddFrom.n, res.raddFrom.d)) + " dikembalikan kepada zawil furud (kecuali suami/istri) secara proporsional dengan bagian masing-masing, sehingga jumlah seluruh bagian menjadi 1.</p>" });
       } else {
-        steps.push({ t: "4. 'Aul dan radd", b: "<p>Jumlah bagian zawil furud = " + warisFracStr(fixedSum) + ". Tidak terjadi 'aul (jumlah tidak melebihi 1) dan tidak terjadi radd (ada asabah yang menerima sisa, atau jumlah sudah pas 1).</p>" });
+        steps.push({ t: "'Aul dan radd", b: "<p>Jumlah bagian zawil furud = " + warisFracStr(fixedSum) + ". Tidak terjadi 'aul (jumlah tidak melebihi 1) dan tidak terjadi radd (ada asabah yang menerima sisa, atau jumlah sudah pas 1).</p>" });
       }
       if (res.remainder && res.asabah) {
         var splitParts = res.asabah.members.map(function (m) {
           var f = warisMul(res.remainder, warisFrac(m.weight * m.count, res.asabah.members.reduce(function (a, x) { return a + x.weight * x.count; }, 0)));
           return m.label + " (" + m.count + " orang, bobot " + m.weight + " tiap orang) = " + warisFracStr(f) + " dari harta = " + warisRp(f.n / f.d * harta);
         });
-        steps.push({ t: "5. Sisa untuk ashabah", b: "<p>Sisa setelah bagian zawil furud = 1 &minus; " + warisFracStr(fixedSum) + " = <strong>" + warisFracStr(res.remainder) + "</strong> = " + warisRp(res.remainder.n / res.remainder.d * harta) + ". " + warisEsc(res.asabah.rule) + "</p><ul>" + splitParts.map(function (s) { return "<li>" + warisEsc(s) + ".</li>"; }).join("") + "</ul>" });
+        steps.push({ t: "Sisa untuk ashabah", b: "<p>Sisa setelah bagian zawil furud = 1 &minus; " + warisFracStr(fixedSum) + " = <strong>" + warisFracStr(res.remainder) + "</strong> = " + warisRp(res.remainder.n / res.remainder.d * harta) + ". " + warisEsc(res.asabah.rule) + "</p><ul>" + splitParts.map(function (s) { return "<li>" + warisEsc(s) + ".</li>"; }).join("") + "</ul>" });
       } else if (res.undistributed) {
-        steps.push({ t: "5. Sisa untuk ashabah", b: "<p>Tidak ada asabah dan tidak ada zawil furud lain selain suami/istri, sehingga sisa " + warisFracStr(res.undistributed) + " = " + warisRp(res.undistributed.n / res.undistributed.d * harta) + " <strong>tidak terbagi</strong> dalam kalkulator ini. Konsultasikan ke ahli faraid.</p>" });
+        steps.push({ t: "Sisa untuk ashabah", b: "<p>Tidak ada asabah dan tidak ada zawil furud lain selain suami/istri, sehingga sisa " + warisFracStr(res.undistributed) + " = " + warisRp(res.undistributed.n / res.undistributed.d * harta) + " <strong>tidak terbagi</strong> dalam kalkulator ini. Konsultasikan ke ahli faraid.</p>" });
       } else if (res.asabah && res.asabah.zero) {
-        steps.push({ t: "5. Sisa untuk ashabah", b: "<p>Jumlah bagian zawil furud sudah pas 1, jadi ashabah tidak mendapat sisa.</p>" });
+        steps.push({ t: "Sisa untuk ashabah", b: "<p>Jumlah bagian zawil furud sudah pas 1, jadi ashabah tidak mendapat sisa.</p>" });
       } else if (umar) {
-        steps.push({ t: "5. Sisa untuk ashabah", b: "<p>Ayah menjadi asabah dan mendapat sisa setelah bagian suami/istri dan ibu: " + warisFracStr(res.umarDetail.ayahShare) + " = " + warisRp(res.umarDetail.ayahShare.n / res.umarDetail.ayahShare.d * harta) + ".</p>" });
+        steps.push({ t: "Sisa untuk ashabah", b: "<p>Ayah menjadi asabah dan mendapat sisa setelah bagian suami/istri dan ibu: " + warisFracStr(res.umarDetail.ayahShare) + " = " + warisRp(res.umarDetail.ayahShare.n / res.umarDetail.ayahShare.d * harta) + ".</p>" });
       } else {
-        steps.push({ t: "5. Sisa untuk ashabah", b: "<p>Tidak ada asabah dalam kasus ini.</p>" });
+        steps.push({ t: "Sisa untuk ashabah", b: "<p>Tidak ada asabah dalam kasus ini.</p>" });
       }
       var rows = heirs.map(function (h) {
         var per = h.count > 1 ? warisRp(h.amount / h.count) : "&mdash;";
         return "<tr><td>" + warisEsc(h.label) + (h.count > 1 ? " (" + h.count + " orang)" : "") + "</td><td class=\"num\">" + warisFracStr(h.share) + "</td><td class=\"num\">" + warisRp(h.amount) + "</td><td class=\"num\">" + per + "</td></tr>";
       }).join("");
-      steps.push({ t: "6. Rekap akhir", b: "<div class=\"table-wrap\"><table><thead><tr><th>Ahli Waris</th><th>Bagian</th><th>Nominal</th><th>Per Orang</th></tr></thead><tbody>" + rows + "</tbody></table></div><p class=\"waris-check\">Pemeriksaan: jumlah seluruh bagian = " + warisRp(total) + (res.undistributed ? " + sisa yang tidak terbagi " + warisRp(res.undistributed.n / res.undistributed.d * harta) + " = " + warisRp(harta) + " (harta)." : " — sama dengan harta " + warisRp(harta) + ".") + "</p>" });
+      steps.push({ t: "Rekap akhir", b: "<div class=\"table-wrap\"><table><thead><tr><th>Ahli Waris</th><th>Bagian</th><th>Nominal</th><th>Per Orang</th></tr></thead><tbody>" + rows + "</tbody></table></div><p class=\"waris-check\">Pemeriksaan: jumlah seluruh bagian = " + warisRp(total) + (res.undistributed ? " + sisa yang tidak terbagi " + warisRp(res.undistributed.n / res.undistributed.d * harta) + " = " + warisRp(harta) + " (harta)." : " — sama dengan harta " + warisRp(harta) + ".") + "</p>" });
       res.html = "<h4>Hasil perhitungan — harta " + warisRp(harta) + "</h4><ol class=\"waris-steps\">" + steps.map(function (s) { return "<li><strong>" + warisEsc(s.t) + "</strong><br>" + s.b + "</li>"; }).join("") + "</ol>";
       return res;
     }
@@ -6418,6 +6418,18 @@
     $("btn-waris-calc-card").addEventListener("click", function () {
       showScreen("materi-pai");
       setTimeout(function () { var el = $("materi-pai-bab6"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth" }); }, 450);
+    });
+    /* Tautan bab di panduan materi: gulir di dalam panduan. Tanpa ini,
+       klik tautan jangkar memicu popstate yang mengembalikan ke beranda. */
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest(".materi-nav a") : null;
+      if (!t) return;
+      var href = t.getAttribute("href") || "";
+      if (href.charAt(0) !== "#") return;
+      var el = document.getElementById(href.slice(1));
+      if (!el) return;
+      e.preventDefault();
+      if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth" });
     });
     $("waris-hitung").addEventListener("click", renderWaris);
     $("waris-reset").addEventListener("click", resetWaris);
