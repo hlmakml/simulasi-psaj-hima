@@ -5151,7 +5151,41 @@
     /* Navigasi layar dicatat ke riwayat browser agar tombol back HP
        berpindah antar layar di dalam situs, bukan menutup situs.
        how: "push" (bawaan) = entri baru, "replace" = ganti entri saat
-       ini, "silent" = tanpa riwayat (untuk popstate). */
+       ini, "silent" = tanpa riwayat (untuk popstate).
+       Setiap layar juga punya URL path sendiri (per mapel dan per mode)
+       supaya Vercel Web Analytics membedakan halamannya dan tautan
+       langsung per mapel bisa dibagikan. */
+    var SUBJECT_SLUGS = {
+      pp: "pendidikan-pancasila", jawa: "bahasa-jawa", indo: "bahasa-indonesia",
+      inggris: "bahasa-inggris", pai: "paibp", mtk: "matematika"
+    };
+    var SLUG_SUBJECTS = {
+      "pendidikan-pancasila": "pp", "bahasa-jawa": "jawa", "bahasa-indonesia": "indo",
+      "bahasa-inggris": "inggris", "paibp": "pai", "matematika": "mtk"
+    };
+    var SUBJECT_SCREENS = { pp: "start", jawa: "jawa", indo: "indo", inggris: "inggris", pai: "pai", mtk: "mtk" };
+    var MATERI_SCREENS = { pp: "materi", jawa: "materi-jawa", indo: "materi-indo", inggris: "materi-inggris", pai: "materi-pai", mtk: "materi-mtk" };
+    var SCREEN_SUBJECTS = { start: "pp", jawa: "jawa", indo: "indo", inggris: "inggris", pai: "pai", mtk: "mtk" };
+    var MATERI_SCREEN_SUBJECTS = { "materi": "pp", "materi-jawa": "jawa", "materi-indo": "indo", "materi-inggris": "inggris", "materi-pai": "pai", "materi-mtk": "mtk" };
+    var emptySubject = null; /* kunci mapel layar "empty" yang sedang dibuka */
+    function subjectPath(key) { return SUBJECT_SLUGS[key] ? "/" + SUBJECT_SLUGS[key] : "/"; }
+    function modeSlug(mode) { return mode === "all" ? "bebas" : "simulasi"; }
+    function screenPath(name) {
+      if (SCREEN_SUBJECTS[name]) return subjectPath(SCREEN_SUBJECTS[name]);
+      if (MATERI_SCREEN_SUBJECTS[name]) return subjectPath(MATERI_SCREEN_SUBJECTS[name]) + "/materi";
+      if (name === "empty") return emptySubject ? subjectPath(emptySubject) : "/";
+      if (name === "exam") return subjectPath(SUBJECT) + "/" + modeSlug(SESSION_MODE);
+      if (name === "result") return subjectPath(SUBJECT) + "/" + modeSlug(SESSION_MODE) + "/hasil";
+      return "/";
+    }
+    function screenState(name) {
+      var st = { screen: name };
+      if (name === "exam" || name === "result") { st.subject = SUBJECT; st.mode = SESSION_MODE; }
+      else if (SCREEN_SUBJECTS[name]) st.subject = SCREEN_SUBJECTS[name];
+      else if (MATERI_SCREEN_SUBJECTS[name]) st.subject = MATERI_SCREEN_SUBJECTS[name];
+      else if (name === "empty" && emptySubject) st.subject = emptySubject;
+      return st;
+    }
     var currentScreen = "hub";
     function showScreen(name, how) {
       $("screen-hub").classList.toggle("hidden", name !== "hub");
@@ -5174,14 +5208,16 @@
       updateFastScroll();
       var ex = $("modal-exit-overlay");
       if (ex) ex.classList.add("hidden");
+      if (SCREEN_SUBJECTS[name]) SUBJECT = SCREEN_SUBJECTS[name];
+      else if (MATERI_SCREEN_SUBJECTS[name]) SUBJECT = MATERI_SCREEN_SUBJECTS[name];
+      else if (name === "empty" && emptySubject) SUBJECT = emptySubject;
       if (how === "silent") { currentScreen = name; return; }
-      if (name === currentScreen && how !== "replace") return;
+      var path = screenPath(name);
+      if (name === currentScreen && how !== "replace" && location.pathname === path) return;
       currentScreen = name;
       try {
-        var st = { screen: name };
-        if (name === "exam") st.subject = SUBJECT;
-        if (how === "replace") history.replaceState(st, "");
-        else history.pushState(st, "");
+        if (how === "replace") history.replaceState(screenState(name), "", path);
+        else history.pushState(screenState(name), "", path);
       } catch (e) {}
     }
 
@@ -5195,16 +5231,27 @@
       var st = e.state || {};
       var s = st.screen || "hub";
       if (currentScreen === "exam" && examRunning && !leavingExam) {
-        try { history.pushState({ screen: "exam", subject: SUBJECT }, ""); } catch (err) {}
+        try { history.pushState(screenState("exam"), "", screenPath("exam")); } catch (err) {}
         if (TOTAL_TIME === null) openExitConfirm();
+        return;
+      }
+      if (leavingExam && s === "exam") {
+        /* Entri ujian tambahan dari back yang dibatalkan (memilih tetap
+           di ujian): lewati sampai entri sebelum ujian. */
+        history.back();
         return;
       }
       leavingExam = false;
       /* Entri ujian lama (misal dari back yang diblokir saat Simulasi)
          tidak boleh menampilkan layar ujian yang sudah selesai: kembali
-         ke halaman mapelnya. */
+         ke halaman mapelnya dan perbaiki URL entri ini. */
       if (s === "exam" && !examRunning) {
-        s = { pp: "start", jawa: "jawa", indo: "indo" }[st.subject] || "hub";
+        s = SUBJECT_SCREENS[st.subject] || "hub";
+        if (st.subject && SUBJECT_SLUGS[st.subject]) SUBJECT = st.subject;
+        try { history.replaceState(screenState(s), "", screenPath(s)); } catch (err) {}
+      } else if (st.subject && SUBJECT_SLUGS[st.subject] && s !== "exam" && s !== "result") {
+        SUBJECT = st.subject;
+        if (s === "empty") emptySubject = st.subject;
       }
       showScreen(s, "silent");
     });
@@ -5807,10 +5854,10 @@
       });
       $("review-list").innerHTML = rv;
 
-      /* Selesai dari layar ujian: ganti entri ujian dengan hasil, supaya
-         back dari hasil kembali ke halaman mapel, bukan ke ujian yang
-         sudah selesai. Dari riwayat: entri baru biasa. */
-      showScreen("result", currentScreen === "exam" ? "replace" : undefined);
+      /* Hasil selalu entri riwayat baru (URL .../hasil) supaya terhitung
+         analitik. Back dari hasil masuk ke entri ujian lama, yang oleh
+         handler popstate diarahkan ke halaman mapel. */
+      showScreen("result");
     }
 
     /* ================= Riwayat mengerjakan ================= */
@@ -6449,6 +6496,7 @@
       return pad(h) + ":" + pad(m) + ":" + pad(sec);
     }
     function openEmptySubject(key) {
+      emptySubject = key;
       $("empty-subject").textContent = OPEN_SUBJECTS[key].name;
       showScreen("empty");
     }
@@ -6496,26 +6544,50 @@
       pendingResume = null;
       $("modal-resume-overlay").classList.add("hidden");
     });
-    $("btn-exit-stay").addEventListener("click", function () {
+    function stayInExam() {
       hideModal($("modal-exit-overlay"));
-    });
+      /* Back tadi sudah memindahkan riwayat; dorong lagi entri ujian
+         supaya URL dan riwayat pulih ke layar ujian. */
+      try { history.pushState(screenState("exam"), "", screenPath("exam")); } catch (e) {}
+    }
+    $("btn-exit-stay").addEventListener("click", stayInExam);
     $("btn-exit-leave").addEventListener("click", function () {
       $("modal-exit-overlay").classList.add("hidden");
       leavingExam = true;
       history.back();
     });
     $("modal-exit-overlay").addEventListener("click", function (e) {
-      if (e.target === this) hideModal(this);
+      if (e.target === this) stayInExam();
     });
     renderAllHistories();
     applyTheme(theme, false);
     $("btn-theme").addEventListener("click", function () { applyTheme(theme === "dark" ? "light" : "dark", true); });
-    try { history.replaceState({ screen: "hub" }, ""); } catch (e) {}
+    /* Tautan langsung per mapel: /<slug> membuka halaman mapel,
+       /<slug>/materi membuka materinya. URL mode/hasil tidak bisa
+       memulai ujian langsung, jadi diganti ke halaman mapelnya;
+       path tak dikenal diganti ke beranda. */
+    (function initFromUrl() {
+      var parts = location.pathname.split("/").filter(function (x) { return x !== ""; });
+      var key = parts.length ? SLUG_SUBJECTS[parts[0]] : null;
+      var screen = "hub", path = "/";
+      if (key && parts.length === 1) {
+        SUBJECT = key; screen = SUBJECT_SCREENS[key]; path = subjectPath(key);
+      } else if (key && parts.length === 2 && parts[1] === "materi") {
+        SUBJECT = key; screen = MATERI_SCREENS[key]; path = subjectPath(key) + "/materi";
+      } else if (key && ((parts.length === 2 && (parts[1] === "simulasi" || parts[1] === "bebas")) ||
+                         (parts.length === 3 && (parts[1] === "simulasi" || parts[1] === "bebas") && parts[2] === "hasil"))) {
+        SUBJECT = key; screen = SUBJECT_SCREENS[key]; path = subjectPath(key);
+      }
+      showScreen(screen, "silent");
+      try { history.replaceState(screenState(screen), "", path); } catch (e) {}
+    })();
     maybeResume();
     </script>
     <!-- Vercel Web Analytics: hitung pengunjung (anonim, tanpa cookie).
-         Situs satu halaman, jadi semua kunjungan tercatat sebagai halaman "/".
-         Aktif bila Web Analytics diaktifkan untuk project ini di dashboard Vercel. -->
+         URL dibedakan per mapel dan per mode (mis. /matematika,
+         /matematika/simulasi, /paibp/materi), jadi kunjungan tercatat
+         per halaman. Aktif bila Web Analytics diaktifkan untuk project
+         ini di dashboard Vercel. -->
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>

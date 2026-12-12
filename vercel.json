@@ -1,0 +1,148 @@
+{
+  "rewrites": [
+    {
+      "source": "/pendidikan-pancasila",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pendidikan-pancasila/materi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pendidikan-pancasila/simulasi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pendidikan-pancasila/bebas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pendidikan-pancasila/simulasi/hasil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pendidikan-pancasila/bebas/hasil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-jawa",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-jawa/materi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-jawa/simulasi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-jawa/bebas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-jawa/simulasi/hasil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-jawa/bebas/hasil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-indonesia",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-indonesia/materi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-indonesia/simulasi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-indonesia/bebas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-indonesia/simulasi/hasil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-indonesia/bebas/hasil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-inggris",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-inggris/materi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-inggris/simulasi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-inggris/bebas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-inggris/simulasi/hasil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bahasa-inggris/bebas/hasil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/paibp",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/paibp/materi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/paibp/simulasi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/paibp/bebas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/paibp/simulasi/hasil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/paibp/bebas/hasil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/matematika",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/matematika/materi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/matematika/simulasi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/matematika/bebas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/matematika/simulasi/hasil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/matematika/bebas/hasil",
+      "destination": "/index.html"
+    }
+  ]
+}
