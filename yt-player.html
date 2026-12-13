@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pembahasan YouTube</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<script>
+  /* Halaman perantara pemutar YouTube untuk jendela mengambang
+     (Document Picture-in-Picture). Dokumen PiP beralamat about:blank
+     sehingga tidak mengirim Referer dan YouTube menolak embed
+     (Error 153). Halaman ini dimuat dari domain situs sendiri, lalu
+     iframe YouTube di dalamnya mendapat Referer yang sah. */
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var videoId = params.get("v") || "";
+    var start = parseInt(params.get("t") || "0", 10) || 0;
+    if (!/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) return;
+    var src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) +
+      "?autoplay=1&rel=0&origin=" + encodeURIComponent(location.origin);
+    if (start > 0) src += "&start=" + start;
+    var frame = document.createElement("iframe");
+    frame.src = src;
+    frame.title = "Pembahasan YouTube";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    document.body.appendChild(frame);
+  })();
+</script>
+</body>
+</html>

@@ -6666,8 +6666,20 @@
     function ytEmbedUrl(videoId, start) {
       var url = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) +
         "?autoplay=1&rel=0";
+      if (location.protocol.indexOf("http") === 0) {
+        url += "&origin=" + encodeURIComponent(location.origin);
+      }
       if (start > 0) url += "&start=" + start;
       return url;
+    }
+    /* Dokumen jendela PiP beralamat about:blank dan tidak mengirim
+       Referer, sehingga embed YouTube langsung ditolak (Error 153).
+       Muat halaman perantara yt-player.html dari domain situs sendiri;
+       iframe YouTube di dalamnya mendapat Referer yang sah. */
+    function ytPipUrl(videoId, start) {
+      if (location.protocol.indexOf("http") !== 0) return ytEmbedUrl(videoId, start);
+      return location.origin + "/yt-player.html?v=" + encodeURIComponent(videoId) +
+        "&t=" + start;
     }
     function closeYtModal() {
       $("yt-overlay").classList.add("hidden");
@@ -6701,7 +6713,7 @@
         doc.body.style.margin = "0";
         doc.body.style.background = "#000";
         var frame = doc.createElement("iframe");
-        frame.src = ytEmbedUrl(videoId, start);
+        frame.src = ytPipUrl(videoId, start);
         frame.title = doc.title;
         frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         frame.allowFullscreen = true;
