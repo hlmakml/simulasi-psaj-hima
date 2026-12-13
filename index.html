@@ -401,6 +401,12 @@
       .rating-chip { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-soft); font: inherit; font-size: 13.5px; font-weight: 600; padding: 9px 12px; min-height: 42px; cursor: pointer; }
       .rating-chip.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
       .rating-chip:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+      .rating-consent { display: flex; gap: 10px; align-items: flex-start; text-align: left; margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); cursor: pointer; }
+      .rating-consent input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--primary); }
+      .suggestion-done-banner { position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 95; max-width: 560px; margin: 0 auto; background: var(--surface); color: var(--ink); border: 2px solid var(--primary); padding: 16px 48px 16px 16px; box-shadow: 0 12px 32px rgba(15,23,42,.25); }
+      .suggestion-done-banner h2 { font-size: 17px; margin: 0 0 6px; }
+      .suggestion-done-banner p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+      .suggestion-done-close { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink-soft); font-size: 26px; line-height: 1; cursor: pointer; }
       .rating-actions { display: flex; gap: 10px; margin-top: 16px; }
       .rating-actions .btn { flex: 1; }
       .rating-actions .btn:disabled { opacity: .45; cursor: not-allowed; }
@@ -3612,6 +3618,14 @@
             <textarea class="rating-feedback" id="rating-improvement" rows="2" maxlength="500" placeholder="Contoh: tambah soal Matematika Paket 4"></textarea>
           </div>
           <div class="rating-q">
+            <p class="rating-q-label">Email <span class="opt">(opsional, untuk kabar perbaikan)</span></p>
+            <input class="rating-feedback" id="rating-email" type="email" maxlength="120" autocomplete="email" placeholder="Contoh: budi@gmail.com">
+            <label class="rating-consent">
+              <input type="checkbox" id="rating-consent">
+              <span>Beri tahu saya lewat email dan di situs ini bila usulan saya sudah diperbaiki.</span>
+            </label>
+          </div>
+          <div class="rating-q">
             <p class="rating-q-label">Masukan lain <span class="opt">(opsional)</span></p>
             <textarea class="rating-feedback" id="rating-feedback" rows="2" maxlength="500" placeholder="Contoh: soalnya membantu, tampilannya enak"></textarea>
           </div>
@@ -3629,6 +3643,11 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="suggestion-done-banner hidden" id="suggestion-done-banner" role="status">
+      <button class="suggestion-done-close" id="suggestion-done-close" type="button" aria-label="Tutup pemberitahuan">&times;</button>
+      <h2>Usulanmu sudah diperbaiki</h2>
+      <p id="suggestion-done-text"></p>
     </div>
     <script>
     "use strict";
@@ -6843,6 +6862,9 @@
         recommend: "entry.900803564",
         className: "entry.673752500",
         improvement: "entry.790773115",
+        email: "entry.466439664",
+        consent: "entry.38787575",
+        suggestionId: "entry.723927688",
         feedback: "entry.180388376",
         subject: "entry.899785576",
         mode: "entry.279633822",
@@ -6915,6 +6937,8 @@
       $("rating-name").value = "";
       $("rating-class").value = "";
       $("rating-improvement").value = "";
+      $("rating-email").value = "";
+      $("rating-consent").checked = false;
       $("rating-feedback").value = "";
       var chips = document.querySelectorAll(".rating-chip.selected");
       for (var ci = 0; ci < chips.length; ci++) {
@@ -6970,8 +6994,25 @@
       saveRatingPending(false);
       setTimeout(openRating, 900);
     }
+    function newSuggestionId() {
+      if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+      return "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+    }
     function sendRating() {
       if (!ratingValue || !ratingConfigured()) return;
+      var email = $("rating-email").value.trim();
+      var consent = $("rating-consent").checked;
+      var suggestionText = $("rating-improvement").value.trim() || $("rating-feedback").value.trim();
+      if ((consent && !email) || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+        $("rating-error").textContent = consent && !email
+          ? "Isi email dulu agar kami bisa memberi kabar perbaikan, atau hilangkan centang persetujuan."
+          : "Format email belum benar. Periksa lagi, contoh: budi@gmail.com.";
+        $("rating-error").classList.remove("hidden");
+        $("rating-email").focus();
+        return;
+      }
+      $("rating-error").textContent = "Penilaian belum terkirim. Periksa koneksi lalu coba lagi.";
+      var suggestionId = suggestionText ? newSuggestionId() : "";
       var btn = $("rating-send");
       btn.disabled = true;
       btn.textContent = "Mengirim...";
@@ -6984,6 +7025,10 @@
       });
       if (RATING_FORM.entries.className) body.append(RATING_FORM.entries.className, $("rating-class").value.trim());
       if (RATING_FORM.entries.improvement) body.append(RATING_FORM.entries.improvement, $("rating-improvement").value.trim());
+      if (RATING_FORM.entries.email) body.append(RATING_FORM.entries.email, email);
+      if (RATING_FORM.entries.consent) body.append(RATING_FORM.entries.consent,
+        consent ? "Ya, beri tahu saya bila usulan saya sudah diperbaiki" : "Tidak perlu");
+      if (RATING_FORM.entries.suggestionId) body.append(RATING_FORM.entries.suggestionId, suggestionId);
       if (RATING_FORM.entries.feedback) body.append(RATING_FORM.entries.feedback, $("rating-feedback").value.trim());
       if (RATING_FORM.entries.subject) body.append(RATING_FORM.entries.subject, ratingContext.subject);
       if (RATING_FORM.entries.mode) body.append(RATING_FORM.entries.mode, ratingContext.mode);
@@ -6995,6 +7040,13 @@
             localStorage.removeItem("psaj-rating-pending");
           } catch (e) {}
           if (ratingTimer) { clearTimeout(ratingTimer); ratingTimer = null; }
+          if (suggestionId) {
+            try {
+              var mine = JSON.parse(localStorage.getItem("psaj-my-suggestions") || "[]");
+              mine.push({ id: suggestionId, text: suggestionText, date: Date.now(), notified: false });
+              localStorage.setItem("psaj-my-suggestions", JSON.stringify(mine));
+            } catch (e) {}
+          }
           $("rating-form-view").classList.add("hidden");
           $("rating-thanks-view").classList.remove("hidden");
         })
@@ -7040,6 +7092,49 @@
       if (currentScreen === "exam") { scheduleRatingReminder(); return; }
       openRating();
     }, 2500);
+
+
+    /* Notifikasi di dalam situs: bila usulan pengguna ini sudah
+       ditandai selesai di suggestions-status.json, tampilkan banner
+       sekali. File status diperbarui developer setiap usulan selesai
+       digarap; ID usulan acak hanya tersimpan di perangkat pengusul
+       dan di form penilaian. */
+    var suggestionDoneQueue = [];
+    function showNextSuggestionDone() {
+      var item = suggestionDoneQueue.shift();
+      if (!item) return;
+      $("suggestion-done-text").textContent = item.message ||
+        "Terima kasih, usulanmu sudah kami perbaiki. Silakan coba lagi situsnya.";
+      $("suggestion-done-banner").classList.remove("hidden");
+      $("suggestion-done-close").onclick = function () {
+        $("suggestion-done-banner").classList.add("hidden");
+        try {
+          var mine = JSON.parse(localStorage.getItem("psaj-my-suggestions") || "[]");
+          mine.forEach(function (m) { if (m.id === item.id) m.notified = true; });
+          localStorage.setItem("psaj-my-suggestions", JSON.stringify(mine));
+        } catch (e) {}
+        showNextSuggestionDone();
+      };
+    }
+    function checkSuggestionStatus() {
+      var mine;
+      try { mine = JSON.parse(localStorage.getItem("psaj-my-suggestions") || "[]"); }
+      catch (e) { return; }
+      var waiting = mine.filter(function (m) { return m && m.id && !m.notified; });
+      if (!waiting.length || location.protocol.indexOf("http") !== 0) return;
+      fetch("/suggestions-status.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.done)) return;
+          waiting.forEach(function (m) {
+            var hit = data.done.filter(function (d) { return d && d.id === m.id; })[0];
+            if (hit) suggestionDoneQueue.push({ id: m.id, message: hit.message || "" });
+          });
+          if (suggestionDoneQueue.length && currentScreen !== "exam") showNextSuggestionDone();
+        })
+        .catch(function () {});
+    }
+    setTimeout(checkSuggestionStatus, 1800);
 
     renderAllHistories();
     applyTheme(theme, false);

@@ -109,3 +109,10 @@ Pembahasan Materi Matematika memuat satu tautan video YouTube untuk tiap indikat
 ## Alert penilaian
 
 Setelah pengguna menyelesaikan ujian dan hasil tampil, situs menampilkan alert penilaian bintang 1–5 dengan survei opsional: nama, tahu situs dari mana (termasuk pilihan "Developer langsung (Hilmi Akmal)"), bagian paling membantu, rekomendasi ke teman, kelas dan jurusan (placeholder "Contoh: 12 RPL"), yang perlu diperbaiki, dan masukan lain. Semua jawaban survei, rating, mata pelajaran, mode, dan skor terkirim ke Google Form "Penilaian Simulasi PSAJ by Hima" milik Hima. Setelah memberi rating, alert tidak muncul lagi di perangkat yang sama; tombol "Nanti Saja" hanya menunda sebentar: alert diingatkan lagi sekitar 1 menit kemudian, setiap berpindah ke halaman non-ujian setelah jeda singkat, dan setiap membuka situs lagi, sampai pengguna memberi penilaian. Alert tidak pernah muncul saat ujian berlangsung.
+
+### Memberi tahu pengusul setelah usulan diperbaiki
+
+Setiap usulan (kolom "Yang perlu diperbaiki" atau "Masukan") mendapat ID acak yang tersimpan di perangkat pengusul dan ikut terkirim ke form. Pengusul dapat mengisi email dan mencentang persetujuan untuk diberi kabar. Setelah usulan selesai digarap:
+
+1. Tambahkan entri `{ "id": "<ID Usulan dari form>", "message": "<kabar singkat untuk pengusul>" }` ke array `done` di `suggestions-status.json`, lalu push. Saat pengusul membuka situs lagi, banner "Usulanmu sudah diperbaiki" tampil sekali di perangkatnya.
+2. Bila pengusul mencentang persetujuan dan mengisi email, kirim juga email kabar perbaikan ke alamat tersebut.
