@@ -5359,6 +5359,7 @@
         if (how === "replace") history.replaceState(screenState(name), "", path);
         else history.pushState(screenState(name), "", path);
       } catch (e) {}
+      if (typeof maybeShowPendingRating === "function") maybeShowPendingRating(name);
     }
 
     /* Tombol back HP: di layar ujian tidak boleh keluar sembarangan.
@@ -6791,9 +6792,12 @@
 
 
     /* ---------- Alert penilaian bintang setelah selesai ujian ----------
-       Muncul setelah hasil ujian tampil, sekali per perangkat sampai
-       pengguna memberi rating. "Nanti Saja"/tutup berarti ditanya lagi
-       pada penyelesaian ujian berikutnya. Rating terkumpul di Google
+       Muncul setelah hasil ujian tampil dan terus diingatkan sampai
+       pengguna memberi rating. "Nanti Saja"/tutup membuat alert muncul
+       lagi jauh lebih sering: sekitar 1 menit kemudian bila masih di
+       situs, setiap berpindah ke halaman non-ujian setelah jeda singkat,
+       dan setiap membuka situs lagi. Tidak pernah muncul saat ujian
+       berlangsung. Rating terkumpul di Google
        Form milik Hima (RATING_FORM diisi setelah form dibuat). */
     var RATING_FORM = {
       action: "https://docs.google.com/forms/d/e/1FAIpQLScTCqHcDGGBiK6E9ZK_2nWEJPPP8wTwj78dlu4EJyCtelwRLQ/formResponse",
@@ -6807,6 +6811,9 @@
     };
     var ratingValue = 0;
     var ratingContext = { subject: "", mode: "", score: "" };
+    var ratingTimer = null;
+    var RATING_REMIND_MS = 60000;      /* jeda pengingat bila tetap di situs */
+    var RATING_NAV_GAP_MS = 30000;     /* jeda minimal sebelum muncul saat pindah halaman */
     var RATING_LABELS = ["", "Sangat kurang", "Kurang", "Cukup", "Bagus", "Sangat membantu"];
     function ratingConfigured() {
       return !!(RATING_FORM.action && RATING_FORM.entries.rating);
@@ -6844,8 +6851,66 @@
         })(n);
       }
     }
+    function ratingPending() {
+      try {
+        var raw = localStorage.getItem("psaj-rating-pending");
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+    function saveRatingPending(deferred) {
+      try {
+        var prev = ratingPending() || {};
+        localStorage.setItem("psaj-rating-pending", JSON.stringify({
+          context: ratingContext,
+          deferCount: (prev.deferCount || 0) + (deferred ? 1 : 0),
+          lastDismissed: deferred ? Date.now() : (prev.lastDismissed || 0)
+        }));
+      } catch (e) {}
+    }
+    function openRating() {
+      if (!ratingConfigured() || ratingAlreadyDone()) return;
+      if (!$("rating-overlay").classList.contains("hidden")) return;
+      buildRatingStars();
+      ratingValue = 0;
+      $("rating-feedback").value = "";
+      $("rating-error").classList.add("hidden");
+      $("rating-form-view").classList.remove("hidden");
+      $("rating-thanks-view").classList.add("hidden");
+      paintRatingStars();
+      $("rating-overlay").classList.remove("hidden");
+    }
+    function scheduleRatingReminder() {
+      if (ratingTimer) clearTimeout(ratingTimer);
+      ratingTimer = setTimeout(function () {
+        ratingTimer = null;
+        if (ratingAlreadyDone() || !ratingPending()) return;
+        if (currentScreen === "exam") { scheduleRatingReminder(); return; }
+        openRating();
+      }, RATING_REMIND_MS);
+    }
     function closeRating() {
       $("rating-overlay").classList.add("hidden");
+    }
+    /* "Nanti Saja", tombol X, klik di luar, dan Escape: alert ditunda
+       sebentar saja, lalu diingatkan lagi dengan frekuensi tinggi
+       sampai pengguna benar-benar memberi penilaian. */
+    function deferRating() {
+      if (!$("rating-thanks-view").classList.contains("hidden")) { closeRating(); return; }
+      saveRatingPending(true);
+      closeRating();
+      scheduleRatingReminder();
+    }
+    function maybeShowPendingRating(screenName) {
+      if (typeof RATING_FORM === "undefined") return;
+      if (!ratingConfigured() || ratingAlreadyDone()) return;
+      if (screenName === "exam") return;
+      var pending = ratingPending();
+      if (!pending) return;
+      if (pending.context) ratingContext = pending.context;
+      if (Date.now() - (pending.lastDismissed || 0) < RATING_NAV_GAP_MS) return;
+      setTimeout(function () {
+        if (currentScreen !== "exam") openRating();
+      }, 700);
     }
     function maybeShowRating(res) {
       if (!ratingConfigured() || ratingAlreadyDone()) return;
@@ -6854,17 +6919,8 @@
         mode: SESSION_MODE === "all" ? "Mode Bebas" : "Mode Simulasi",
         score: res && typeof res.score === "number" ? String(res.score) : ""
       };
-      setTimeout(function () {
-        if (ratingAlreadyDone()) return;
-        buildRatingStars();
-        ratingValue = 0;
-        $("rating-feedback").value = "";
-        $("rating-error").classList.add("hidden");
-        $("rating-form-view").classList.remove("hidden");
-        $("rating-thanks-view").classList.add("hidden");
-        paintRatingStars();
-        $("rating-overlay").classList.remove("hidden");
-      }, 900);
+      saveRatingPending(false);
+      setTimeout(openRating, 900);
     }
     function sendRating() {
       if (!ratingValue || !ratingConfigured()) return;
@@ -6879,7 +6935,11 @@
       if (RATING_FORM.entries.score) body.append(RATING_FORM.entries.score, ratingContext.score);
       fetch(RATING_FORM.action, { method: "POST", mode: "no-cors", body: body })
         .then(function () {
-          try { localStorage.setItem("psaj-rating-done", JSON.stringify({ rating: ratingValue, date: Date.now() })); } catch (e) {}
+          try {
+            localStorage.setItem("psaj-rating-done", JSON.stringify({ rating: ratingValue, date: Date.now() }));
+            localStorage.removeItem("psaj-rating-pending");
+          } catch (e) {}
+          if (ratingTimer) { clearTimeout(ratingTimer); ratingTimer = null; }
           $("rating-form-view").classList.add("hidden");
           $("rating-thanks-view").classList.remove("hidden");
         })
@@ -6892,15 +6952,26 @@
         });
     }
     $("rating-send").addEventListener("click", sendRating);
-    $("rating-later").addEventListener("click", closeRating);
-    $("rating-close").addEventListener("click", closeRating);
+    $("rating-later").addEventListener("click", deferRating);
+    $("rating-close").addEventListener("click", deferRating);
     $("rating-done").addEventListener("click", closeRating);
     $("rating-overlay").addEventListener("click", function (e) {
-      if (e.target === this) closeRating();
+      if (e.target === this) deferRating();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !$("rating-overlay").classList.contains("hidden")) closeRating();
+      if (e.key === "Escape" && !$("rating-overlay").classList.contains("hidden")) deferRating();
     });
+
+    /* Bila penilaian masih tertunda dari kunjungan sebelumnya,
+       ingatkan lagi tidak lama setelah situs dibuka (kecuali ujian). */
+    setTimeout(function () {
+      if (ratingAlreadyDone()) return;
+      var pending = ratingPending();
+      if (!pending) return;
+      if (pending.context) ratingContext = pending.context;
+      if (currentScreen === "exam") { scheduleRatingReminder(); return; }
+      openRating();
+    }, 2500);
 
     renderAllHistories();
     applyTheme(theme, false);
