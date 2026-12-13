@@ -384,7 +384,7 @@
       }
       /* Alert penilaian bintang setelah selesai ujian */
       .rating-overlay { align-items: center; padding: 14px; z-index: 90; }
-      .rating-modal { max-width: 440px; width: 100%; padding: 22px; text-align: center; position: relative; }
+      .rating-modal { max-width: 480px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 22px; text-align: center; position: relative; }
       .rating-modal h2 { margin: 0 36px 8px; font-size: 21px; }
       .rating-modal .rating-sub { color: var(--ink-soft); font-size: 14.5px; line-height: 1.5; margin: 0 0 16px; }
       .rating-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink-soft); font-size: 26px; line-height: 1; cursor: pointer; }
@@ -394,6 +394,13 @@
       .rating-star:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
       .rating-label { min-height: 22px; font-weight: 700; color: var(--ink); margin: 0 0 14px; }
       .rating-feedback { width: 100%; box-sizing: border-box; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14.5px; padding: 11px 12px; resize: vertical; text-align: left; }
+      .rating-q { text-align: left; margin: 16px 0 0; }
+      .rating-q-label { font-weight: 700; color: var(--ink); font-size: 14.5px; margin: 0 0 8px; }
+      .rating-q-label .opt { font-weight: 400; color: var(--ink-faint); font-size: 12.5px; }
+      .rating-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .rating-chip { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-soft); font: inherit; font-size: 13.5px; font-weight: 600; padding: 9px 12px; min-height: 42px; cursor: pointer; }
+      .rating-chip.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+      .rating-chip:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
       .rating-actions { display: flex; gap: 10px; margin-top: 16px; }
       .rating-actions .btn { flex: 1; }
       .rating-actions .btn:disabled { opacity: .45; cursor: not-allowed; }
@@ -3580,8 +3587,34 @@
           <p class="rating-sub">Beri penilaian untuk Simulasi PSAJ by Hima. Penilaianmu membantu perbaikan situs ini.</p>
           <div class="rating-stars" id="rating-stars" role="radiogroup" aria-label="Penilaian bintang 1 sampai 5"></div>
           <p class="rating-label" id="rating-label">Pilih bintang</p>
-          <input class="rating-feedback" id="rating-name" type="text" maxlength="60" autocomplete="name" placeholder="Nama (opsional)" style="margin-bottom:10px">
-          <textarea class="rating-feedback" id="rating-feedback" rows="3" maxlength="500" placeholder="Masukan singkat (opsional)"></textarea>
+          <div class="rating-q">
+            <p class="rating-q-label">Nama <span class="opt">(opsional)</span></p>
+            <input class="rating-feedback" id="rating-name" type="text" maxlength="60" autocomplete="name" placeholder="Contoh: Budi (boleh kosong)">
+          </div>
+          <div class="rating-q">
+            <p class="rating-q-label">Tahu situs ini dari mana? <span class="opt">(opsional)</span></p>
+            <div class="rating-chips" data-chips="source"><button class="rating-chip" type="button" data-group="source" data-value="Teman" aria-pressed="false">Teman</button><button class="rating-chip" type="button" data-group="source" data-value="Developer langsung (Hilmi Akmal)" aria-pressed="false">Developer langsung (Hilmi Akmal)</button><button class="rating-chip" type="button" data-group="source" data-value="Guru" aria-pressed="false">Guru</button><button class="rating-chip" type="button" data-group="source" data-value="Grup kelas / WhatsApp" aria-pressed="false">Grup kelas / WhatsApp</button><button class="rating-chip" type="button" data-group="source" data-value="Media sosial" aria-pressed="false">Media sosial</button><button class="rating-chip" type="button" data-group="source" data-value="Google" aria-pressed="false">Google</button><button class="rating-chip" type="button" data-group="source" data-value="Lainnya" aria-pressed="false">Lainnya</button></div>
+          </div>
+          <div class="rating-q">
+            <p class="rating-q-label">Bagian yang paling membantu? <span class="opt">(opsional)</span></p>
+            <div class="rating-chips" data-chips="helpful"><button class="rating-chip" type="button" data-group="helpful" data-value="Soal latihan" aria-pressed="false">Soal latihan</button><button class="rating-chip" type="button" data-group="helpful" data-value="Pembahasan materi" aria-pressed="false">Pembahasan materi</button><button class="rating-chip" type="button" data-group="helpful" data-value="Video pembahasan" aria-pressed="false">Video pembahasan</button><button class="rating-chip" type="button" data-group="helpful" data-value="Mode Simulasi" aria-pressed="false">Mode Simulasi</button><button class="rating-chip" type="button" data-group="helpful" data-value="Tampilan situs" aria-pressed="false">Tampilan situs</button><button class="rating-chip" type="button" data-group="helpful" data-value="Lainnya" aria-pressed="false">Lainnya</button></div>
+          </div>
+          <div class="rating-q">
+            <p class="rating-q-label">Mau merekomendasikan ke teman? <span class="opt">(opsional)</span></p>
+            <div class="rating-chips" data-chips="recommend"><button class="rating-chip" type="button" data-group="recommend" data-value="Ya" aria-pressed="false">Ya</button><button class="rating-chip" type="button" data-group="recommend" data-value="Mungkin" aria-pressed="false">Mungkin</button><button class="rating-chip" type="button" data-group="recommend" data-value="Tidak" aria-pressed="false">Tidak</button></div>
+          </div>
+          <div class="rating-q">
+            <p class="rating-q-label">Kelas dan jurusan <span class="opt">(opsional)</span></p>
+            <input class="rating-feedback" id="rating-class" type="text" maxlength="40" placeholder="Contoh: 12 RPL">
+          </div>
+          <div class="rating-q">
+            <p class="rating-q-label">Yang perlu diperbaiki <span class="opt">(opsional)</span></p>
+            <textarea class="rating-feedback" id="rating-improvement" rows="2" maxlength="500" placeholder="Contoh: tambah soal Matematika Paket 4"></textarea>
+          </div>
+          <div class="rating-q">
+            <p class="rating-q-label">Masukan lain <span class="opt">(opsional)</span></p>
+            <textarea class="rating-feedback" id="rating-feedback" rows="2" maxlength="500" placeholder="Contoh: soalnya membantu, tampilannya enak"></textarea>
+          </div>
           <p class="rating-error hidden" id="rating-error">Penilaian belum terkirim. Periksa koneksi lalu coba lagi.</p>
           <div class="rating-actions">
             <button class="btn btn-ghost" id="rating-later" type="button">Nanti Saja</button>
@@ -6805,6 +6838,11 @@
       entries: {
         name: "entry.7205245",
         rating: "entry.775412397",
+        source: "entry.1696817598",
+        helpful: "entry.1157779263",
+        recommend: "entry.900803564",
+        className: "entry.673752500",
+        improvement: "entry.790773115",
         feedback: "entry.180388376",
         subject: "entry.899785576",
         mode: "entry.279633822",
@@ -6875,7 +6913,14 @@
       buildRatingStars();
       ratingValue = 0;
       $("rating-name").value = "";
+      $("rating-class").value = "";
+      $("rating-improvement").value = "";
       $("rating-feedback").value = "";
+      var chips = document.querySelectorAll(".rating-chip.selected");
+      for (var ci = 0; ci < chips.length; ci++) {
+        chips[ci].classList.remove("selected");
+        chips[ci].setAttribute("aria-pressed", "false");
+      }
       $("rating-error").classList.add("hidden");
       $("rating-form-view").classList.remove("hidden");
       $("rating-thanks-view").classList.add("hidden");
@@ -6933,6 +6978,12 @@
       var body = new URLSearchParams();
       if (RATING_FORM.entries.name) body.append(RATING_FORM.entries.name, $("rating-name").value.trim());
       body.append(RATING_FORM.entries.rating, String(ratingValue));
+      ["source", "helpful", "recommend"].forEach(function (group) {
+        var sel = document.querySelector('.rating-chip.selected[data-group="' + group + '"]');
+        if (sel && RATING_FORM.entries[group]) body.append(RATING_FORM.entries[group], sel.getAttribute("data-value"));
+      });
+      if (RATING_FORM.entries.className) body.append(RATING_FORM.entries.className, $("rating-class").value.trim());
+      if (RATING_FORM.entries.improvement) body.append(RATING_FORM.entries.improvement, $("rating-improvement").value.trim());
       if (RATING_FORM.entries.feedback) body.append(RATING_FORM.entries.feedback, $("rating-feedback").value.trim());
       if (RATING_FORM.entries.subject) body.append(RATING_FORM.entries.subject, ratingContext.subject);
       if (RATING_FORM.entries.mode) body.append(RATING_FORM.entries.mode, ratingContext.mode);
@@ -6955,6 +7006,19 @@
           paintRatingStars();
         });
     }
+    document.querySelectorAll(".rating-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var wasSelected = chip.classList.contains("selected");
+        document.querySelectorAll('.rating-chip[data-group="' + chip.getAttribute("data-group") + '"]').forEach(function (other) {
+          other.classList.remove("selected");
+          other.setAttribute("aria-pressed", "false");
+        });
+        if (!wasSelected) {
+          chip.classList.add("selected");
+          chip.setAttribute("aria-pressed", "true");
+        }
+      });
+    });
     $("rating-send").addEventListener("click", sendRating);
     $("rating-later").addEventListener("click", deferRating);
     $("rating-close").addEventListener("click", deferRating);
