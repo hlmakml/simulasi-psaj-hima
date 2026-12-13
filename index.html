@@ -5188,17 +5188,19 @@
     }
     var currentScreen = "hub";
 
-    /* Mode Simulasi: minta layar tetap menyala selama ujian berjalan
-       (Screen Wake Lock API), supaya HP tidak mati sendiri di tengah
-       soal. Kunci hanya aktif di layar ujian Mode Simulasi; Mode Bebas,
-       halaman mapel/materi, dan layar hasil tidak menahan layar.
-       Browser melepas kunci saat tab disembunyikan, jadi kunci diminta
-       lagi saat tab terlihat kembali. Bila browser tidak mendukung
-       atau permintaan ditolak, ujian tetap berjalan seperti biasa. */
+    /* Minta layar tetap menyala selama ujian berjalan (Screen Wake
+       Lock API), supaya HP tidak mati sendiri di tengah soal. Kunci
+       aktif di layar ujian Mode Simulasi semua mapel dan Mode Bebas
+       Matematika; Mode Bebas mapel lain, halaman mapel/materi, dan
+       layar hasil tidak menahan layar. Browser melepas kunci saat tab
+       disembunyikan, jadi kunci diminta lagi saat tab terlihat kembali.
+       Bila browser tidak mendukung atau permintaan ditolak, ujian
+       tetap berjalan seperti biasa. */
     var screenWakeLock = null;
     var screenWakeLockRequest = null;
     function shouldKeepScreenAwake() {
-      return currentScreen === "exam" && examRunning && SESSION_MODE !== "all" &&
+      return currentScreen === "exam" && examRunning &&
+        (SESSION_MODE !== "all" || SUBJECT === "mtk") &&
         document.visibilityState === "visible";
     }
     function releaseScreenWakeLock(lock) {
