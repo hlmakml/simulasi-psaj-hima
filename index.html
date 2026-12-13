@@ -3580,6 +3580,7 @@
           <p class="rating-sub">Beri penilaian untuk Simulasi PSAJ by Hima. Penilaianmu membantu perbaikan situs ini.</p>
           <div class="rating-stars" id="rating-stars" role="radiogroup" aria-label="Penilaian bintang 1 sampai 5"></div>
           <p class="rating-label" id="rating-label">Pilih bintang</p>
+          <input class="rating-feedback" id="rating-name" type="text" maxlength="60" autocomplete="name" placeholder="Nama (opsional)" style="margin-bottom:10px">
           <textarea class="rating-feedback" id="rating-feedback" rows="3" maxlength="500" placeholder="Masukan singkat (opsional)"></textarea>
           <p class="rating-error hidden" id="rating-error">Penilaian belum terkirim. Periksa koneksi lalu coba lagi.</p>
           <div class="rating-actions">
@@ -6802,6 +6803,7 @@
     var RATING_FORM = {
       action: "https://docs.google.com/forms/d/e/1FAIpQLScTCqHcDGGBiK6E9ZK_2nWEJPPP8wTwj78dlu4EJyCtelwRLQ/formResponse",
       entries: {
+        name: "entry.7205245",
         rating: "entry.775412397",
         feedback: "entry.180388376",
         subject: "entry.899785576",
@@ -6872,6 +6874,7 @@
       if (!$("rating-overlay").classList.contains("hidden")) return;
       buildRatingStars();
       ratingValue = 0;
+      $("rating-name").value = "";
       $("rating-feedback").value = "";
       $("rating-error").classList.add("hidden");
       $("rating-form-view").classList.remove("hidden");
@@ -6928,6 +6931,7 @@
       btn.disabled = true;
       btn.textContent = "Mengirim...";
       var body = new URLSearchParams();
+      if (RATING_FORM.entries.name) body.append(RATING_FORM.entries.name, $("rating-name").value.trim());
       body.append(RATING_FORM.entries.rating, String(ratingValue));
       if (RATING_FORM.entries.feedback) body.append(RATING_FORM.entries.feedback, $("rating-feedback").value.trim());
       if (RATING_FORM.entries.subject) body.append(RATING_FORM.entries.subject, ratingContext.subject);
