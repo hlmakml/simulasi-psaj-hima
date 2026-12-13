@@ -104,3 +104,8 @@ melakukan auto-deploy setiap push ke branch `main`.
 ## Video pembahasan Matematika
 
 Pembahasan Materi Matematika memuat satu tautan video YouTube untuk tiap indikator No. 1–30, langsung mulai dari timestamp pembahasan yang relevan. Channel m4th-lab diprioritaskan bila videonya tersedia dan relevan; bila tidak, dipakai channel edukasi lain. Klik tautan mengutamakan Document Picture-in-Picture (jendela mengambang) bila browser/perangkat mendukung, lalu pemutar mengambang di dalam situs sebagai fallback; href tetap membuka YouTube biasa.
+
+
+## Alert penilaian
+
+Setelah pengguna menyelesaikan ujian dan hasil tampil, situs menampilkan alert penilaian bintang 1–5 dengan kolom masukan opsional. Rating, masukan, mata pelajaran, mode, dan skor terkirim ke Google Form "Penilaian Simulasi PSAJ by Hima" milik Hima. Setelah memberi rating, alert tidak muncul lagi di perangkat yang sama; tombol "Nanti Saja" menunda pertanyaan ke penyelesaian ujian berikutnya.
