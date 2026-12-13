@@ -99,3 +99,8 @@ Situs ini statis, tanpa build step. Di Vercel, buat project dari repository ini
 dengan framework preset "Other" dan tanpa build command — `index.html` di root
 akan disajikan sebagai halaman utama. Project yang sudah terhubung ke repo ini
 melakukan auto-deploy setiap push ke branch `main`.
+
+
+## Video pembahasan Matematika
+
+Pembahasan Materi Matematika memuat satu tautan video YouTube untuk tiap indikator No. 1–30, langsung mulai dari timestamp pembahasan yang relevan. Channel m4th-lab diprioritaskan bila videonya tersedia dan relevan; bila tidak, dipakai channel edukasi lain. Klik tautan mengutamakan Document Picture-in-Picture (jendela mengambang) bila browser/perangkat mendukung, lalu pemutar mengambang di dalam situs sebagai fallback; href tetap membuka YouTube biasa.

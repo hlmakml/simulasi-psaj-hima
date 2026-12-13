@@ -360,6 +360,28 @@
       .materi-guide th { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; color: var(--ink-faint); padding: 12px 14px 10px 0; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
       .materi-guide td { padding: 13px 14px 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); vertical-align: top; }
       .materi-guide td.num, .materi-guide th.num { white-space: nowrap; font-family: "JetBrains Mono", monospace; font-size: 13px; }
+      /* Tautan video pembahasan per indikator (Matematika) */
+      .yt-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 9px; padding: 8px 11px; border: 1.5px solid #C81E1E; color: #B91C1C; background: var(--surface); font-size: 13px; font-weight: 700; line-height: 1.3; text-decoration: none; }
+      .yt-link:hover, .yt-link:focus-visible { background: #FEF2F2; outline: 2px solid #C81E1E; outline-offset: 1px; }
+      .yt-link .yt-play { flex: none; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 10px solid #C81E1E; }
+      .yt-link .yt-meta { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+      /* Jendela mengambang video YouTube di dalam situs (fallback PiP) */
+      .yt-overlay { align-items: center; padding: 14px; z-index: 80; }
+      .yt-modal { max-width: 880px; width: 100%; padding: 16px; }
+      .yt-modal-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+      .yt-modal-head h2 { flex: 1; font-size: 18px; margin: 0; }
+      .yt-modal-channel { color: var(--ink-soft); font-size: 13.5px; margin: 3px 0 0; }
+      .yt-close { flex: none; width: 44px; height: 44px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
+      .yt-frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+      .yt-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .yt-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .yt-modal-actions .btn { flex: 1 1 180px; text-align: center; text-decoration: none; }
+      @media (max-width: 560px) {
+        .yt-overlay { padding: 10px; }
+        .yt-modal { padding: 12px; }
+        .yt-modal-head h2 { font-size: 16px; }
+        .yt-link { min-height: 44px; }
+      }
       .materi-guide .band-dark { margin: 48px -16px 0; padding: 40px 18px; background: #0F172A; color: #F8FAFC; }
       .materi-guide .band-dark h2, .materi-guide .band-dark h3 { color: #F8FAFC; }
       .materi-guide .band-dark p { color: #E2E8F0; }
@@ -2300,7 +2322,7 @@
 <header class="grid">
     <div class="hero-left">
       <h1>Panduan Poin Penting PSAJ Matematika Kelas XII</h1>
-      <p class="deck">Ringkasan cepat seluruh 30 soal PSAJ Matematika: <strong>Geometri</strong> (5 soal), <strong>Bilangan</strong> (8 soal), <strong>Aljabar dan Fungsi</strong> (10 soal), dan <strong>Analisis Data dan Peluang</strong> (7 soal), lengkap dengan poin wajib hafal dan contohnya. Disusun berdasarkan Kisi-Kisi PSAJ Matematika SMK Negeri 2 Pekalongan Tahun Ajaran 2026/2027 (Casbari). Tiga paket soal memakai indikator yang sama: <strong>Paket 1</strong> sesuai kisi-kisi, <strong>Paket 2</strong> lebih sulit, <strong>Paket 3</strong> tersulit.</p>
+      <p class="deck">Ringkasan cepat seluruh 30 soal PSAJ Matematika: <strong>Geometri</strong> (5 soal), <strong>Bilangan</strong> (8 soal), <strong>Aljabar dan Fungsi</strong> (10 soal), dan <strong>Analisis Data dan Peluang</strong> (7 soal), lengkap dengan poin wajib hafal dan contohnya. Disusun berdasarkan Kisi-Kisi PSAJ Matematika SMK Negeri 2 Pekalongan Tahun Ajaran 2026/2027 (Casbari). Tiga paket soal memakai indikator yang sama: <strong>Paket 1</strong> sesuai kisi-kisi, <strong>Paket 2</strong> lebih sulit, <strong>Paket 3</strong> tersulit. Setiap indikator dilengkapi <strong>tautan video pembahasan YouTube</strong> yang langsung mulai dari menit relevan; channel <strong>m4th-lab</strong> diprioritaskan bila videonya tersedia, dan video dibuka di jendela mengambang bila perangkat mendukung.</p>
     </div>
     <div class="hero-right">
       <div class="emphasis-num">30</div>
@@ -2321,31 +2343,31 @@
           <tbody>
             <tr>
               <td class="num">No. 1</td>
-              <td>Nilai tan dari cos yang diketahui</td>
+              <td>Nilai tan dari cos yang diketahui<br><a class="yt-link" href="https://www.youtube.com/watch?v=ZZfeb5ceTd0&t=182s" target="_blank" rel="noopener noreferrer" data-video-id="ZZfeb5ceTd0" data-start="182" data-title="Identitas Trigonometri | Matematika Wajib Kelas X" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 1 di YouTube, m4th-lab, mulai 03:02"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 03:02</span></a></td>
               <td><span class="formula">sin&sup2; &beta; + cos&sup2; &beta; = 1</span>; tan &beta; = sin &beta; / cos &beta;</td>
               <td>Tripel Pythagoras yang sering muncul: 3&ndash;4&ndash;5, 5&ndash;12&ndash;13, 8&ndash;15&ndash;17. cos 3/5 &rarr; sin 4/5 &rarr; tan 4/3.</td>
             </tr>
             <tr>
               <td class="num">No. 2</td>
-              <td>Soal cerita segitiga siku-siku (elevasi/depresi)</td>
+              <td>Soal cerita segitiga siku-siku (elevasi/depresi)<br><a class="yt-link" href="https://www.youtube.com/watch?v=pFslqVEMmOY&t=116s" target="_blank" rel="noopener noreferrer" data-video-id="pFslqVEMmOY" data-start="116" data-title="Matematika SMA - Trigonometri (2) - Aplikasi Perbandingan Trigonometri, Sudut Depresi &amp; Elevasi (A)" data-channel="Le GuruLes" aria-label="Tonton pembahasan No. 2 di YouTube, Le GuruLes, mulai 01:56"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">Le GuruLes &middot; mulai 01:56</span></a></td>
               <td><span class="formula">tan &alpha; = sisi depan / sisi samping</span>; sudut depresi = sudut elevasi dari titik yang diamati</td>
               <td>Jangan lupa menambah tinggi mata pengamat. tan 45&deg; = 1; tan 30&deg; = 1/&radic;3; tan 60&deg; = &radic;3.</td>
             </tr>
             <tr>
               <td class="num">No. 3</td>
-              <td>Panjang busur lingkaran</td>
+              <td>Panjang busur lingkaran<br><a class="yt-link" href="https://www.youtube.com/watch?v=Rr0PhbkD9V8&t=283s" target="_blank" rel="noopener noreferrer" data-video-id="Rr0PhbkD9V8" data-start="283" data-title="Panjang Busur dan Luas Juring Lingkaran" data-channel="Matematika hebat" aria-label="Tonton pembahasan No. 3 di YouTube, Matematika hebat, mulai 04:43"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">Matematika hebat &middot; mulai 04:43</span></a></td>
               <td><span class="formula">Busur = (&alpha;/360&deg;) &times; keliling = (&alpha;/360&deg;) &times; 2&pi;r</span></td>
               <td>90&deg; = 1/4 lingkaran, 120&deg; = 1/3, 135&deg; = 3/8. Hitung pecahannya dulu, baru kalikan keliling.</td>
             </tr>
             <tr>
               <td class="num">No. 4</td>
-              <td>Unsur lingkaran dari luas juring</td>
+              <td>Unsur lingkaran dari luas juring<br><a class="yt-link" href="https://www.youtube.com/watch?v=JFY9nHzQ9sg&t=40s" target="_blank" rel="noopener noreferrer" data-video-id="JFY9nHzQ9sg" data-start="40" data-title="Mencari jari-jari dan diameter lingkaran dari luas juring" data-channel="Matematika Spekta" aria-label="Tonton pembahasan No. 4 di YouTube, Matematika Spekta, mulai 00:40"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">Matematika Spekta &middot; mulai 00:40</span></a></td>
               <td><span class="formula">Juring = (&alpha;/360&deg;) &times; &pi;r&sup2;</span>; dari luas juring cari r, lalu diameter, keliling, dan busur</td>
               <td>Langkah balik: luas juring &rarr; r&sup2; &rarr; r &rarr; unsur lain. Periksa: luas lingkaran selalu 4 &times; luas juring 90&deg;.</td>
             </tr>
             <tr>
               <td class="num">No. 30</td>
-              <td>Luas segitiga sembarang</td>
+              <td>Luas segitiga sembarang<br><a class="yt-link" href="https://www.youtube.com/watch?v=EOW0dEUKlW4&t=84s" target="_blank" rel="noopener noreferrer" data-video-id="EOW0dEUKlW4" data-start="84" data-title="Matematika SMA - Trigonometri (8) - Trigonometri Luas Segitiga, Rumus Luas Segitiga (A)" data-channel="Le GuruLes" aria-label="Tonton pembahasan No. 30 di YouTube, Le GuruLes, mulai 01:24"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">Le GuruLes &middot; mulai 01:24</span></a></td>
               <td><span class="formula">L = 1/2 &times; a &times; b &times; sin &alpha;</span>; sin 150&deg; = sin 30&deg; = 1/2; sin 120&deg; = sin 60&deg; = &radic;3/2</td>
               <td>Untuk sudut tumpul, pakai sin sudut pelurusnya. Tanpa sin &alpha; hasilnya adalah luas jajar genjang, bukan segitiga.</td>
             </tr>
@@ -2368,49 +2390,49 @@
           <tbody>
             <tr>
               <td class="num">No. 5</td>
-              <td>Menyederhanakan bilangan berpangkat</td>
+              <td>Menyederhanakan bilangan berpangkat<br><a class="yt-link" href="https://www.youtube.com/watch?v=lScgN1qnirY&t=909s" target="_blank" rel="noopener noreferrer" data-video-id="lScgN1qnirY" data-start="909" data-title="Eksponen dan Logaritma Bagian 1 - Definisi dan Sifat-sifat Eksponen (Kelas X Kurikulum Merdeka)" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 5 di YouTube, m4th-lab, mulai 15:09"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 15:09</span></a></td>
               <td><span class="formula">a^m &times; a^n = a^(m+n)</span>; (a^m)^n = a^(mn); a&#8304; = 1; a^( &minus;n) = 1/a^n</td>
               <td>Pangkat dikali &rarr; pangkat dijumlah; pangkat dipangkatkan &rarr; pangkat dikalikan. Pangkat negatif membalik, bukan membuat negatif.</td>
             </tr>
             <tr>
               <td class="num">No. 6</td>
-              <td>Menyederhanakan bentuk akar</td>
+              <td>Menyederhanakan bentuk akar<br><a class="yt-link" href="https://www.youtube.com/watch?v=GoYk9NBdkn4&t=127s" target="_blank" rel="noopener noreferrer" data-video-id="GoYk9NBdkn4" data-start="127" data-title="Eksponen &amp; Logaritma Bagian 3 - Bentuk Akar - Kelas X Kurikulum Merdeka" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 6 di YouTube, m4th-lab, mulai 02:07"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 02:07</span></a></td>
               <td><span class="formula">&radic;a &times; &radic;b = &radic;(ab)</span>; &radic;(a&sup2;b) = a&radic;b; a&radic;b &plusmn; c&radic;b = (a &plusmn; c)&radic;b</td>
               <td>Ubah dulu ke bentuk paling sederhana (misal &radic;50 = 5&radic;2), baru bandingkan. (&radic;a + &radic;b)(&radic;a &minus; &radic;b) = a &minus; b.</td>
             </tr>
             <tr>
               <td class="num">No. 7</td>
-              <td>Rumus suku ke-n barisan aritmetika</td>
+              <td>Rumus suku ke-n barisan aritmetika<br><a class="yt-link" href="https://www.youtube.com/watch?v=r-4fG7LB6Hw&t=452s" target="_blank" rel="noopener noreferrer" data-video-id="r-4fG7LB6Hw" data-start="452" data-title="Barisan dan Deret Bagian 1 - Barisan Aritmetika Matematika Wajib Kelas 11" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 7 di YouTube, m4th-lab, mulai 07:32"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 07:32</span></a></td>
               <td><span class="formula">U<sub>n</sub> = a + (n &minus; 1)b</span>; b = (U<sub>k</sub> &minus; U<sub>j</sub>)/(k &minus; j)</td>
               <td>Kalau diketahui dua suku, cari b dulu dari selisihnya dibagi selisih nomor sukunya, baru cari a.</td>
             </tr>
             <tr>
               <td class="num">No. 8</td>
-              <td>Jumlah deret geometri</td>
+              <td>Jumlah deret geometri<br><a class="yt-link" href="https://www.youtube.com/watch?v=PoUUNz6StSw&t=51s" target="_blank" rel="noopener noreferrer" data-video-id="PoUUNz6StSw" data-start="51" data-title="Barisan dan Deret Bagian 4 - Deret Geometri Matematika Wajib Kelas 11" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 8 di YouTube, m4th-lab, mulai 00:51"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 00:51</span></a></td>
               <td><span class="formula">S<sub>n</sub> = a(r&#8319; &minus; 1)/(r &minus; 1)</span>; suku terakhir U<sub>n</sub> = a &times; r^(n&minus;1)</td>
               <td>Dari suku terakhir, cari dulu n (berapa kali r dikalikan), baru hitung jumlahnya. Tulis sukunya satu per satu untuk memeriksa.</td>
             </tr>
             <tr>
               <td class="num">No. 9</td>
-              <td>Bunga majemuk</td>
+              <td>Bunga majemuk<br><a class="yt-link" href="https://www.youtube.com/watch?v=oS5MQKTMtN8&t=201s" target="_blank" rel="noopener noreferrer" data-video-id="oS5MQKTMtN8" data-start="201" data-title="Kelas XI - Matematika Keuangan Part 1 - Bunga Tunggal dan Bunga Majemuk" data-channel="BIG Course" aria-label="Tonton pembahasan No. 9 di YouTube, BIG Course, mulai 03:21"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">BIG Course &middot; mulai 03:21</span></a></td>
               <td><span class="formula">M<sub>n</sub> = M&#8320;(1 + i)&#8319;</span>; bunga tiap periode dihitung dari modal yang sudah bertambah</td>
               <td>Bunga tahun ke-n = M<sub>n</sub> &minus; M<sub>n&minus;1</sub>. Perhatikan periode: 5% per semester selama 1 tahun berarti n = 2.</td>
             </tr>
             <tr>
               <td class="num">No. 10</td>
-              <td>Angsuran anuitas</td>
+              <td>Angsuran anuitas<br><a class="yt-link" href="https://www.youtube.com/watch?v=0vNst-DzNYE&t=79s" target="_blank" rel="noopener noreferrer" data-video-id="0vNst-DzNYE" data-start="79" data-title="Anuitas | Matematika kelas XI SMA/SMK Kurikulum Merdeka" data-channel="Tutor Online" aria-label="Tonton pembahasan No. 10 di YouTube, Tutor Online, mulai 01:19"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">Tutor Online &middot; mulai 01:19</span></a></td>
               <td><span class="formula">Angsuran (anuitas) tetap setiap periode</span>; angsuran = bunga + angsuran pokok; sisa pinjaman berkurang sebesar angsuran pokok</td>
               <td>Yang berubah hanya komposisi: bunga mengecil, pokok membesar. Sisa pinjaman = pinjaman awal &minus; total pokok yang sudah dibayar.</td>
             </tr>
             <tr>
               <td class="num">No. 26</td>
-              <td>Masalah kontekstual barisan aritmetika</td>
+              <td>Masalah kontekstual barisan aritmetika<br><a class="yt-link" href="https://www.youtube.com/watch?v=9yPyi81wU8o&t=15s" target="_blank" rel="noopener noreferrer" data-video-id="9yPyi81wU8o" data-start="15" data-title="Soal Cerita: Barisan &amp; Deret Aritmatika" data-channel="Didi Yuli Setiaji" aria-label="Tonton pembahasan No. 26 di YouTube, Didi Yuli Setiaji, mulai 00:15"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">Didi Yuli Setiaji &middot; mulai 00:15</span></a></td>
               <td>Kenali a (nilai pertama) dan b (penambahan tetap) dari cerita, lalu pakai U<sub>n</sub> atau S<sub>n</sub></td>
               <td>&ldquo;Setiap bulan bertambah Rp10.000&rdquo; = beda. &ldquo;Tinggi tumpukan 12 kursi&rdquo; = suku ke-12, bukan jumlah 12 suku.</td>
             </tr>
             <tr>
               <td class="num">No. 27</td>
-              <td>Barisan aritmetika (suku dan jumlah)</td>
+              <td>Barisan aritmetika (suku dan jumlah)<br><a class="yt-link" href="https://www.youtube.com/watch?v=SNg2F_hcoEc&t=120s" target="_blank" rel="noopener noreferrer" data-video-id="SNg2F_hcoEc" data-start="120" data-title="Barisan dan Deret Bagian 2 - Deret Aritmetika Matematika Wajib Kelas 11" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 27 di YouTube, m4th-lab, mulai 02:00"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 02:00</span></a></td>
               <td><span class="formula">S<sub>n</sub> = n/2 &times; (2a + (n &minus; 1)b)</span>; S<sub>n</sub> = n/2 &times; (a + U<sub>n</sub>)</td>
               <td>Dari dua jumlah (S&#8323; dan S&#8325;) bisa dicari a dan b dengan sistem persamaan. Periksa dengan menulis sukunya.</td>
             </tr>
@@ -2433,61 +2455,61 @@
           <tbody>
             <tr>
               <td class="num">No. 11</td>
-              <td>Persamaan eksponensial berbasis sama</td>
+              <td>Persamaan eksponensial berbasis sama<br><a class="yt-link" href="https://www.youtube.com/watch?v=LrLbQ6tieoA&t=58s" target="_blank" rel="noopener noreferrer" data-video-id="LrLbQ6tieoA" data-start="58" data-title="Matematika SMA - Persamaan Eksponen (2) - Bentuk a^f(x)=a^g(x)" data-channel="Le GuruLes" aria-label="Tonton pembahasan No. 11 di YouTube, Le GuruLes, mulai 00:58"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">Le GuruLes &middot; mulai 00:58</span></a></td>
               <td><span class="formula">a^f(x) = a^g(x) &rArr; f(x) = g(x)</span> (a &gt; 0, a &ne; 1)</td>
               <td>Samakan dulu bilangan pokoknya (misal 81 = 3&#8308;). Kalau ada penjumlahan suku, faktorkan 2^x atau 3^x-nya.</td>
             </tr>
             <tr>
               <td class="num">No. 12</td>
-              <td>Daerah penyelesaian SPtLDV</td>
+              <td>Daerah penyelesaian SPtLDV<br><a class="yt-link" href="https://www.youtube.com/watch?v=c5NBcC2xMx8&t=618s" target="_blank" rel="noopener noreferrer" data-video-id="c5NBcC2xMx8" data-start="618" data-title="Cara Mudah Belajar Program Linear Bagian 1 - Matematika Wajib Kelas XI" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 12 di YouTube, m4th-lab, mulai 10:18"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 10:18</span></a></td>
               <td>Garis ax + by = c memotong sumbu X di (c/a, 0) dan sumbu Y di (0, c/b); uji titik (0,0) untuk menentukan sisi daerah</td>
               <td>Untuk soal &ldquo;titik (2,3) terletak pada daerah&rdquo;, substitusikan titiknya ke tiap pertidaksamaan — hanya satu sistem yang semua syaratnya terpenuhi.</td>
             </tr>
             <tr>
               <td class="num">No. 13</td>
-              <td>Jumlah dan hasil kali akar persamaan kuadrat</td>
+              <td>Jumlah dan hasil kali akar persamaan kuadrat<br><a class="yt-link" href="https://www.youtube.com/watch?v=27Ya0W9lw8I&t=90s" target="_blank" rel="noopener noreferrer" data-video-id="27Ya0W9lw8I" data-start="90" data-title="PERSAMAAN KUADRAT PART 5 - Jumlah dan Selisih Akar-akar Persamaan Kuadrat" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 13 di YouTube, m4th-lab, mulai 01:30"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 01:30</span></a></td>
               <td><span class="formula">x&#8321; + x&#8322; = &minus;b/a</span>; x&#8321;&middot;x&#8322; = c/a; x&#8321;&sup2; + x&#8322;&sup2; = (x&#8321; + x&#8322;)&sup2; &minus; 2x&#8321;x&#8322;; 1/x&#8321; + 1/x&#8322; = (x&#8321; + x&#8322;)/x&#8321;x&#8322;</td>
               <td>Jangan faktorkan dulu — pakai hubungan akar-akar langsung. Perhatikan tanda minus pada &minus;b/a.</td>
             </tr>
             <tr>
               <td class="num">No. 14</td>
-              <td>Fungsi kuadrat dari titik puncak</td>
+              <td>Fungsi kuadrat dari titik puncak<br><a class="yt-link" href="https://www.youtube.com/watch?v=73eawh1yOyU&t=519s" target="_blank" rel="noopener noreferrer" data-video-id="73eawh1yOyU" data-start="519" data-title="Fungsi Kuadrat Bagian 3 - Diskriminan, Definit dan Cara Menentukan Persamaan Fungsi Kuadrat" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 14 di YouTube, m4th-lab, mulai 08:39"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 08:39</span></a></td>
               <td><span class="formula">y = a(x &minus; x<sub>p</sub>)&sup2; + y<sub>p</sub></span>; substitusikan titik lain untuk mencari a</td>
               <td>Titik puncak (h, k) langsung dibaca dari bentuk ini. Titik terendah berarti a &gt; 0 (parabola membuka ke atas).</td>
             </tr>
             <tr>
               <td class="num">No. 15</td>
-              <td>Operasi matriks</td>
+              <td>Operasi matriks<br><a class="yt-link" href="https://www.youtube.com/watch?v=2mIQgRSsGyc&t=266s" target="_blank" rel="noopener noreferrer" data-video-id="2mIQgRSsGyc" data-start="266" data-title="Matriks Matematika Wajib Kelas 11 Bagian 2 - Operasi Matriks" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 15 di YouTube, m4th-lab, mulai 04:26"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 04:26</span></a></td>
               <td>Tambah/kurang: seletak. Kali: <span class="formula">baris &times; kolom</span> — (AB)<sub>ij</sub> = baris ke-i A dikali kolom ke-j B</td>
               <td>Perkalian matriks bukan perkalian seletak dan tidak komutatif (AB &ne; BA pada umumnya). Periksa ordo hasil: m&times;n dikali n&times;p = m&times;p.</td>
             </tr>
             <tr>
               <td class="num">No. 16</td>
-              <td>Determinan matriks ordo 3&times;3</td>
+              <td>Determinan matriks ordo 3&times;3<br><a class="yt-link" href="https://www.youtube.com/watch?v=0Ipy1aKNZa8&t=152s" target="_blank" rel="noopener noreferrer" data-video-id="0Ipy1aKNZa8" data-start="152" data-title="Matriks Matematika Wajib Kelas 11 Bagian 3 - Determinan Matriks Ordo 2x2 dan 3x3 dengan cara Sarrus" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 16 di YouTube, m4th-lab, mulai 02:32"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 02:32</span></a></td>
               <td>Sarrus: jumlah diagonal turun &minus; jumlah diagonal naik; atau ekspansi kofaktor dengan tanda + &minus; + pada baris pertama</td>
               <td>Perhatikan tanda minus pada kofaktor kolom kedua. Hitung dua cara (Sarrus dan kofaktor) untuk memeriksa.</td>
             </tr>
             <tr>
               <td class="num">No. 17</td>
-              <td>Komposisi fungsi</td>
+              <td>Komposisi fungsi<br><a class="yt-link" href="https://www.youtube.com/watch?v=cHsQqTJO9x0&t=347s" target="_blank" rel="noopener noreferrer" data-video-id="cHsQqTJO9x0" data-start="347" data-title="Komposisi Fungsi Part 2 - Operasi Komposisi Fungsi dan Sifat-sifatnya [Matematika Wajib Kelas X]" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 17 di YouTube, m4th-lab, mulai 05:47"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 05:47</span></a></td>
               <td><span class="formula">(f&omicron;g)(x) = f(g(x))</span> — kerjakan dari kanan; untuk tiga fungsi: h dulu, lalu g, lalu f</td>
               <td>Tulis hasil tiap tahap (h(3) = ..., g(...) = ...) supaya tidak tertukar urutannya.</td>
             </tr>
             <tr>
               <td class="num">No. 18</td>
-              <td>Komposisi fungsi kuadrat dan linear</td>
+              <td>Komposisi fungsi kuadrat dan linear<br><a class="yt-link" href="https://www.youtube.com/watch?v=cHsQqTJO9x0&t=530s" target="_blank" rel="noopener noreferrer" data-video-id="cHsQqTJO9x0" data-start="530" data-title="Komposisi Fungsi Part 2 - Operasi Komposisi Fungsi dan Sifat-sifatnya [Matematika Wajib Kelas X]" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 18 di YouTube, m4th-lab, mulai 08:50"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 08:50</span></a></td>
               <td>Substitusikan fungsi dalam ke fungsi luar; sederhanakan dulu (f&omicron;g)(x) bila perlu</td>
               <td>(f&omicron;g) &ne; (g&omicron;f). Kalau (f&omicron;g)(x) menyederhanakan menjadi bentuk sederhana (misal 4x&sup2;), pakai itu untuk nilai x lain.</td>
             </tr>
             <tr>
               <td class="num">No. 19</td>
-              <td>Bayangan refleksi fungsi eksponensial</td>
+              <td>Bayangan refleksi fungsi eksponensial<br><a class="yt-link" href="https://www.youtube.com/watch?v=Ib9xXudE_hA&t=16s" target="_blank" rel="noopener noreferrer" data-video-id="Ib9xXudE_hA" data-start="16" data-title="Refleksi fungsi eksponensial terhadap sumbu X dan sumbu Y" data-channel="Maulana Afriansyah" aria-label="Tonton pembahasan No. 19 di YouTube, Maulana Afriansyah, mulai 00:16"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">Maulana Afriansyah &middot; mulai 00:16</span></a></td>
               <td>Refleksi sumbu X: <span class="formula">y &rarr; &minus;y</span> (g(x) = &minus;f(x)); refleksi sumbu Y: <span class="formula">x &rarr; &minus;x</span> (g(x) = f(&minus;x))</td>
               <td>Refleksi sumbu X memberi minus pada seluruh fungsi, termasuk konstantanya: &minus;(2^x + 1) = &minus;2^x &minus; 1.</td>
             </tr>
             <tr>
               <td class="num">No. 20</td>
-              <td>Bayangan rotasi titik</td>
+              <td>Bayangan rotasi titik<br><a class="yt-link" href="https://www.youtube.com/watch?v=lBFnXBvfvnY&t=137s" target="_blank" rel="noopener noreferrer" data-video-id="lBFnXBvfvnY" data-start="137" data-title="Transformasi Geometri Bagian 3 - Rotasi (Putaran) Matematika Wajib Kelas 11" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 20 di YouTube, m4th-lab, mulai 02:17"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 02:17</span></a></td>
               <td>90&deg; berlawanan jarum jam: <span class="formula">(x, y) &rarr; (&minus;y, x)</span>; 90&deg; searah jarum jam: <span class="formula">(x, y) &rarr; (y, &minus;x)</span></td>
               <td>Pusat bukan (0,0)? Geser dulu ke pusat (kurangi a, b), putar, lalu geser kembali (tambah a, b).</td>
             </tr>
@@ -2510,43 +2532,43 @@
           <tbody>
             <tr>
               <td class="num">No. 21</td>
-              <td>Frekuensi kumulatif dan median data kelompok</td>
+              <td>Frekuensi kumulatif dan median data kelompok<br><a class="yt-link" href="https://www.youtube.com/watch?v=9oP4zCpNOnY&t=519s" target="_blank" rel="noopener noreferrer" data-video-id="9oP4zCpNOnY" data-start="519" data-title="Statistika Bagian 4 - Median dan Kuartil Data Tunggal dan Data Kelompok Matematika Wajib Kelas 12" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 21 di YouTube, m4th-lab, mulai 08:39"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 08:39</span></a></td>
               <td><span class="formula">Me = T<sub>b</sub> + ((n/2 &minus; F)/f) &times; p</span>; T<sub>b</sub> = tepi bawah kelas median, F = frekuensi kumulatif sebelum kelas median</td>
               <td>Letak median = data ke-n/2. Kelas median adalah kelas pertama yang frekuensi kumulatifnya mencapai atau melewati n/2.</td>
             </tr>
             <tr>
               <td class="num">No. 22</td>
-              <td>Rata-rata gabungan</td>
+              <td>Rata-rata gabungan<br><a class="yt-link" href="https://www.youtube.com/watch?v=KkP2f7lFFrE&t=0s" target="_blank" rel="noopener noreferrer" data-video-id="KkP2f7lFFrE" data-start="0" data-title="TRIK STATISTIKA 1 - Menentukan Perbandingan Banyak Data Dari Rata-Rata Gabungan" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 22 di YouTube, m4th-lab, mulai 00:00"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 00:00</span></a></td>
               <td><span class="formula">x&#772; = (n&#8321;x&#8321; + n&#8322;x&#8322; + ...) / (n&#8321; + n&#8322; + ...)</span> — dibobot jumlah data</td>
               <td>Menambah anggota baru: gabungkan total nilai lama dan baru, bagi total jumlah. Jangan merata-rata rata-ratanya begitu saja.</td>
             </tr>
             <tr>
               <td class="num">No. 23</td>
-              <td>Mean, median, modus data kelompok</td>
+              <td>Mean, median, modus data kelompok<br><a class="yt-link" href="https://www.youtube.com/watch?v=APDjLfxq6vY&t=40s" target="_blank" rel="noopener noreferrer" data-video-id="APDjLfxq6vY" data-start="40" data-title="Statistika: Cara mudah menentukan nilai Mean, median dan modus data kelompok" data-channel="Matematika hebat" aria-label="Tonton pembahasan No. 23 di YouTube, Matematika hebat, mulai 00:40"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">Matematika hebat &middot; mulai 00:40</span></a></td>
               <td>Mean pakai titik tengah kelas; modus di kelas frekuensi tertinggi: <span class="formula">Mo = T<sub>b</sub> + (d&#8321;/(d&#8321; + d&#8322;)) &times; p</span></td>
               <td>Modus bukan tepi atas kelas median/modusnya. Periksa: mean, median, dan modus biasanya berdekatan pada data yang simetris.</td>
             </tr>
             <tr>
               <td class="num">No. 24</td>
-              <td>Banyak bilangan tanpa pengulangan</td>
+              <td>Banyak bilangan tanpa pengulangan<br><a class="yt-link" href="https://www.youtube.com/watch?v=7LQxxuIQLlo&t=471s" target="_blank" rel="noopener noreferrer" data-video-id="7LQxxuIQLlo" data-start="471" data-title="Aturan Pencacahan 2 - Aturan Pengisian Tempat Matematika Wajib Kelas 12" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 24 di YouTube, m4th-lab, mulai 07:51"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 07:51</span></a></td>
               <td>Aturan perkalian: kalikan banyak pilihan tiap posisi; angka 0 tidak boleh di depan bilangan</td>
               <td>Syarat genap &rarr; digit terakhir dulu (2, 4, 6, 8, 0), baru digit lainnya. Angka 0 di depan membuat bilangan kehilangan satu digit.</td>
             </tr>
             <tr>
               <td class="num">No. 25</td>
-              <td>Peluang kejadian saling bebas</td>
+              <td>Peluang kejadian saling bebas<br><a class="yt-link" href="https://www.youtube.com/watch?v=BChA08e53q0&t=558s" target="_blank" rel="noopener noreferrer" data-video-id="BChA08e53q0" data-start="558" data-title="Peluang (Bagian 2) | Kejadian Majemuk | Saling Bebas, Saling Lepas, Bersyarat dan Komplemen Kejadian Majemuk Matematika Wajib Kelas 12" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 25 di YouTube, m4th-lab, mulai 09:18"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 09:18</span></a></td>
               <td>Kejadian bebas: <span class="formula">P(A &cap; B) = P(A) &times; P(B)</span>; tanpa pengembalian: <span class="formula">C(n, k) = n!/(k!(n &minus; k)!)</span></td>
               <td>Pengambilan sekaligus tanpa pengembalian pakai kombinasi, bukan perkalian peluang sederhana (penyebutnya berubah).</td>
             </tr>
             <tr>
               <td class="num">No. 28</td>
-              <td>Interpretasi diagram batang</td>
+              <td>Interpretasi diagram batang<br><a class="yt-link" href="https://www.youtube.com/watch?v=jvk3gAXCuo0&t=33s" target="_blank" rel="noopener noreferrer" data-video-id="jvk3gAXCuo0" data-start="33" data-title="Cara Membaca dan Menafsirkan Diagram Batang" data-channel="Matematika Spekta" aria-label="Tonton pembahasan No. 28 di YouTube, Matematika Spekta, mulai 00:33"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">Matematika Spekta &middot; mulai 00:33</span></a></td>
               <td>Baca tinggi batang tiap kategori; bandingkan: tertinggi, terendah, selisih, kenaikan, rata-rata</td>
               <td>&ldquo;Tertinggi kedua&rdquo; bukan &ldquo;tertinggi&rdquo;; &ldquo;kenaikan terbesar&rdquo; dihitung dari selisih dengan hari sebelumnya, bukan dari nilai tertingginya.</td>
             </tr>
             <tr>
               <td class="num">No. 29</td>
-              <td>Peluang pelemparan uang logam/dadu</td>
+              <td>Peluang pelemparan uang logam/dadu<br><a class="yt-link" href="https://www.youtube.com/watch?v=GUV4D1hJKrA&t=107s" target="_blank" rel="noopener noreferrer" data-video-id="GUV4D1hJKrA" data-start="107" data-title="Peluang (Bagian 1) | Definisi Peluang, Komplemen Kejadian dan Frekuensi Harapan Matematika Wajib Kelas 12" data-channel="m4th-lab" aria-label="Tonton pembahasan No. 29 di YouTube, m4th-lab, mulai 01:47"><span class="yt-play" aria-hidden="true"></span>Tonton pembahasan <span class="yt-meta">m4th-lab &middot; mulai 01:47</span></a></td>
               <td>Ruang sampel 3 koin = 2&sup3; = 8; 2 dadu = 36; <span class="formula">P(paling sedikit satu) = 1 &minus; P(tidak ada)</span></td>
               <td>Hitung pasangan dadu yang memenuhi (jumlah 7 ada 6 pasangan, jumlah 8 ada 5). &ldquo;Paling sedikit&rdquo; paling cepat lewat komplemen.</td>
             </tr>
@@ -3512,6 +3534,24 @@
       </div>
     </div>
 
+    <div class="modal-overlay yt-overlay hidden" id="yt-overlay">
+      <div class="modal yt-modal" role="dialog" aria-modal="true" aria-labelledby="yt-title">
+        <div class="yt-modal-head">
+          <div>
+            <h2 id="yt-title">Pembahasan YouTube</h2>
+            <p class="yt-modal-channel" id="yt-channel"></p>
+          </div>
+          <button class="yt-close" id="yt-close" type="button" aria-label="Tutup video">&times;</button>
+        </div>
+        <div class="yt-frame-wrap">
+          <iframe id="yt-frame" title="Video pembahasan YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="yt-modal-actions">
+          <a class="btn btn-ghost" id="yt-open" href="#" target="_blank" rel="noopener noreferrer">Buka di YouTube</a>
+          <button class="btn btn-primary" id="yt-close-2" type="button">Tutup</button>
+        </div>
+      </div>
+    </div>
     <script>
     "use strict";
     var BLOCKS = {
@@ -6616,6 +6656,82 @@
     $("modal-exit-overlay").addEventListener("click", function (e) {
       if (e.target === this) stayInExam();
     });
+    /* ================= Video pembahasan YouTube =================
+       Klik tautan .yt-link: utamakan Document Picture-in-Picture
+       (jendela mengambang asli) bila browser/perangkat mendukung.
+       Bila tidak, tampilkan pemutar mengambang di dalam situs.
+       href tetap URL YouTube biasa (dengan timestamp), jadi klik
+       tengah/Ctrl-klik dan mode tanpa JS tetap membuka YouTube. */
+    var ytPipWindow = null;
+    function ytEmbedUrl(videoId, start) {
+      var url = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) +
+        "?autoplay=1&rel=0";
+      if (start > 0) url += "&start=" + start;
+      return url;
+    }
+    function closeYtModal() {
+      $("yt-overlay").classList.add("hidden");
+      $("yt-frame").removeAttribute("src");
+    }
+    function openYtModal(link) {
+      var videoId = link.getAttribute("data-video-id") || "";
+      var start = parseInt(link.getAttribute("data-start") || "0", 10) || 0;
+      $("yt-title").textContent = link.getAttribute("data-title") || "Pembahasan YouTube";
+      $("yt-channel").textContent = link.getAttribute("data-channel") || "";
+      $("yt-open").href = link.href;
+      $("yt-frame").src = ytEmbedUrl(videoId, start);
+      $("yt-overlay").classList.remove("hidden");
+      $("yt-close").focus();
+    }
+    function openYtPip(link) {
+      if (!window.documentPictureInPicture ||
+          typeof window.documentPictureInPicture.requestWindow !== "function") {
+        return Promise.resolve(false);
+      }
+      var videoId = link.getAttribute("data-video-id") || "";
+      var start = parseInt(link.getAttribute("data-start") || "0", 10) || 0;
+      var width = Math.min(720, Math.max(320, window.innerWidth - 32));
+      return window.documentPictureInPicture.requestWindow({
+        width: width,
+        height: Math.round(width * 9 / 16)
+      }).then(function (pipWindow) {
+        ytPipWindow = pipWindow;
+        var doc = pipWindow.document;
+        doc.title = link.getAttribute("data-title") || "Pembahasan YouTube";
+        doc.body.style.margin = "0";
+        doc.body.style.background = "#000";
+        var frame = doc.createElement("iframe");
+        frame.src = ytEmbedUrl(videoId, start);
+        frame.title = doc.title;
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0";
+        doc.body.appendChild(frame);
+        pipWindow.addEventListener("pagehide", function () {
+          if (ytPipWindow === pipWindow) ytPipWindow = null;
+        });
+        return true;
+      }).catch(function () { return false; });
+    }
+    document.addEventListener("click", function (e) {
+      var link = e.target && e.target.closest ? e.target.closest(".yt-link") : null;
+      if (!link || e.defaultPrevented || e.button !== 0 ||
+          e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openYtPip(link).then(function (opened) {
+        if (!opened) openYtModal(link);
+      });
+    });
+    $("yt-close").addEventListener("click", closeYtModal);
+    $("yt-close-2").addEventListener("click", closeYtModal);
+    $("yt-overlay").addEventListener("click", function (e) {
+      if (e.target === this) closeYtModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !$("yt-overlay").classList.contains("hidden")) closeYtModal();
+    });
+
     renderAllHistories();
     applyTheme(theme, false);
     $("btn-theme").addEventListener("click", function () { applyTheme(theme === "dark" ? "light" : "dark", true); });
