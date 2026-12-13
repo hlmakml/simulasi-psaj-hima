@@ -325,6 +325,16 @@
       .step-num { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 600; color: var(--primary-dark); display: block; margin-bottom: 4px; }
       .step strong { display: block; font-size: 15px; margin-bottom: 2px; }
       .step span { font-size: 13.5px; color: var(--ink-soft); }
+      .promo-section { margin-top: 28px; background: var(--surface); border: 2px solid var(--primary); padding: 22px; }
+      .promo-tag { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+      .promo-section h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; }
+      .promo-lead { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+      .promo-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; padding: 0; list-style: none; }
+      .promo-services li { background: var(--surface-2); padding: 12px; font-size: 14.5px; line-height: 1.45; }
+      .promo-services strong { display: block; margin-bottom: 3px; font-size: 15px; }
+      .promo-proof { margin: 0 0 16px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+      .promo-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .promo-actions .btn { flex: 1 1 180px; min-height: 50px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
       .site-footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.5; color: var(--ink-faint); text-align: center; }
       .site-footer strong { color: var(--ink-soft); font-weight: 700; }
       /* ---------- Pembahasan Materi (gaya Panduan Belajar) ---------- */
@@ -778,6 +788,22 @@
             <button class="btn btn-ghost" id="btn-hub-mtk" type="button" data-subject="mtk" disabled>Coming Soon</button>
           </article>
         </div>
+        <section class="promo-section" aria-labelledby="promo-title">
+          <p class="promo-tag">Jasa Pembuatan Website</p>
+          <h2 id="promo-title">Butuh website seperti ini?</h2>
+          <p class="promo-lead">Situs Simulasi PSAJ ini dibuat oleh Hima. Saya juga menerima pembuatan website untuk usaha dan profil, dengan tampilan yang nyaman dibuka dari HP dan disesuaikan dengan kebutuhan Anda.</p>
+          <ul class="promo-services">
+            <li><strong>Website profil usaha</strong>Memperkenalkan usaha, layanan, dan kontak dalam satu halaman rapi.</li>
+            <li><strong>Landing page promosi</strong>Halaman khusus untuk promosi produk, jasa, atau acara.</li>
+            <li><strong>Katalog produk sederhana</strong>Daftar produk dengan foto, harga, dan tombol pesan.</li>
+            <li><strong>Website portofolio</strong>Menampilkan karya dan profil pribadi secara profesional.</li>
+          </ul>
+          <p class="promo-proof">Bukti karya: situs ini sendiri, lengkap dengan simulasi ujian berwaktu, pembahasan materi, video pembahasan, dan penilaian pengguna. Tanyakan kebutuhan Anda, nanti saya bantu pilihkan bentuk website yang paling pas.</p>
+          <div class="promo-actions">
+            <a class="btn btn-primary" href="https://wa.me/628812932401?text=Halo%20Hima%2C%20saya%20melihat%20situs%20Simulasi%20PSAJ%20dan%20ingin%20bertanya%20tentang%20jasa%20pembuatan%20website%20usaha/profil.%20Kebutuhan%20saya%3A%20%E2%80%A6" target="_blank" rel="noopener">Chat WhatsApp</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/hilmiiakmal/" target="_blank" rel="noopener">Instagram @hilmiiakmal</a>
+          </div>
+        </section>
         <footer class="site-footer">&copy; 2026 &middot; Simulasi PSAJ &mdash; Hima</footer>
       </section>
 
