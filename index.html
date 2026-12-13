@@ -5187,6 +5187,59 @@
       return st;
     }
     var currentScreen = "hub";
+
+    /* Mode Simulasi: minta layar tetap menyala selama ujian berjalan
+       (Screen Wake Lock API), supaya HP tidak mati sendiri di tengah
+       soal. Kunci hanya aktif di layar ujian Mode Simulasi; Mode Bebas,
+       halaman mapel/materi, dan layar hasil tidak menahan layar.
+       Browser melepas kunci saat tab disembunyikan, jadi kunci diminta
+       lagi saat tab terlihat kembali. Bila browser tidak mendukung
+       atau permintaan ditolak, ujian tetap berjalan seperti biasa. */
+    var screenWakeLock = null;
+    var screenWakeLockRequest = null;
+    function shouldKeepScreenAwake() {
+      return currentScreen === "exam" && examRunning && SESSION_MODE !== "all" &&
+        document.visibilityState === "visible";
+    }
+    function releaseScreenWakeLock(lock) {
+      try {
+        var released = lock.release();
+        if (released && released.catch) released.catch(function () {});
+      } catch (e) {}
+    }
+    function syncScreenWakeLock() {
+      if (!shouldKeepScreenAwake()) {
+        if (screenWakeLock) {
+          var lock = screenWakeLock;
+          screenWakeLock = null;
+          releaseScreenWakeLock(lock);
+        }
+        return;
+      }
+      if (screenWakeLock || screenWakeLockRequest) return;
+      if (!navigator.wakeLock || typeof navigator.wakeLock.request !== "function") return;
+      var request;
+      try { request = navigator.wakeLock.request("screen"); } catch (e) { return; }
+      screenWakeLockRequest = request;
+      request.then(function (lock) {
+        if (screenWakeLockRequest === request) screenWakeLockRequest = null;
+        if (!shouldKeepScreenAwake()) { releaseScreenWakeLock(lock); return; }
+        screenWakeLock = lock;
+        lock.addEventListener("release", function () {
+          if (screenWakeLock === lock) screenWakeLock = null;
+        });
+      }).catch(function () {
+        if (screenWakeLockRequest === request) screenWakeLockRequest = null;
+      });
+    }
+    document.addEventListener("visibilitychange", syncScreenWakeLock);
+    window.addEventListener("pageshow", syncScreenWakeLock);
+    /* Sebagian browser baru mengizinkan wake lock setelah interaksi
+       pengguna; sentuhan/ketikan pertama di layar ujian mencobanya lagi
+       bila permintaan awal ditolak. */
+    document.addEventListener("pointerdown", syncScreenWakeLock, { passive: true });
+    document.addEventListener("keydown", syncScreenWakeLock);
+
     function showScreen(name, how) {
       $("screen-hub").classList.toggle("hidden", name !== "hub");
       $("screen-jawa").classList.toggle("hidden", name !== "jawa");
@@ -5211,10 +5264,11 @@
       if (SCREEN_SUBJECTS[name]) SUBJECT = SCREEN_SUBJECTS[name];
       else if (MATERI_SCREEN_SUBJECTS[name]) SUBJECT = MATERI_SCREEN_SUBJECTS[name];
       else if (name === "empty" && emptySubject) SUBJECT = emptySubject;
-      if (how === "silent") { currentScreen = name; return; }
+      if (how === "silent") { currentScreen = name; syncScreenWakeLock(); return; }
       var path = screenPath(name);
-      if (name === currentScreen && how !== "replace" && location.pathname === path) return;
+      if (name === currentScreen && how !== "replace" && location.pathname === path) { syncScreenWakeLock(); return; }
       currentScreen = name;
+      syncScreenWakeLock();
       try {
         if (how === "replace") history.replaceState(screenState(name), "", path);
         else history.pushState(screenState(name), "", path);
@@ -5785,6 +5839,7 @@
       if (!examRunning && !auto) return;
       if (!examRunning) return;
       examRunning = false;
+      syncScreenWakeLock(); /* ujian selesai: layar boleh mati lagi */
       clearSavedSession();
       if (timerId) clearInterval(timerId);
       elapsedUsed = TOTAL_TIME === null ? Math.floor((Date.now() - startStamp) / 1000) : Math.min(TOTAL_TIME, Math.floor((Date.now() - startStamp) / 1000));
