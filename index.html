@@ -655,6 +655,259 @@
          Tombol tema dikecualikan — ia beranimasi lewat transisinya sendiri. */
       html.theme-fade *:not(.theme-btn):not(.theme-btn *) { transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease !important; }
       @media (prefers-reduced-motion: reduce) { html.theme-fade * { transition: none !important; } }
+
+      /* ============================================================
+         Upgrade visual 2026-12-31 — lapisan tampilan saja.
+         Referensi: The Internet Designs (detail dashboard/mobile),
+         Neaticons (ikon SVG konsisten, tanpa emoji), CTA.gallery
+         (hierarki tombol mulai/lanjut/kumpulkan), AffectUI gratis
+         (kartu, badge, dialog, progress), Recent/Landdding
+         (polish hub). Logika, bank soal, skor, mode, dan URL
+         tidak diubah sama sekali.
+         ============================================================ */
+      :root {
+        --bg: #F4F6FB;
+        --surface: #FFFFFF;
+        --surface-2: #EEF2F7;
+        --line: #DCE3EE;
+        --radius: 18px;
+        --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 30px -14px rgba(15, 23, 42, 0.16);
+        --shadow-lg: 0 2px 4px rgba(15, 23, 42, 0.06), 0 22px 44px -18px rgba(49, 46, 129, 0.28);
+        --grad: linear-gradient(120deg, #4338CA 0%, #6D28D9 55%, #0D9488 130%);
+      }
+      body {
+        background:
+          radial-gradient(720px 420px at 88% -120px, rgba(109, 40, 217, 0.13), transparent 62%),
+          radial-gradient(640px 400px at -12% 240px, rgba(13, 148, 136, 0.10), transparent 60%),
+          var(--bg);
+        background-attachment: fixed;
+      }
+      ::selection { background: rgba(99, 102, 241, 0.28); }
+      .wrap { max-width: 860px; padding-top: 26px; }
+
+      /* Fokus keyboard yang jelas di semua kontrol */
+      .btn:focus-visible, .nav-btn:focus-visible, .flag-btn:focus-visible,
+      .bs-btn:focus-visible, .mode-opt:focus-visible, .theme-btn:focus-visible,
+      .font-btn:focus-visible, .materi-nav a:focus-visible, .history-row:focus-visible,
+      .option:focus-within {
+        outline: 3px solid rgba(99, 102, 241, 0.55); outline-offset: 2px;
+      }
+
+      /* ---------- Hub & hero ---------- */
+      .hub-topbar .subject, .start-hero .subject {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--primary-soft); color: var(--primary-dark);
+        border: 1px solid rgba(99, 102, 241, 0.22); border-radius: 999px;
+        padding: 7px 14px; font-size: 11.5px;
+      }
+      .hub-topbar .subject::before, .start-hero .subject::before {
+        content: ""; width: 7px; height: 7px; border-radius: 50%;
+        background: var(--teal); flex: none;
+      }
+      .start-hero { padding: 20px 2px 8px; }
+      .start-hero h1 { letter-spacing: -0.03em; font-size: clamp(34px, 7.5vw, 52px); }
+      .hub-by {
+        display: inline-block; margin-top: 2px;
+        background: var(--grad); -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+      }
+      .theme-btn { border-radius: 13px; background: var(--surface); box-shadow: var(--shadow); }
+
+      /* ---------- Kartu & panel ---------- */
+      .panel, .feature-card, .qcard, .nav-panel, .review-item, .promo-section,
+      .waris-calc, .result-head {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 20px; box-shadow: var(--shadow);
+      }
+      .panel { padding: 20px; }
+      .feature-card { position: relative; overflow: hidden; padding: 20px; border-top: 1px solid var(--line); }
+      .feature-card::before {
+        content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--grad);
+      }
+      .feature-card:not(.indigo):not(.teal)::before { background: var(--line); }
+      @media (hover: hover) {
+        .feature-card { transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
+        .feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: rgba(99, 102, 241, 0.35); }
+      }
+      .feature-tag {
+        align-self: flex-start; background: var(--primary-soft); color: var(--primary-dark);
+        border-radius: 999px; padding: 5px 11px;
+      }
+      .feature-list { list-style: none; padding-left: 0; }
+      .feature-list li { position: relative; padding-left: 20px; }
+      .feature-list li::before {
+        content: ""; position: absolute; left: 2px; top: 0.52em;
+        width: 7px; height: 7px; border-radius: 2px; background: var(--primary);
+        transform: rotate(45deg);
+      }
+      .info-cell {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); padding: 16px;
+      }
+      .info-cell .num {
+        background: var(--grad); -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+      }
+      .hub-table-wrap { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); padding: 4px 16px 8px; }
+      .hub-table tbody tr { transition: background 0.18s ease; }
+      .hub-table tbody tr:hover { background: var(--surface-2); }
+      .badge { border-radius: 999px; padding: 5px 12px; }
+      #open-table .badge.ok { background: var(--green-soft); color: var(--green); border: 1px solid rgba(13, 148, 136, 0.35); }
+      .history-row { border-radius: 12px; padding: 10px; min-height: 48px; }
+      .history-row:hover { background: var(--surface-2); }
+      .promo-section { border-color: rgba(99, 102, 241, 0.4); padding: 24px; }
+      .promo-services li { border-radius: 14px; border: 1px solid var(--line); }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px; }
+
+      /* ---------- Tombol (hierarki CTA) ---------- */
+      .btn { border-radius: 14px; text-decoration: none; }
+      .btn-primary {
+        background: var(--grad); box-shadow: 0 12px 24px -12px rgba(79, 70, 229, 0.65);
+        letter-spacing: 0.01em;
+      }
+      .btn-primary:hover { background: var(--grad); filter: brightness(1.07); }
+      @media (hover: hover) { .btn-primary:hover { transform: translateY(-1px); } }
+      .btn-ghost { background: var(--surface); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-soft); }
+      .btn-danger { border-radius: 14px; }
+      .btn:disabled { box-shadow: none; filter: none; transform: none; }
+
+      /* ---------- Layar ujian: fokus, chrome kaca ---------- */
+      .exam-top {
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+        padding: 14px 2px 12px;
+      }
+      .timer-chip { border-radius: 999px; box-shadow: var(--shadow); padding: 8px 16px; }
+      .progress-track { height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+      .progress-fill { background: var(--grad); border-radius: 999px; }
+      .qcard { padding: 22px; }
+      .chip { border-radius: 999px; padding: 5px 12px; }
+      .font-btn { border-radius: 999px; min-height: 44px; height: 44px; width: auto; padding: 4px 16px; }
+      .option { border-radius: 16px; padding: 15px 16px; background: var(--surface); }
+      @media (hover: hover) {
+        .option:hover { border-color: rgba(99, 102, 241, 0.6); box-shadow: var(--shadow); }
+      }
+      .option.selected {
+        border-color: var(--primary); background: var(--primary-soft);
+        box-shadow: inset 0 0 0 1px var(--primary), var(--shadow);
+      }
+      .option .opt-letter {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--primary-soft); color: var(--primary-dark);
+        font-size: 14px; margin-top: -2px;
+      }
+      .option.selected .opt-letter { background: var(--primary); color: #fff; }
+      .option.opt-right .opt-letter { background: var(--green); color: #fff; }
+      .option.opt-wrong .opt-letter { background: var(--red); color: #fff; }
+      .isian-input { border-radius: 14px; }
+      .isian-input:focus { outline: 3px solid rgba(99, 102, 241, 0.4); }
+      .flag-btn { border-radius: 999px; padding: 10px 18px; }
+      .reveal-box {
+        border: 1px solid var(--line); border-left: 5px solid var(--primary);
+        border-radius: 16px; background: var(--surface-2); padding: 16px;
+      }
+      .nav-panel { padding: 18px; }
+      .nav-btn { border-radius: 12px; }
+      .nav-btn.done { background: var(--grad); border-color: transparent; }
+      .nav-btn.current { outline-color: var(--primary); }
+      .nav-legend .swatch { border-radius: 5px; }
+      .bs-row { border-radius: 16px; background: var(--surface); }
+      .bs-btn { border-radius: 12px; min-height: 50px; }
+      .data-table th, .data-table td { border-color: var(--line); }
+      .data-table th { background: var(--primary-soft); }
+      .bar { border-radius: 8px 8px 0 0; background: var(--grad); }
+      .pie-legend .dot { border-radius: 4px; }
+      .fast-scroll-bubble { border-radius: 12px; }
+
+      /* ---------- Modal & dialog ---------- */
+      .modal-overlay { background: rgba(15, 23, 42, 0.52); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+      .modal { border-radius: 24px 24px 0 0; box-shadow: var(--shadow-lg); padding: 24px 22px calc(22px + env(safe-area-inset-bottom)); }
+      @media (min-width: 560px) { .modal { border-radius: 24px; } }
+      .modal-stats .cell { border-radius: 14px; }
+      .mode-opt { border-radius: 16px; padding: 14px 16px; min-height: 56px; }
+      .mode-opt.selected { background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary), var(--shadow); }
+      .rating-chip { border-radius: 999px; min-height: 44px; }
+      .rating-feedback { border-radius: 14px; }
+      .suggestion-done-banner { border-radius: 18px; border-width: 1px; }
+      .yt-link { border-radius: 999px; min-height: 44px; padding: 9px 14px; }
+      .yt-close, .rating-close, .suggestion-done-close { border-radius: 12px; }
+
+      /* ---------- Hasil ---------- */
+      .result-head { padding: 28px 20px 22px; margin-bottom: 14px; }
+      .score-big {
+        background: var(--grad); -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+      }
+      .score-big small { -webkit-text-fill-color: var(--ink-faint); }
+      .result-stats .cell {
+        border-radius: 16px; box-shadow: var(--shadow); padding: 16px 8px;
+        border-top: 4px solid var(--line);
+      }
+      .result-stats .cell:nth-child(1) { border-top-color: var(--teal); }
+      .result-stats .cell:nth-child(2) { border-top-color: #D97706; }
+      .result-stats .cell:nth-child(3) { border-top-color: #DC2626; }
+      .result-stats .cell:nth-child(4) { border-top-color: #94A3B8; }
+      .block-score .track { border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); height: 12px; }
+      .block-score .fill { background: var(--grad); border-radius: 999px; }
+      .review-item { padding: 18px; margin-bottom: 12px; }
+      .explain { border-radius: 14px; border-left: 5px solid var(--teal); }
+      .timeout-note { border-radius: 14px; }
+
+      /* ---------- Materi ---------- */
+      .materi-nav a {
+        display: inline-flex; align-items: center; min-height: 44px;
+        border-radius: 999px; padding: 8px 16px; border: 1px solid rgba(99, 102, 241, 0.2);
+      }
+      .materi-guide .band-dark { border-radius: 24px; }
+      .materi-guide .table-wrap { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); padding: 4px 16px 8px; }
+      .waris-opt { border-radius: 999px; min-height: 44px; }
+      .waris-field input[type="number"] { border-radius: 12px; }
+      .waris-alert { border-radius: 14px; }
+
+      /* ---------- Tema gelap ---------- */
+      html[data-theme="dark"] {
+        --bg: #0B1220;
+        --surface: #16213A;
+        --surface-2: #1E2B47;
+        --line: #2A3A5C;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -14px rgba(0, 0, 0, 0.6);
+        --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 46px -18px rgba(0, 0, 0, 0.7);
+      }
+      html[data-theme="dark"] body {
+        background:
+          radial-gradient(720px 420px at 88% -120px, rgba(109, 40, 217, 0.28), transparent 62%),
+          radial-gradient(640px 400px at -12% 240px, rgba(13, 148, 136, 0.18), transparent 60%),
+          var(--bg);
+        background-attachment: fixed;
+      }
+      html[data-theme="dark"] .btn-primary { color: #fff; }
+      html[data-theme="dark"] .option.selected .opt-letter,
+      html[data-theme="dark"] .option.opt-right .opt-letter,
+      html[data-theme="dark"] .option.opt-wrong .opt-letter { color: #0B1220; }
+
+      /* Warna benar/salah pembahasan harus menang atas gaya terpilih. */
+      .option.opt-right { border-color: var(--green); background: var(--green-soft); }
+      .option.opt-wrong { border-color: var(--red); background: var(--red-soft); }
+      .option.picked { box-shadow: inset 0 0 0 2.5px var(--ink), var(--shadow); }
+      .hub-topbar .subject { flex: 0 1 auto; }
+      .panel:has(> .hub-table-wrap) { background: transparent; border: none; box-shadow: none; padding: 0; }
+      .hub-table th { white-space: nowrap; }
+      @media (max-width: 560px) { .hub-table th { white-space: normal; } }
+
+      /* ---------- HP kecil ---------- */
+      @media (max-width: 560px) {
+        .wrap { padding: 18px 14px calc(36px + env(safe-area-inset-bottom)); }
+        .panel, .feature-card, .qcard, .nav-panel, .review-item { padding: 16px; border-radius: 18px; }
+        .hub-table-wrap { padding: 2px 12px 6px; }
+        .exam-top { margin: -18px 0 4px; }
+        .qcard { padding: 18px 16px; }
+        .result-head { padding: 22px 14px 18px; }
+        .promo-section { padding: 18px; }
+        .materi-guide .band-dark { margin-left: 0; margin-right: 0; }
+      }
     </style>
     <script>
       /* Terapkan tema tersimpan sebelum layar pertama digambar, supaya tidak
